@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trung's Notebooks — Ôn thi THPTQG 2027</title>
+
+  <!-- Khởi tạo Dark Mode tức thì trước khi render để tránh chớp sáng -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('trungs_notebooks_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+              800: '#3730a3', 900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body { font-family: 'Be Vietnam Pro', 'Inter', sans-serif; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 0.5rem 0 !important; }
+    .dark .katex { color: #f1f5f9; }
+    .perspective-1000 { perspective: 1200px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.75); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex transition-colors duration-200 selection:bg-brand-500 selection:text-white">
+
+  <!-- MOBILE DRAWER OVERLAY -->
+  <div id="mobileOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <!-- LEFT SIDEBAR NAVIGATION -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+    <!-- Brand -->
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white truncate">Trung's Notebooks</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Ôn thi THPTQG 2027 • Toán & Vật Lí</p>
+        </div>
+      </div>
+      <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Links (8 Phân hệ) -->
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Học tập & Theo dõi</div>
+      <button onclick="switchSection('dashboard')" data-sec="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan
+      </button>
+      <button onclick="switchSection('daily')" data-sec="daily" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <span class="flex items-center gap-3"><i data-lucide="calendar-days" class="w-4 h-4"></i> Cập nhật theo ngày</span>
+        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Daily</span>
+      </button>
+
+      <div class="px-3 pt-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Không gian Môn học</div>
+      <button onclick="switchSection('math')" data-sec="math" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <span class="flex items-center gap-3"><i data-lucide="sigma" class="w-4 h-4 text-indigo-500"></i> Môn Toán</span>
+        <span id="navMathCount" class="text-[11px] font-semibold opacity-75">0</span>
+      </button>
+      <button onclick="switchSection('physics')" data-sec="physics" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <span class="flex items-center gap-3"><i data-lucide="atom" class="w-4 h-4 text-amber-500"></i> Môn Vật lí</span>
+        <span id="navPhysCount" class="text-[11px] font-semibold opacity-75">0</span>
+      </button>
+
+      <div class="px-3 pt-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Luyện tập & Ghi nhớ</div>
+      <button onclick="switchSection('mistakes')" data-sec="mistakes" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <span class="flex items-center gap-3"><i data-lucide="alert-octagon" class="w-4 h-4 text-rose-500"></i> Sổ Lỗi Sai</span>
+        <span id="navMistakeCount" class="text-[11px] font-semibold opacity-75">0</span>
+      </button>
+      <button onclick="switchSection('quiz')" data-sec="quiz" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <span class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-500"></i> Trắc Nghiệm ABCD</span>
+        <span id="navQuizCount" class="text-[11px] font-semibold opacity-75">0</span>
+      </button>
+      <button onclick="switchSection('flashcards')" data-sec="flashcards" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <span class="flex items-center gap-3"><i data-lucide="layers" class="w-4 h-4 text-violet-500"></i> Flashcard & SRS</span>
+        <span id="navDueCount" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">0</span>
+      </button>
+
+      <div class="px-3 pt-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Bảo vệ dữ liệu</div>
+      <button onclick="switchSection('datahub')" data-sec="datahub" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <span class="flex items-center gap-3"><i data-lucide="github" class="w-4 h-4 text-slate-700 dark:text-slate-300"></i> GitHub Sync & Sao lưu</span>
+        <span id="navBackupDot" class="w-2 h-2 rounded-full bg-emerald-500 hidden"></span>
+      </button>
+    </nav>
+
+    <!-- Bottom Storage Status & Dark Mode Toggle -->
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs">
+        <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+        <span id="syncStatusText" class="truncate text-slate-600 dark:text-slate-300 font-medium">Đã lưu cục bộ</span>
+      </div>
+      <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+        <span class="flex items-center gap-2">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden text-indigo-600"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <span class="dark:hidden">Chế độ Tối (Dark Mode)</span>
+          <span class="hidden dark:inline">Chế độ Sáng (Light Mode)</span>
+        </span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Đổi</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- MOBILE HEADER -->
+    <header class="lg:hidden sticky top-0 z-30 h-14 px-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+      <button onclick="toggleMobileSidebar(true)" class="p-2 -ml-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div class="text-center truncate">
+        <div id="mobileHeaderTitle" class="text-sm font-extrabold truncate">Trung's Notebooks</div>
+      </div>
+      <button onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+        <i data-lucide="moon" class="w-4 h-4 dark:hidden text-indigo-600"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+      </button>
+    </header>
+
+    <!-- ACTIVE VIEWPORT -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <section id="sec-dashboard" class="app-section space-y-6 fade-in"></section>
+      <section id="sec-daily" class="app-section hidden space-y-6 fade-in"></section>
+      <section id="sec-math" class="app-section hidden space-y-6 fade-in"></section>
+      <section id="sec-physics" class="app-section hidden space-y-6 fade-in"></section>
+      <section id="sec-mistakes" class="app-section hidden space-y-6 fade-in"></section>
+      <section id="sec-quiz" class="app-section hidden space-y-6 fade-in"></section>
+      <section id="sec-flashcards" class="app-section hidden space-y-6 fade-in"></section>
+      <section id="sec-datahub" class="app-section hidden space-y-6 fade-in"></section>
+    </main>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. ADD / EDIT KNOWLEDGE CARD MODAL -->
+  <div id="cardModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="cardModalTitle" class="text-base sm:text-lg font-bold flex items-center gap-2">
+          <i data-lucide="file-plus-2" class="w-5 h-5 text-brand-600"></i> Thêm Thẻ Kiến Thức
+        </h3>
+        <button onclick="closeModal('cardModal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Form -->
+        <div class="space-y-3.5">
+          <input type="hidden" id="editCardId" />
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Môn học</label>
+              <select id="cardSubject" onchange="populateCardChapterSelect()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+                <option value="Toán học">Toán học</option>
+                <option value="Vật lí">Vật lí</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Khối lớp</label>
+              <select id="cardGrade" onchange="populateCardChapterSelect()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+                <option value="10">Lớp 10</option>
+                <option value="11">Lớp 11</option>
+                <option value="12">Lớp 12</option>
+              </select>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Ngày cập nhật</label>
+              <input id="cardDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Chương</label>
+              <select id="cardChapter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Mức độ</label>
+              <select id="cardMastery" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+                <option value="red">🔴 Chưa thuộc</option>
+                <option value="yellow" selected>🟡 Đang ôn</option>
+                <option value="green">🟢 Thành thạo</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Tiêu đề kiến thức *</label>
+            <input id="cardTitle" oninput="updateLivePreview()" type="text" placeholder="VD: Hệ thức lượng trong tam giác..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+
+          <!-- LaTeX Quick-Insert Toolbar -->
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 flex justify-between">
+              <span>Chèn nhanh LaTeX (chọn ô nhập trước):</span>
+              <span class="text-brand-600 dark:text-brand-400">Hỗ trợ $...$ & $$...$$</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="insertLatex('\\frac{a}{b}')" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-mono">\frac</button>
+              <button type="button" onclick="insertLatex('\\sqrt{x}')" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-mono">\sqrt</button>
+              <button type="button" onclick="insertLatex('\\int_{a}^{b} f(x)\\,dx')" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-mono">\int</button>
+              <button type="button" onclick="insertLatex('\\vec{u}')" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-mono">\vec</button>
+              <button type="button" onclick="insertLatex('\\log_{a}{x}')" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-mono">\log_a</button>
+              <button type="button" onclick="insertLatex('\\Delta ')" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-mono">\Delta</button>
+              <button type="button" onclick="insertLatex('\\Rightarrow ')" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-mono">\Rightarrow</button>
+              <button type="button" onclick="insertLatex('\\begin{cases} a \\\\ b \\end{cases}')" class="px-2 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-mono">Hệ PT</button>
+              <button type="button" onclick="insertLatex('$  $')" class="px-2 py-1 text-xs rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 font-mono">$...$</button>
+              <button type="button" onclick="insertLatex('$$  $$')" class="px-2 py-1 text-xs rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 font-mono">$$...$$</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">1. Lý thuyết & Công thức cốt lõi *</label>
+            <textarea id="cardTheory" onfocus="setActiveLatexInput(this)" oninput="updateLivePreview()" rows="3" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-amber-600 dark:text-amber-400 mb-1">2. Bẫy hay sai & Bản chất cần nhớ</label>
+            <textarea id="cardTraps" onfocus="setActiveLatexInput(this)" oninput="updateLivePreview()" rows="2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400 mb-1">3. Mẹo bấm Casio / Giải nhanh</label>
+            <textarea id="cardCasio" onfocus="setActiveLatexInput(this)" oninput="updateLivePreview()" rows="2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400 mb-1">4. Ví dụ điển hình & Lời giải</label>
+            <textarea id="cardExample" onfocus="setActiveLatexInput(this)" oninput="updateLivePreview()" rows="2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Right Live KaTeX Preview -->
+        <div class="flex flex-col bg-slate-50 dark:bg-slate-950/70 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 overflow-y-auto">
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-3 flex items-center gap-1.5">
+            <i data-lucide="eye" class="w-4 h-4"></i> Xem trước KaTeX trực tiếp (Live Preview)
+          </div>
+          <div id="livePreviewBox" class="space-y-3 text-sm">
+            <p class="text-slate-400 italic">Nhập nội dung bên trái để xem công thức hiển thị trực tiếp...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2 bg-slate-50 dark:bg-slate-900/80">
+        <button onclick="closeModal('cardModal')" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700">Hủy</button>
+        <button onclick="saveCardForm()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm">Lưu Thẻ Kiến Thức</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ADD / EDIT MISTAKE MODAL -->
+  <div id="mistakeModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="mistakeModalTitle" class="text-base font-bold flex items-center gap-2"><i data-lucide="alert-octagon" class="w-5 h-5 text-rose-500"></i> Ghi Nhận Lỗi Sai Mới</h3>
+        <button onclick="closeModal('mistakeModal')" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3">
+        <input type="hidden" id="editMistakeId" />
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Môn học</label>
+            <select id="mistakeSubject" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+              <option value="Toán học">Toán học</option>
+              <option value="Vật lí">Vật lí</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Khối lớp</label>
+            <select id="mistakeGrade" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12" selected>Lớp 12</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Ngày ghi</label>
+            <input id="mistakeDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Tình huống sai (hỗ trợ KaTeX) *</label>
+          <input id="mistakeSituation" type="text" placeholder="VD: Giải bất phương trình logarit cơ số 0 < a < 1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-rose-600 dark:text-rose-400 mb-1">Cách làm sai / Nguyên nhân *</label>
+          <textarea id="mistakeCause" rows="2" placeholder="Mô tả lỗi mình hay mắc phải..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400 mb-1">Cách khắc phục chuẩn *</label>
+          <textarea id="mistakeSolution" rows="3" placeholder="Ghi rõ bản chất đúng để không lặp lại..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm"></textarea>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+        <button onclick="closeModal('mistakeModal')" class="px-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800">Hủy</button>
+        <button onclick="saveMistakeForm()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">Lưu Lỗi Sai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ADD QUIZ MODAL -->
+  <div id="quizModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="help-circle" class="w-5 h-5 text-brand-600"></i> Thêm Câu Trắc Nghiệm ABCD</h3>
+        <button onclick="closeModal('quizModal')" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3">
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Môn học</label>
+            <select id="quizAddSubject" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+              <option value="Toán học">Toán học</option>
+              <option value="Vật lí">Vật lí</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Khối lớp</label>
+            <select id="quizAddGrade" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12" selected>Lớp 12</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Ngày thêm</label>
+            <input id="quizAddDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Câu hỏi (hỗ trợ KaTeX)</label>
+          <textarea id="quizAddQuestion" rows="2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="quizOptA" type="text" placeholder="Đáp án A" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          <input id="quizOptB" type="text" placeholder="Đáp án B" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          <input id="quizOptC" type="text" placeholder="Đáp án C" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          <input id="quizOptD" type="text" placeholder="Đáp án D" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Đáp án đúng</label>
+            <select id="quizCorrectIdx" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+              <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Giải thích chi tiết (KaTeX)</label>
+            <input id="quizAddExplanation" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+        <button onclick="closeModal('quizModal')" class="px-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800">Hủy</button>
+        <button onclick="saveQuizForm()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700">Lưu Câu Hỏi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. EDIT EXAM DATE MODAL -->
+  <div id="examDateModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <h3 class="text-base font-bold">Chỉnh Ngày Thi THPTQG 2027</h3>
+      <input id="examDateInput" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('examDateModal')" class="px-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800">Hủy</button>
+        <button onclick="saveExamDate()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CUSTOM CONFIRM MODAL -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold">Xác nhận</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 dark:text-slate-400"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirmModal')" class="px-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800">Hủy</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ================= APPLICATION SCRIPT ================= -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, DATE HELPERS & CHAPTER MAP (GDPT 2018)
+    // =========================================================================
+    const STORAGE_KEY = 'trungs_notebooks_state_v1';
+    const GH_CONFIG_KEY = 'trungs_notebooks_gh_config';
+    const THEME_KEY = 'trungs_notebooks_theme';
+
+    const formatDateISO = (d) => {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    };
+    const todayStr = () => formatDateISO(new Date());
+    const offsetDateStr = (days) => {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return formatDateISO(d);
+    };
+    const friendlyDateLabel = (iso) => {
+      if (!iso) return '';
+      if (iso === todayStr()) return `Hôm nay (${iso.split('-').reverse().join('/')})`;
+      if (iso === offsetDateStr(-1)) return `Hôm qua (${iso.split('-').reverse().join('/')})`;
+      return iso.split('-').reverse().join('/');
+    };
+
+    const CHAPTER_MAP = {
+      "Toán học": {
+        "10": [
+          "Mệnh đề & Tập hợp",
+          "Bất phương trình bậc nhất hai ẩn",
+          "Hàm số bậc hai & Parabol",
+          "Hệ thức lượng trong tam giác",
+          "Tổ hợp - Chỉnh hợp - Hoán vị & Xác suất cổ điển"
+        ],
+        "11": [
+          "Công thức & Phương trình lượng giác",
+          "Cấp số cộng & Cấp số nhân",
+          "Giới hạn hàm số & Liên tục",
+          "Quy tắc tính đạo hàm",
+          "Hàm số Mũ & Logarit",
+          "Quan hệ vuông góc & Khoảng cách trong không gian"
+        ],
+        "12": [
+          "Ứng dụng đạo hàm & Khảo sát hàm số",
+          "Vectơ & Hệ tọa độ Oxyz",
+          "Thống kê mẫu số liệu ghép nhóm",
+          "Nguyên hàm & Tích phân",
+          "Mặt phẳng, Đường thẳng, Mặt cầu Oxyz",
+          "Xác suất có điều kiện & Công thức Bayes"
+        ]
+      },
+      "Vật lí": {
+        "10": [
+          "Động học",
+          "Động lực học (Newton)",
+          "Công, Công suất & Cơ năng",
+          "Động lượng & Va chạm"
+        ],
+        "11": [
+          "Dao động điều hòa",
+          "Sóng cơ & Giao thoa sóng",
+          "Điện trường & Công lực điện",
+          "Dòng điện không đổi"
+        ],
+        "12": [
+          "Vật lí nhiệt",
+          "Khí lí tưởng",
+          "Từ trường & Cảm ứng điện từ"
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. SEED DATA (18 MATH + 16 PHYSICS + 6 MISTAKES + 12 QUIZZES + 3 LOGS)
+    // =========================================================================
+    function getSeedData() {
+      const d0 = todayStr();
+      const d1 = offsetDateStr(-1);
+      const d2 = offsetDateStr(-2);
+      const d3 = offsetDateStr(-3);
+      const d4 = offsetDateStr(-4);
+      const d5 = offsetDateStr(-5);
+
+      return {
+        examDate: "2027-06-25",
+        deletedSeedIds: [],
+        studyDates: [d0, d1, d2],
+        lastModified: new Date().toISOString(),
+        lastBackupAt: null,
+        cards: [
+          // ================= MÔN TOÁN — LỚP 10 (5 thẻ) =================
+          {
+            id: "seed_m10_1", subject: "Toán học", grade: "10", chapter: "Mệnh đề & Tập hợp",
+            title: "Mệnh đề kéo theo, Mệnh đề phủ định & Các phép toán Tập hợp",
+            mastery: "green", date: d5, nextReview: offsetDateStr(6), interval: 6, easeFactor: 2.5,
+            theory: "• Phủ định: $\\overline{\\forall x \\in X, P(x)} \\equiv \\exists x \\in X, \\overline{P(x)}$.\n• Các phép toán tập hợp: Giao ($A \\cap B$), Hợp ($A \\cup B$), Hiệu ($A \\setminus B$), Phần bù ($C_E A = E \\setminus A$).\n• Công thức đếm phần tử: $$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$$",
+            traps: "Hay quên đổi dấu ngoặc tròn/vuông khi lấy phần bù trên trục số: phủ định của $[a; b)$ là $(-\\infty; a) \\cup [b; +\\infty)$.",
+            casio: "Vẽ trục số gạch bỏ phần không thuộc để nhìn ngay giao/hợp/hiệu không bao giờ nhầm.",
+            example: "Cho $A = (-2; 5], B = [1; 7) \\Rightarrow A \\cap B = [1; 5]$ và $A \\setminus B = (-2; 1)$."
+          },
+          {
+            id: "seed_m10_2", subject: "Toán học", grade: "10", chapter: "Bất phương trình bậc nhất hai ẩn",
+            title: "Miền nghiệm đa giác & Bài toán tối ưu Quy hoạch tuyến tính",
+            mastery: "green", date: d5, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• Miền nghiệm hệ BPT bậc nhất hai ẩn là giao các nửa mặt phẳng (đa giác lồi).\n• **Định lí điểm cực biên:** Hàm mục tiêu $F(x; y) = ax + by$ đạt GTLN hoặc GTNN tại một trong các **đỉnh của đa giác** miền nghiệm.",
+            traps: "Quên điều kiện thực tế $x \\ge 0, y \\ge 0$ và không kiểm tra tọa độ đỉnh có thỏa mãn nguyên dương hay không.",
+            casio: "Dùng MENU 9 $\\to$ 1 $\\to$ 2 giải nhanh tọa độ từng đỉnh giao điểm, rồi bấm CALC nhập $aX + bY$ thử từng đỉnh.",
+            example: "Miền nghiệm có 4 đỉnh $O(0;0), A(0;4), B(2;3), C(4;0)$ và $F=3x+2y \\Rightarrow F_{\\max} = 12$ tại $B, C$."
+          },
+          {
+            id: "seed_m10_3", subject: "Toán học", grade: "10", chapter: "Hàm số bậc hai & Parabol",
+            title: "Đỉnh Parabol, Trục đối xứng & Dấu tam thức bậc hai",
+            mastery: "yellow", date: d4, nextReview: d0, interval: 2, easeFactor: 2.3,
+            theory: "• Parabol $y = ax^2 + bx + c$ ($a \\neq 0$) có đỉnh $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$, trục đối xứng $x = -\\frac{b}{2a}$.\n• Tam thức $f(x) = ax^2 + bx + c > 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta < 0 \\end{cases}$.",
+            traps: "Khi gặp bài toán tham số $m$ có $a = m$, BẮT BUỘC xét riêng trường hợp $a = 0$ trước khi dùng $\\Delta$!",
+            casio: "Dùng MENU 9 $\\to$ 2 $\\to$ 2 (phương trình bậc 2): bấm dấu `=` thêm lần nữa máy sẽ hiện trực tiếp tọa độ đỉnh $X_{min/max}, Y_{min/max}$!",
+            example: "Tìm $m$ để $x^2 - 2mx + m + 2 > 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = m^2 - m - 2 < 0 \\Leftrightarrow -1 < m < 2$."
+          },
+          {
+            id: "seed_m10_4", subject: "Toán học", grade: "10", chapter: "Hệ thức lượng trong tam giác",
+            title: "Định lí Côsin, Định lí Sin & 5 Công thức Diện tích tam giác",
+            mastery: "green", date: d4, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• Định lí Côsin: $$a^2 = b^2 + c^2 - 2bc\\cos A$$\n• Định lí Sin: $$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$\n• 5 công thức diện tích: $S = \\frac{1}{2}ah_a = \\frac{1}{2}ab\\sin C = \\frac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}$.",
+            traps: "Nhầm dấu cộng/trừ trong định lí Côsin; quên đổi máy tính sang chế độ Độ (Deg) khi bấm $\\cos 120^\\circ$.",
+            casio: "Lưu nửa chu vi $p = \\frac{a+b+c}{2}$ vào biến `M` rồi bấm $\\sqrt{M(M-a)(M-b)(M-c)}$ tính diện tích Heron siêu tốc.",
+            example: "Tam giác cạnh $5, 6, 7 \\Rightarrow p = 9 \\Rightarrow S = \\sqrt{9\\cdot 4\\cdot 3\\cdot 2} = 6\\sqrt{6}$."
+          },
+          {
+            id: "seed_m10_5", subject: "Toán học", grade: "10", chapter: "Tổ hợp - Chỉnh hợp - Hoán vị & Xác suất cổ điển",
+            title: "Hoán vị – Chỉnh hợp – Tổ hợp & Xác suất cổ điển",
+            mastery: "yellow", date: d3, nextReview: offsetDateStr(1), interval: 2, easeFactor: 2.4,
+            theory: "• Hoán vị: $P_n = n!$; Chỉnh hợp (**có thứ tự**): $A_n^k = \\frac{n!}{(n-k)!}$; Tổ hợp (**không thứ tự**): $C_n^k = \\frac{n!}{k!(n-k)!}$.\n• Xác suất cổ điển: $$P(A) = \\frac{n(A)}{n(\\Omega)}, \\quad P(\\overline{A}) = 1 - P(A)$$",
+            traps: "Gặp cụm từ **'có ít nhất 1...'**, luôn dùng biến cố đối ('không có ... nào') để tránh chia nhiều trường hợp dễ sót.",
+            casio: "Bấm $C_n^k$: `SHIFT` $\\div$ (`nCr`). Bấm $A_n^k$: `SHIFT` $\\times$ (`nPr`).",
+            example: "Gieo 2 con xúc xắc: xác suất có ít nhất 1 mặt 6 chấm là $1 - \\frac{25}{36} = \\frac{11}{36}$."
+          },
+
+          // ================= MÔN TOÁN — LỚP 11 (6 thẻ) =================
+          {
+            id: "seed_m11_1", subject: "Toán học", grade: "11", chapter: "Công thức & Phương trình lượng giác",
+            title: "Công thức biến đổi & Phương trình Lượng giác cơ bản",
+            mastery: "yellow", date: d4, nextReview: d0, interval: 2, easeFactor: 2.3,
+            theory: "• Nhân đôi: $\\sin 2x = 2\\sin x\\cos x$; $\\cos 2x = 2\\cos^2 x - 1 = 1 - 2\\sin^2 x$.\n• Hạ bậc: $\\cos^2 x = \\frac{1+\\cos 2x}{2}$; $\\sin^2 x = \\frac{1-\\cos 2x}{2}$.\n• Nghiệm cơ bản: $\\sin x = \\sin\\alpha \\Leftrightarrow x = \\alpha + k2\\pi$ hoặc $x = \\pi - \\alpha + k2\\pi$; $\\cos x = \\cos\\alpha \\Leftrightarrow x = \\pm\\alpha + k2\\pi$.",
+            traps: "BẪY MẤT NGHIỆM: Khi chia hai vế cho $\\cos x$, BẮT BUỘC xét riêng trường hợp $\\cos x = 0$ trước!",
+            casio: "Dùng MODE 8 (TABLE) quét nghiệm trên đoạn $[0; 2\\pi]$ với Step = $\\frac{\\pi}{12}$ để đếm số nghiệm chính xác.",
+            example: "$\\sin 2x = \\frac{1}{2} \\Leftrightarrow x = \\frac{\\pi}{12} + k\\pi$ hoặc $x = \\frac{5\\pi}{12} + k\\pi$."
+          },
+          {
+            id: "seed_m11_2", subject: "Toán học", grade: "11", chapter: "Cấp số cộng & Cấp số nhân",
+            title: "Cấp số cộng (CSC), Cấp số nhân (CSN) & Bài toán Lãi suất",
+            mastery: "green", date: d3, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• CSC: $u_n = u_1 + (n-1)d$; $S_n = \\frac{n(u_1 + u_n)}{2}$.\n• CSN: $u_n = u_1 q^{n-1}$; $S_n = u_1\\frac{1-q^n}{1-q}$ ($q \\neq 1$); CSN lùi vô hạn ($|q|<1$): $S = \\frac{u_1}{1-q}$.\n• Lãi kép: $T_n = A(1 + r)^n$.",
+            traps: "Nhầm số mũ $q^{n-1}$ thành $q^n$; quên kiểm tra $|q| < 1$ khi dùng tổng lùi vô hạn.",
+            casio: "Dùng phím tổng $\\sum$ (`SHIFT` `x`) để kiểm tra nhanh $S_n$.",
+            example: "Gửi $100$ triệu lãi suất $6\\%/$năm trong $5$ năm: $T = 100(1{,}06)^5 \\approx 133{,}82$ triệu."
+          },
+          {
+            id: "seed_m11_3", subject: "Toán học", grade: "11", chapter: "Giới hạn hàm số & Liên tục",
+            title: "Giới hạn dạng vô định 0/0, ∞/∞ & Hàm số liên tục",
+            mastery: "yellow", date: d3, nextReview: offsetDateStr(2), interval: 3, easeFactor: 2.4,
+            theory: "• Dạng $\\frac{0}{0}$: Phân tích nhân tử hoặc nhân lượng liên hợp để khử $(x - x_0)$.\n• Dạng $\\frac{\\infty}{\\infty}$: Chia tử và mẫu cho bậc cao nhất của $x$.\n• Hàm số liên tục tại $x_0 \\Leftrightarrow \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$.",
+            traps: "Khi $x \\to -\\infty$, đưa $x$ ra khỏi căn bậc chẵn: $\\sqrt{x^2} = |x| = -x$ (rất dễ sai dấu!).",
+            casio: "Bấm CALC với $x = x_0 + 10^{-7}$ (giới hạn phải), $x = x_0 - 10^{-7}$ (giới hạn trái) hoặc $x = \\pm 10^9$.",
+            example: "$\\lim_{x \\to -\\infty} \\frac{\\sqrt{x^2+1}}{x} = \\lim_{x \\to -\\infty} \\frac{-x\\sqrt{1+1/x^2}}{x} = -1$."
+          },
+          {
+            id: "seed_m11_4", subject: "Toán học", grade: "11", chapter: "Quy tắc tính đạo hàm",
+            title: "Bảng đạo hàm hàm hợp, Tiếp tuyến & Ý nghĩa Vật lí",
+            mastery: "green", date: d2, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• $(u^\\alpha)' = \\alpha u^{\\alpha-1}u'$; $(\\ln u)' = \\frac{u'}{u}$; $(e^u)' = u'e^u$; $(a^u)' = u'a^u\\ln a$.\n• Tiếp tuyến tại $M(x_0;y_0)$: $y = f'(x_0)(x - x_0) + y_0$.\n• Ý nghĩa vật lí: $v(t) = s'(t)$, $a(t) = v'(t) = s''(t)$.",
+            traps: "Quên nhân thêm $u'$ khi đạo hàm hàm hợp; nhầm giữa tiếp tuyến 'tại điểm $x_0$' và 'đi qua điểm $A$'.",
+            casio: "Dùng phím $\\frac{d}{dx}$ (`SHIFT` $\\int$) kiểm tra giá trị đạo hàm tại một điểm bất kỳ.",
+            example: "Vật chuyển động $s(t) = t^3 - 3t^2 + 5 \\Rightarrow v(t) = 3t^2 - 6t$, $a(t) = 6t - 6$."
+          },
+          {
+            id: "seed_m11_5", subject: "Toán học", grade: "11", chapter: "Hàm số Mũ & Logarit",
+            title: "Điều kiện Logarit & Đổi chiều Bất phương trình (0 < a < 1)",
+            mastery: "red", date: d1, nextReview: d0, interval: 1, easeFactor: 2.1,
+            theory: "• Điều kiện xác định của $\\log_a f(x)$: $0 < a \\neq 1$ và $f(x) > 0$.\n• BPT Logarit: $$\\log_a x > b \\Leftrightarrow \\begin{cases} x > a^b & (a > 1) \\\\ 0 < x < a^b & (0 < a < 1) \\end{cases}$$",
+            traps: "BẪY KINH ĐIỂN: 1) Quên đặt ĐK $f(x) > 0$ trước khi bỏ $\\log$; 2) Khi cơ số $0 < a < 1$ BẮT BUỘC ĐẢO CHIỀU BPT!",
+            casio: "Dùng phím CALC thử các giá trị biên của đáp án để loại trừ trong 5 giây.",
+            example: "Giải $\\log_{0{,}5}(x-1) \\ge -1 \\Leftrightarrow 0 < x - 1 \\le (0{,}5)^{-1} = 2 \\Leftrightarrow 1 < x \\le 3$."
+          },
+          {
+            id: "seed_m11_6", subject: "Toán học", grade: "11", chapter: "Quan hệ vuông góc & Khoảng cách trong không gian",
+            title: "Góc đường–mặt, Góc nhị diện & Khoảng cách trong không gian",
+            mastery: "yellow", date: d1, nextReview: d0, interval: 2, easeFactor: 2.3,
+            theory: "• $d \\perp (P)$ khi $d$ vuông góc 2 đường thẳng cắt nhau trong $(P)$.\n• Góc giữa $d$ và $(P)$ là góc giữa $d$ và hình chiếu $d'$ lên $(P)$.\n• Thể tích chóp: $V = \\frac{1}{3}B\\cdot h$; Lăng trụ: $V = B\\cdot h$.",
+            traps: "Tính khoảng cách từ điểm bất kì $M$ đến $(P)$, luôn quy về chân đường cao $H$: $\\frac{d(M,(P))}{d(H,(P))} = \\frac{MI}{HI}$.",
+            casio: "Hệ thức lượng tam giác vuông: $h = \\frac{ab}{\\sqrt{a^2+b^2}}$ dùng rất nhiều khi tính khoảng cách.",
+            example: "Hình chóp $S.ABC$ có $SA \\perp (ABC)$, kẻ $AH \\perp BC, AK \\perp SH \\Rightarrow d(A,(SBC)) = AK$."
+          },
+
+          // ================= MÔN TOÁN — LỚP 12 (7 thẻ) =================
+          {
+            id: "seed_m12_1", subject: "Toán học", grade: "12", chapter: "Ứng dụng đạo hàm & Khảo sát hàm số",
+            title: "Tính đơn điệu, Cực trị & GTLN–GTNN của hàm số",
+            mastery: "yellow", date: d2, nextReview: d0, interval: 2, easeFactor: 2.4,
+            theory: "• Đồng biến trên $K$: $f'(x) \\ge 0, \\forall x \\in K$ (dấu $=$ tại hữu hạn điểm).\n• $x_0$ là điểm cực trị khi $f'(x)$ **đổi dấu** qua $x_0$.\n• GTLN–GTNN trên $[a;b]$: Tính $f(a), f(b)$ và $f(x_i)$ với $f'(x_i)=0, x_i \\in (a;b)$ rồi so sánh.",
+            traps: "Hàm phân thức $y = \\frac{ax+b}{cx+d}$ đồng biến trên từng khoảng xác định khi $ad - bc > 0$ (KHÔNG có dấu $=$!).",
+            casio: "Dùng MODE 8 (TABLE) quét nhanh GTLN–GTNN trên đoạn $[a;b]$ với Step = $\\frac{b-a}{20}$.",
+            example: "Hàm $y = x^3 - 3x + 2$ có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$, đạt CĐ tại $x=-1$, CT tại $x=1$."
+          },
+          {
+            id: "seed_m12_2", subject: "Toán học", grade: "12", chapter: "Ứng dụng đạo hàm & Khảo sát hàm số",
+            title: "Đường tiệm cận Đứng, Ngang & Tiệm cận Xiên",
+            mastery: "red", date: d1, nextReview: d0, interval: 1, easeFactor: 2.1,
+            theory: "• TCN: $\\lim_{x\\to\\pm\\infty} f(x) = y_0 \\Rightarrow y = y_0$.\n• TCĐ: $\\lim_{x\\to x_0^\\pm} f(x) = \\pm\\infty \\Rightarrow x = x_0$.\n• TCX $y = ax+b$: $$a = \\lim_{x\\to\\pm\\infty}\\frac{f(x)}{x} \\neq 0, \\quad b = \\lim_{x\\to\\pm\\infty}[f(x) - ax]$$",
+            traps: "Nghiệm mẫu $x_0$ bị triệt tiêu bởi tử số có thể KHÔNG phải là TCĐ! Phải rút gọn hoặc kiểm tra giới hạn.",
+            casio: "CALC hàm $f(x)$ với $x = \\pm 10^9$ tìm TCN; CALC $x = x_0 \\pm 10^{-7}$ kiểm tra TCĐ.",
+            example: "$y = \\frac{x^2+2x+3}{x+1} = x + 1 + \\frac{2}{x+1}$ có TCX $y = x+1$ và TCĐ $x = -1$."
+          },
+          {
+            id: "seed_m12_3", subject: "Toán học", grade: "12", chapter: "Vectơ & Hệ tọa độ Oxyz",
+            title: "Vectơ & Tích có hướng [u, v] trong không gian Oxyz",
+            mastery: "green", date: d2, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• Diện tích $\\triangle ABC$: $S = \\frac{1}{2}|[\\overrightarrow{AB},\\overrightarrow{AC}]|$.\n• Thể tích tứ diện: $$V_{ABCD} = \\frac{1}{6}|[\\overrightarrow{AB},\\overrightarrow{AC}]\\cdot\\overrightarrow{AD}|$$\n• Khoảng cách 2 đường chéo nhau: $d(d_1,d_2) = \\frac{|[\\vec{u}_1,\\vec{u}_2]\\cdot\\overrightarrow{M_1M_2}|}{|[\\vec{u}_1,\\vec{u}_2]|}$.",
+            traps: "Tính tay tích có hướng rất dễ nhầm dấu tọa độ giữa $y$! Luôn kiểm tra lại bằng Casio.",
+            casio: "fx-580VN X: MENU 5 (Vector) $\\to$ tạo VctA, VctB (3 chiều) $\\to$ OPTN $\\to$ `VctA × VctB` ra thẳng tích có hướng!",
+            example: "Tích có hướng $\\vec{u}=(1;0;2), \\vec{v}=(0;1;1)$ là $(-2; -1; 1)$."
+          },
+          {
+            id: "seed_m12_4", subject: "Toán học", grade: "12", chapter: "Thống kê mẫu số liệu ghép nhóm",
+            title: "Tứ phân vị, Khoảng tứ phân vị, Phương sai & Độ lệch chuẩn",
+            mastery: "yellow", date: d0, nextReview: offsetDateStr(2), interval: 2, easeFactor: 2.4,
+            theory: "• Tứ phân vị $Q_k$: $$Q_k = u_m + \\frac{\\frac{kn}{4} - C}{n_m}(u_{m+1}-u_m)$$\n• Khoảng tứ phân vị: $\\Delta_Q = Q_3 - Q_1$.\n• Phương sai: $s^2 = \\frac{1}{n}\\sum n_i(c_i - \\bar{x})^2$; Độ lệch chuẩn $s = \\sqrt{s^2}$.",
+            traps: "Trên Casio, lấy $\\sigma^2x$ (chia $n$ chuẩn SGK GDPT 2018), KHÔNG lấy $s^2x$ (chia $n-1$).",
+            casio: "Bật Freq ON (`SHIFT MENU` $\\to$ xuống $\\to$ 3 $\\to$ 1). MENU 6 $\\to$ 1 nhập trung điểm $c_i$ và tần số $n_i$, bấm OPTN $\\to$ 2 đọc kết quả.",
+            example: "Nhóm $[10; 20)$ có giá trị đại diện $c_i = 15$, độ dài nhóm $10$."
+          },
+          {
+            id: "seed_m12_5", subject: "Toán học", grade: "12", chapter: "Nguyên hàm & Tích phân",
+            title: "Nguyên hàm & Tích phân ứng dụng tính Diện tích, Thể tích",
+            mastery: "green", date: d1, nextReview: offsetDateStr(6), interval: 6, easeFactor: 2.5,
+            theory: "• Hàm hợp bậc nhất: $\\int f(ax+b)dx = \\frac{1}{a}F(ax+b)+C$.\n• Diện tích hình phẳng: $$S = \\int_a^b |f(x) - g(x)|\\,dx$$\n• Thể tích tròn xoay quanh $Ox$: $$V = \\pi \\int_a^b f^2(x)\\,dx$$",
+            traps: "Quên nhân $\\pi$ trong công thức thể tích tròn xoay; quên dấu trị tuyệt đối khi tính diện tích.",
+            casio: "Bấm trực tiếp phím $\\int_a^b$ kèm `Abs(...)` (`SHIFT` `(`) để tính diện tích cực chuẩn.",
+            example: "Quay $y = \\sqrt{x}, Ox, x=1, x=4$ quanh $Ox$: $V = \\pi\\int_1^4 x\\,dx = \\frac{15\\pi}{2}$."
+          },
+          {
+            id: "seed_m12_6", subject: "Toán học", grade: "12", chapter: "Mặt phẳng, Đường thẳng, Mặt cầu Oxyz",
+            title: "Phương trình Mặt phẳng, Đường thẳng & Mặt cầu Oxyz",
+            mastery: "yellow", date: d1, nextReview: d0, interval: 2, easeFactor: 2.3,
+            theory: "• Mặt phẳng $(P)$: $A(x-x_0)+B(y-y_0)+C(z-z_0)=0$.\n• Mặt cầu $(S)$ tâm $I(a;b;c)$ bán kính $R$: $(x-a)^2+(y-b)^2+(z-c)^2 = R^2$.\n• Giao tuyến $(P) \\cap (S)$ có bán kính $r = \\sqrt{R^2 - d^2(I,(P))}$.",
+            traps: "Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ dùng **SIN**: $\\sin(d,(P)) = \\frac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d||\\vec{n}_P|}$ (rất hay nhầm sang cos!).",
+            casio: "Tìm hình chiếu $H$ của $M$ lên $(P)$: viết $MH$ theo $t$, thay vào $(P)$ giải nhanh bằng SHIFT SOLVE.",
+            example: "Mặt cầu tiếp xúc $(P) \\Leftrightarrow d(I,(P)) = R$."
+          },
+          {
+            id: "seed_m12_7", subject: "Toán học", grade: "12", chapter: "Xác suất có điều kiện & Công thức Bayes",
+            title: "Xác suất có điều kiện, Xác suất toàn phần & Công thức Bayes",
+            mastery: "red", date: d0, nextReview: d0, interval: 1, easeFactor: 2.2,
+            theory: "• Xác suất có điều kiện: $P(A|B) = \\frac{P(A\\cap B)}{P(B)}$.\n• Công thức Bayes: $$P(B|A) = \\frac{P(B)P(A|B)}{P(B)P(A|B) + P(\\overline{B})P(A|\\overline{B})}$$",
+            traps: "Rất dễ nhầm giữa $P(A|B)$ (biết $B$, tính $A$) và $P(B|A)$ (biết $A$, tính $B$). Luôn vẽ sơ đồ hình cây!",
+            casio: "Nhập thẳng phân số theo các nhánh của sơ đồ hình cây.",
+            example: "Xét nghiệm bệnh: $P(\\text{Bệnh}|\\text{Dương tính}) = \\frac{P(\\text{Bệnh})P(+|\\text{Bệnh})}{P(+)}$."
+          },
+
+          // ================= MÔN VẬT LÍ — LỚP 10 (4 thẻ) =================
+          {
+            id: "seed_p10_1", subject: "Vật lí", grade: "10", chapter: "Động học",
+            title: "Chuyển động thẳng biến đổi đều & Ném ngang",
+            mastery: "green", date: d5, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• $v = v_0 + at$; $d = v_0t + \\frac{1}{2}at^2$; Hệ thức độc lập: $$v^2 - v_0^2 = 2ad$$\n• Ném ngang từ độ cao $h$: $t = \\sqrt{\\frac{2h}{g}}$; Tầm xa $L = v_0\\sqrt{\\frac{2h}{g}}$.",
+            traps: "Chuyển động chậm dần đều thì $a$ và $v_0$ TRÁI DẤU ($a\\cdot v_0 < 0$). Nhớ đổi $km/h \\to m/s$ bằng cách chia $3{,}6$.",
+            casio: "Dùng SHIFT SOLVE giải nhanh $t$ hoặc $a$ từ hệ thức độc lập.",
+            example: "Vật ném ngang từ độ cao $20\\text{ m}$ ($g=10$) với $v_0=15\\text{ m/s} \\Rightarrow t = 2\\text{ s}, L = 30\\text{ m}$."
+          },
+          {
+            id: "seed_p10_2", subject: "Vật lí", grade: "10", chapter: "Động lực học (Newton)",
+            title: "Ba định luật Newton, Lực ma sát & Lực hướng tâm",
+            mastery: "yellow", date: d4, nextReview: offsetDateStr(1), interval: 2, easeFactor: 2.4,
+            theory: "• Định luật II Newton: $\\vec{F}_{hl} = m\\vec{a}$.\n• Lực ma sát trượt: $F_{ms} = \\mu N$.\n• Lực hướng tâm: $$F_{ht} = m\\frac{v^2}{r} = m\\omega^2 r$$",
+            traps: "Trên mặt phẳng nghiêng góc $\\alpha$, phản lực $N = mg\\cos\\alpha$ (KHÔNG phải $mg$), thành phần kéo trượt là $P_x = mg\\sin\\alpha$.",
+            casio: "Kiểm tra chế độ Deg khi bấm $\\sin\\alpha, \\cos\\alpha$.",
+            example: "Vật trượt không ma sát trên mặt nghiêng $30^\\circ$ có gia tốc $a = g\\sin 30^\\circ = 5\\text{ m/s}^2$."
+          },
+          {
+            id: "seed_p10_3", subject: "Vật lí", grade: "10", chapter: "Công, Công suất & Cơ năng",
+            title: "Công, Công suất, Định lí Động năng & Bảo toàn Cơ năng",
+            mastery: "green", date: d4, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• Công: $A = Fs\\cos\\alpha$; Công suất: $P = \\frac{A}{t} = Fv$.\n• Định lí động năng: $W_{đ2} - W_{đ1} = A_{\\text{ngoại lực}}$.\n• Bảo toàn cơ năng: $W = \\frac{1}{2}mv^2 + mgh = \\text{const}$.",
+            traps: "Khi có lực ma sát, cơ năng KHÔNG bảo toàn: $W_2 - W_1 = A_{F_{ms}} < 0$.",
+            casio: "Đổi hết khối lượng về $kg$, độ cao về $m$, vận tốc về $m/s$.",
+            example: "Thả rơi tự do từ độ cao $h$: vận tốc chạm đất $v = \\sqrt{2gh}$."
+          },
+          {
+            id: "seed_p10_4", subject: "Vật lí", grade: "10", chapter: "Động lượng & Va chạm",
+            title: "Động lượng, Xung lượng & Va chạm đàn hồi / Va chạm mềm",
+            mastery: "yellow", date: d3, nextReview: d0, interval: 2, easeFactor: 2.3,
+            theory: "• Động lượng: $\\vec{p} = m\\vec{v}$; Xung lượng: $\\vec{F}\\Delta t = \\Delta\\vec{p}$.\n• Bảo toàn động lượng: $m_1\\vec{v}_1 + m_2\\vec{v}_2 = m_1\\vec{v}'_1 + m_2\\vec{v}'_2$.\n• Va chạm mềm: $v = \\frac{m_1v_1 + m_2v_2}{m_1 + m_2}$.",
+            traps: "Động lượng là đại lượng VECTƠ! Khi hai vật ngược chiều nhau, chiếu lên chiều dương phải có dấu trừ.",
+            casio: "Cộng 2 động lượng vuông góc: $p = \\sqrt{p_1^2 + p_2^2}$.",
+            example: "Vật $1\\text{ kg}$ bay $6\\text{ m/s}$ va chạm mềm vào vật $2\\text{ kg}$ đứng yên $\\Rightarrow v = 2\\text{ m/s}$."
+          },
+
+          // ================= MÔN VẬT LÍ — LỚP 11 (5 thẻ) =================
+          {
+            id: "seed_p11_1", subject: "Vật lí", grade: "11", chapter: "Dao động điều hòa",
+            title: "Đại cương Dao động điều hòa & Vòng tròn lượng giác",
+            mastery: "green", date: d3, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• $x = A\\cos(\\omega t+\\varphi)$; $v = -\\omega A\\sin(\\omega t+\\varphi)$; $a = -\\omega^2 x$.\n• Hệ thức độc lập: $$\\frac{x^2}{A^2} + \\frac{v^2}{(\\omega A)^2} = 1$$",
+            traps: "Quãng đường trong $\\frac{T}{4}$ CHỈ bằng $A$ khi xuất phát từ VTCB hoặc biên!",
+            casio: "Tổng hợp dao động: MENU 2 (Complex), chế độ Radian, nhập $A_1\\angle\\varphi_1 + A_2\\angle\\varphi_2$.",
+            example: "Thời gian ngắn nhất từ $x=0$ đến $x=\\frac{A}{2}$ là $\\frac{T}{12}$."
+          },
+          {
+            id: "seed_p11_2", subject: "Vật lí", grade: "11", chapter: "Dao động điều hòa",
+            title: "Con lắc lò xo, Con lắc đơn & Năng lượng dao động",
+            mastery: "yellow", date: d2, nextReview: offsetDateStr(1), interval: 2, easeFactor: 2.4,
+            theory: "• Cơ năng: $W = \\frac{1}{2}kA^2 = \\frac{1}{2}m\\omega^2 A^2$.\n• Con lắc lò xo: $T = 2\\pi\\sqrt{\\frac{m}{k}}$; Con lắc đơn: $T = 2\\pi\\sqrt{\\frac{l}{g}}$.",
+            traps: "Quên đổi biên độ $A$ từ $cm \\to m$ khi tính cơ năng $W$ (Jun)!",
+            casio: "Động năng và thế năng biến thiên tuần hoàn với tần số $2f$ (chu kì $T/2$).",
+            example: "Tăng chiều dài con lắc đơn lên 4 lần thì chu kì $T$ tăng 2 lần."
+          },
+          {
+            id: "seed_p11_3", subject: "Vật lí", grade: "11", chapter: "Sóng cơ & Giao thoa sóng",
+            title: "Sóng cơ, Giao thoa hai nguồn & Sóng dừng",
+            mastery: "yellow", date: d2, nextReview: d0, interval: 2, easeFactor: 2.3,
+            theory: "• Bước sóng: $\\lambda = vT = \\frac{v}{f}$.\n• Giao thoa 2 nguồn cùng pha: Cực đại $d_2 - d_1 = k\\lambda$; Cực tiểu $d_2 - d_1 = (k + 0{,}5)\\lambda$.\n• Sóng dừng 2 đầu cố định: $l = k\\frac{\\lambda}{2}$.",
+            traps: "Khoảng cách giữa 2 nút liên tiếp (hoặc 2 bụng liên tiếp) là $\\frac{\\lambda}{2}$ (rất hay nhầm thành $\\lambda$!).",
+            casio: "Số cực đại trên $S_1S_2$: đếm số nguyên $k$ thỏa $-\\frac{S_1S_2}{\\lambda} < k < \\frac{S_1S_2}{\\lambda}$.",
+            example: "Dây dài $1\\text{ m}$ cố định 2 đầu có 4 bó sóng $\\Rightarrow \\lambda = 0{,}5\\text{ m}$."
+          },
+          {
+            id: "seed_p11_4", subject: "Vật lí", grade: "11", chapter: "Điện trường & Công lực điện",
+            title: "Điện trường, Công lực điện & Năng lượng Tụ điện",
+            mastery: "green", date: d2, nextReview: offsetDateStr(6), interval: 6, easeFactor: 2.5,
+            theory: "• Lực Coulomb: $F = k\\frac{|q_1q_2|}{\\varepsilon r^2}$; Điện trường đều: $U = Ed$; Công lực điện: $A = qEd$.\n• Tụ điện: $Q = CU$; Năng lượng tụ: $$W = \\frac{1}{2}CU^2 = \\frac{Q^2}{2C}$$",
+            traps: "Trong $A = qEd$, $d$ là hình chiếu độ dịch chuyển lên đường sức điện (có thể âm hoặc dương), KHÔNG phải quãng đường.",
+            casio: "Đổi nhanh: $1\\mu\\text{C} = 10^{-6}\\text{ C}$, $1\\text{ nF} = 10^{-9}\\text{ F}$.",
+            example: "Tụ $C = 2\\mu\\text{F}, U = 100\\text{ V} \\Rightarrow W = 0{,}01\\text{ J}$."
+          },
+          {
+            id: "seed_p11_5", subject: "Vật lí", grade: "11", chapter: "Dòng điện không đổi",
+            title: "Dòng điện không đổi & Định luật Ohm toàn mạch",
+            mastery: "yellow", date: d1, nextReview: offsetDateStr(2), interval: 2, easeFactor: 2.4,
+            theory: "• Định luật Ohm toàn mạch: $$I = \\frac{E}{R_N + r}$$\n• Hiệu điện thế mạch ngoài: $U_N = E - Ir = I R_N$; Hiệu suất nguồn: $H = \\frac{R_N}{R_N + r}$.",
+            traps: "Đoản mạch khi $R_N = 0 \\Rightarrow I_{\\max} = \\frac{E}{r}$.",
+            casio: "Công suất mạch ngoài cực đại khi $R_N = r \\Rightarrow P_{\\max} = \\frac{E^2}{4r}$.",
+            example: "Nguồn $E=12\\text{ V}, r=1\\,\\Omega$ mắc với $R=5\\,\\Omega \\Rightarrow I = 2\\text{ A}, U_N = 10\\text{ V}$."
+          },
+
+          // ================= MÔN VẬT LÍ — LỚP 12 GDPT 2018 (7 thẻ) =================
+          {
+            id: "seed_p12_1", subject: "Vật lí", grade: "12", chapter: "Vật lí nhiệt",
+            title: "Mô hình động học phân tử & Sự chuyển thể của chất",
+            mastery: "green", date: d2, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• Các chất được cấu tạo từ các hạt (phân tử/nguyên tử) chuyển động nhiệt không ngừng; nhiệt độ càng cao chuyển động càng nhanh.\n• Chuyển thể: Nóng chảy (rắn $\\to$ lỏng), Hóa hơi (lỏng $\\to$ khí). Trong suốt quá trình chuyển thể của chất kết tinh, **nhiệt độ không đổi**.",
+            traps: "Nhầm lẫn giữa sự bay hơi (xảy ra ở mọi nhiệt độ trên mặt thoáng) và sự sôi (xảy ra ở nhiệt độ sôi trong cả lòng chất lỏng).",
+            casio: "Đổi thang nhiệt độ: $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.",
+            example: "Nước đá đang tan ở $0^\\circ\\text{C}$ nhận nhiệt lượng để phá vỡ mạng tinh thể, nhiệt độ giữ nguyên $0^\\circ\\text{C}$."
+          },
+          {
+            id: "seed_p12_2", subject: "Vật lí", grade: "12", chapter: "Vật lí nhiệt",
+            title: "Nội năng & Nguyên lí I Nhiệt động lực học (ΔU = A + Q)",
+            mastery: "red", date: d1, nextReview: d0, interval: 1, easeFactor: 2.1,
+            theory: "• Nội năng $U$ phụ thuộc **nhiệt độ $T$ và thể tích $V$**.\n• Nguyên lí I Nhiệt động lực học: $$\\Delta U = A + Q$$\n• **Quy ước dấu:** $Q > 0$ (nhận nhiệt), $Q < 0$ (tỏa nhiệt); $A > 0$ (nhận công / bị nén), $A < 0$ (thực hiện công / giãn nở).",
+            traps: "BẪY DẤU KINH ĐIỂN: Đọc kỹ 'khí thực hiện công' ($A < 0$) và 'khí nhận công' ($A > 0$).",
+            casio: "Đổi toàn bộ năng lượng về Jun ($J$) trước khi tính.",
+            example: "Khí nhận nhiệt $500\\text{ J}$ và giãn nở thực hiện công $200\\text{ J} \\Rightarrow \\Delta U = -200 + 500 = +300\\text{ J}$."
+          },
+          {
+            id: "seed_p12_3", subject: "Vật lí", grade: "12", chapter: "Vật lí nhiệt",
+            title: "Nhiệt dung riêng, Nhiệt nóng chảy riêng & Nhiệt hóa hơi riêng",
+            mastery: "yellow", date: d1, nextReview: d0, interval: 2, easeFactor: 2.3,
+            theory: "• Nhiệt lượng tăng/giảm nhiệt độ: $Q = m c \\Delta T$.\n• Nhiệt nóng chảy: $Q = \\lambda m$.\n• Nhiệt hóa hơi: $Q = L m$.",
+            traps: "Độ biến thiên nhiệt độ $\\Delta T(\\text{K}) = \\Delta t(^\\circ\\text{C})$ (KHÔNG cộng thêm 273 vào $\\Delta t$!).",
+            casio: "Dùng SHIFT SOLVE giải nhanh phương trình cân bằng nhiệt $Q_{\\text{tỏa}} = Q_{\\text{thu}}$.",
+            example: "Đun $2\\text{ kg}$ nước ($c = 4200\\text{ J/kg.K}$) tăng thêm $10^\\circ\\text{C}$ cần $Q = 2\\cdot 4200\\cdot 10 = 84\\text{ kJ}$."
+          },
+          {
+            id: "seed_p12_4", subject: "Vật lí", grade: "12", chapter: "Khí lí tưởng",
+            title: "Các đẳng quá trình & Phương trình trạng thái Khí lí tưởng",
+            mastery: "red", date: d0, nextReview: d0, interval: 1, easeFactor: 2.1,
+            theory: "• Đẳng nhiệt (Boyle): $p_1V_1 = p_2V_2$; Đẳng áp (Charles): $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$.\n• Phương trình Clapeyron: $$pV = nRT = \\frac{m}{M}RT$$",
+            traps: "BẮT BUỘC đổi $t(^\\circ\\text{C}) \\to T(\\text{K}) = t + 273$. Dùng $R = 8{,}31\\text{ J/(mol}\\cdot\\text{K)}$ với $p(\\text{Pa}), V(\\text{m}^3)$.",
+            casio: "Đổi nhanh: $1\\text{ lít} = 10^{-3}\\text{ m}^3$; $1\\text{ atm} = 1{,}013\\times 10^5\\text{ Pa}$.",
+            example: "Khí ở $27^\\circ\\text{C}$ ($300\\text{ K}$) đun đẳng tích lên $327^\\circ\\text{C}$ ($600\\text{ K}$) thì áp suất tăng gấp đôi."
+          },
+          {
+            id: "seed_p12_5", subject: "Vật lí", grade: "12", chapter: "Khí lí tưởng",
+            title: "Động năng phân tử khí lí tưởng & Áp suất khí",
+            mastery: "yellow", date: d1, nextReview: offsetDateStr(2), interval: 2, easeFactor: 2.4,
+            theory: "• Áp suất khí: $$p = \\frac{1}{3}\\mu m \\overline{v^2} = \\frac{2}{3}\\mu \\overline{E_đ}$$\n• Động năng tịnh tiến trung bình: $$\\overline{E_đ} = \\frac{3}{2}kT \\quad (k = 1{,}38\\times 10^{-23}\\text{ J/K})$$",
+            traps: "$\\overline{E_đ}$ CHỈ phụ thuộc nhiệt độ tuyệt đối $T$, KHÔNG phụ thuộc khối lượng hay loại khí!",
+            casio: "Tốc độ căn quân phương $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$ (nhớ đổi $M$ sang $\\text{kg/mol}$!).",
+            example: "Ở cùng nhiệt độ $T$, phân tử $H_2$ và $O_2$ có cùng động năng tịnh tiến trung bình."
+          },
+          {
+            id: "seed_p12_6", subject: "Vật lí", grade: "12", chapter: "Từ trường & Cảm ứng điện từ",
+            title: "Từ trường, Quy tắc bàn tay trái & Lực từ F = BIl sin(α)",
+            mastery: "green", date: d1, nextReview: offsetDateStr(5), interval: 5, easeFactor: 2.5,
+            theory: "• Lực từ lên đoạn dây mang dòng điện: $$F = B I l \\sin\\alpha$$\n• Chiều lực từ: **Quy tắc bàn tay trái** ($\\vec{B}$ đâm vào lòng bàn tay, cổ tay đến ngón tay là $I$, ngón cái chỉ $\\vec{F}$).",
+            traps: "Quên đổi chiều dài dây $l$ từ $\\text{cm} \\to \\text{m}$! Nếu dây song song $\\vec{B}$ ($\\alpha = 0^\\circ$) thì $F = 0$.",
+            casio: "Kiểm tra đơn vị chuẩn SI: $B(\\text{T}), I(\\text{A}), l(\\text{m}) \\Rightarrow F(\\text{N})$.",
+            example: "Dây dài $50\\text{ cm} = 0{,}5\\text{ m}$, $I = 2\\text{ A}$, $B = 0{,}1\\text{ T}$, $\\alpha = 90^\\circ \\Rightarrow F = 0{,}1\\text{ N}$."
+          },
+          {
+            id: "seed_p12_7", subject: "Vật lí", grade: "12", chapter: "Từ trường & Cảm ứng điện từ",
+            title: "Từ thông & Hiện tượng Cảm ứng điện từ (Faraday, Lenz)",
+            mastery: "red", date: d0, nextReview: d0, interval: 1, easeFactor: 2.1,
+            theory: "• Từ thông: $\\Phi = N B S \\cos\\alpha$ ($\\alpha = (\\vec{n}, \\vec{B})$).\n• Suất điện động cảm ứng: $$e_c = -\\frac{\\Delta\\Phi}{\\Delta t}$$\n• Định luật Lenz: Dòng điện cảm ứng có chiều chống lại nguyên nhân sinh ra nó.",
+            traps: "BẪY GÓC $\\alpha$: Nếu đề cho góc $\\beta$ giữa $\\vec{B}$ và **mặt phẳng khung dây** thì phải lấy $\\alpha = 90^\\circ - \\beta$!",
+            casio: "Tính nhanh độ lớn $|e_c| = N\\frac{|\\Delta\\Phi|}{\\Delta t}$.",
+            example: "Đường sức từ hợp mặt phẳng khung dây $30^\\circ \\Rightarrow \\alpha = 60^\\circ \\Rightarrow \\Phi = BS\\cos 60^\\circ = 0{,}5BS$."
+          }
+        ],
+
+        // ================= 6 LỖI SAI MẪU THỰC TẾ =================
+        mistakes: [
+          {
+            id: "seed_err_1", subject: "Toán học", grade: "11", date: d0, resolved: false,
+            situation: "Giải bất phương trình logarit cơ số $0 < a < 1$: $\\log_{0{,}3}(x - 1) \\ge 0$",
+            cause: "Quên đặt điều kiện $x > 1$ và giữ nguyên chiều $\\ge$ khi bỏ $\\log_{0{,}3}$.",
+            solution: "Bước 1: ĐK $x > 1$. Bước 2: Cơ số $0{,}3 < 1$ nên ĐỔI CHIỀU: $x - 1 \\le 0{,}3^0 = 1 \\Leftrightarrow 1 < x \\le 2$."
+          },
+          {
+            id: "seed_err_2", subject: "Vật lí", grade: "12", date: d0, resolved: false,
+            situation: "Áp dụng Nguyên lí I Nhiệt động lực học $\\Delta U = A + Q$",
+            cause: "Khí giãn nở thực hiện công $150\\text{ J}$ và nhận nhiệt $400\\text{ J}$, thay nhầm $A = +150\\text{ J}$.",
+            solution: "Khí thực hiện công (giãn nở) $\\Rightarrow A = -150\\text{ J}$; nhận nhiệt $\\Rightarrow Q = +400\\text{ J} \\Rightarrow \\Delta U = +250\\text{ J}$."
+          },
+          {
+            id: "seed_err_3", subject: "Vật lí", grade: "12", date: d1, resolved: false,
+            situation: "Thay nhiệt độ vào phương trình trạng thái khí lí tưởng $pV = nRT$",
+            cause: "Quên đổi từ độ C sang Kelvin (thay thẳng $t = 27^\\circ\\text{C}$ thay vì $300\\text{ K}$).",
+            solution: "Luôn đổi $T(\\text{K}) = t(^\\circ\\text{C}) + 273$ trước mọi phép tính đẳng quá trình hoặc Clapeyron."
+          },
+          {
+            id: "seed_err_4", subject: "Toán học", grade: "12", date: d1, resolved: false,
+            situation: "Tính tích có hướng $[\\vec{u}, \\vec{v}]$ trong không gian $Oxyz$",
+            cause: "Tính nhẩm tay bị sai dấu tọa độ ở giữa (tung độ $y$).",
+            solution: "Dùng Casio fx-580VN X (MENU 5 $\\to$ `VctA × VctB`) hoặc nhớ quy tắc che cột giữa phải đảo dấu."
+          },
+          {
+            id: "seed_err_5", subject: "Toán học", grade: "12", date: d2, resolved: true,
+            situation: "Tìm số đường tiệm cận đứng của hàm phân thức $y = \\frac{x^2 - 1}{x - 1}$",
+            cause: "Thấy mẫu bằng 0 tại $x = 1$ liền kết luận ngay $x = 1$ là tiệm cận đứng.",
+            solution: "Kiểm tra tử số tại $x = 1$ cũng bằng 0! Rút gọn $y = x + 1$ ($x \\neq 1$) nên đồ thị KHÔNG có tiệm cận đứng."
+          },
+          {
+            id: "seed_err_6", subject: "Vật lí", grade: "12", date: d2, resolved: true,
+            situation: "Tính lực từ $F = B I l \\sin\\alpha$ tác dụng lên đoạn dây dẫn",
+            cause: "Để nguyên chiều dài dây $l = 20\\text{ cm}$ thay vào công thức khiến kết quả lớn gấp 100 lần.",
+            solution: "Luôn đổi chiều dài dây sang mét: $20\\text{ cm} = 0{,}2\\text{ m}$ trước khi nhân."
+          }
+        ],
+
+        // ================= 12 CÂU TRẮC NGHIỆM ABCD =================
+        quizzes: [
+          {
+            id: "seed_q1", subject: "Toán học", grade: "10", date: d3,
+            question: "Trong tam giác $ABC$, định lí Côsin viết đúng là:",
+            options: ["$a^2 = b^2 + c^2 - 2bc\\cos A$", "$a^2 = b^2 + c^2 + 2bc\\cos A$", "$a^2 = b^2 + c^2 - bc\\cos A$", "$a^2 = b^2 - c^2 + 2bc\\cos A$"],
+            correct: 0, explanation: "Định lí Côsin chuẩn: $a^2 = b^2 + c^2 - 2bc\\cos A$."
+          },
+          {
+            id: "seed_q2", subject: "Toán học", grade: "10", date: d3,
+            question: "Có bao nhiêu cách chọn 3 học sinh từ 10 học sinh để lập một nhóm trực nhật?",
+            options: ["$A_{10}^3$", "$C_{10}^3$", "$10!$", "$3!$"],
+            correct: 1, explanation: "Chọn nhóm không phân biệt thứ tự nên dùng tổ hợp $C_{10}^3 = 120$."
+          },
+          {
+            id: "seed_q3", subject: "Toán học", grade: "11", date: d2,
+            question: "Tập nghiệm của bất phương trình $\\log_{0{,}5}(x - 1) > -1$ là:",
+            options: ["$(1; 3)$", "$(3; +\\infty)$", "$(-\\infty; 3)$", "$[1; 3)$"],
+            correct: 0, explanation: "ĐK $x>1$. Cơ số $0{,}5 < 1$ nên đổi chiều: $x - 1 < (0{,}5)^{-1} = 2 \\Rightarrow 1 < x < 3$."
+          },
+          {
+            id: "seed_q4", subject: "Toán học", grade: "11", date: d2,
+            question: "Đạo hàm của hàm số $y = e^{2x+1}$ là:",
+            options: ["$e^{2x+1}$", "$2e^{2x+1}$", "$\\frac{1}{2}e^{2x+1}$", "$(2x+1)e^{2x}$"],
+            correct: 1, explanation: "Áp dụng $(e^u)' = u'e^u \\Rightarrow y' = (2x+1)'e^{2x+1} = 2e^{2x+1}$."
+          },
+          {
+            id: "seed_q5", subject: "Toán học", grade: "12", date: d0,
+            question: "Tiệm cận xiên của đồ thị hàm số $y = \\frac{x^2 + 3x + 5}{x + 1}$ là:",
+            options: ["$y = x + 2$", "$y = x + 3$", "$y = x - 2$", "$y = 2x + 1$"],
+            correct: 0, explanation: "Chia đa thức: $y = x + 2 + \\frac{3}{x+1} \\Rightarrow$ TCX là $y = x + 2$."
+          },
+          {
+            id: "seed_q6", subject: "Toán học", grade: "12", date: d0,
+            question: "Trong $Oxyz$, thể tích tứ diện $ABCD$ được tính theo công thức nào?",
+            options: ["$V = |[\\overrightarrow{AB},\\overrightarrow{AC}]\\cdot\\overrightarrow{AD}|$", "$V = \\frac{1}{2}|[\\overrightarrow{AB},\\overrightarrow{AC}]\\cdot\\overrightarrow{AD}|$", "$V = \\frac{1}{6}|[\\overrightarrow{AB},\\overrightarrow{AC}]\\cdot\\overrightarrow{AD}|$", "$V = \\frac{1}{3}|[\\overrightarrow{AB},\\overrightarrow{AC}]\\cdot\\overrightarrow{AD}|$"],
+            correct: 2, explanation: "Thể tích tứ diện bằng $\\frac{1}{6}$ giá trị tuyệt đối tích hỗn tạp."
+          },
+          {
+            id: "seed_q7", subject: "Vật lí", grade: "10", date: d3,
+            question: "Hệ thức độc lập với thời gian của chuyển động thẳng biến đổi đều là:",
+            options: ["$v^2 - v_0^2 = 2ad$", "$v - v_0 = 2ad$", "$v^2 + v_0^2 = 2ad$", "$v^2 - v_0^2 = ad$"],
+            correct: 0, explanation: "Công thức chuẩn: $v^2 - v_0^2 = 2ad$."
+          },
+          {
+            id: "seed_q8", subject: "Vật lí", grade: "10", date: d3,
+            question: "Một vật khối lượng $m$ chuyển động tròn đều bán kính $r$ với tốc độ $v$. Lực hướng tâm có độ lớn:",
+            options: ["$F_{ht} = m\\frac{v}{r}$", "$F_{ht} = m\\frac{v^2}{r}$", "$F_{ht} = m\\frac{r}{v^2}$", "$F_{ht} = mv^2r$"],
+            correct: 1, explanation: "Gia tốc hướng tâm $a_{ht} = \\frac{v^2}{r} \\Rightarrow F_{ht} = m\\frac{v^2}{r}$."
+          },
+          {
+            id: "seed_q9", subject: "Vật lí", grade: "11", date: d2,
+            question: "Trong sóng dừng trên sợi dây đàn hồi, khoảng cách giữa hai nút sóng liên tiếp bằng:",
+            options: ["Một bước sóng $\\lambda$", "Nửa bước sóng $\\frac{\\lambda}{2}$", "Một phần tư bước sóng $\\frac{\\lambda}{4}$", "Hai bước sóng $2\\lambda$"],
+            correct: 1, explanation: "Hai nút sóng (hoặc hai bụng sóng) liên tiếp cách nhau $\\frac{\\lambda}{2}$."
+          },
+          {
+            id: "seed_q10", subject: "Vật lí", grade: "11", date: d2,
+            question: "Năng lượng điện trường tích trữ trong tụ điện có điện dung $C$, hiệu điện thế $U$ là:",
+            options: ["$W = CU^2$", "$W = \\frac{1}{2}CU^2$", "$W = \\frac{1}{2}C^2U$", "$W = \\frac{U^2}{2C}$"],
+            correct: 1, explanation: "Năng lượng tụ điện: $W = \\frac{1}{2}CU^2 = \\frac{Q^2}{2C}$."
+          },
+          {
+            id: "seed_q11", subject: "Vật lí", grade: "12", date: d0,
+            question: "Truyền nhiệt lượng $Q = 100\\text{ J}$ cho khối khí, khí giãn nở thực hiện công $60\\text{ J}$. Độ biến thiên nội năng $\\Delta U$ là:",
+            options: ["$160\\text{ J}$", "$40\\text{ J}$", "$-40\\text{ J}$", "$-160\\text{ J}$"],
+            correct: 1, explanation: "Nhận nhiệt $Q = +100\\text{ J}$, thực hiện công $A = -60\\text{ J} \\Rightarrow \\Delta U = A + Q = +40\\text{ J}$."
+          },
+          {
+            id: "seed_q12", subject: "Vật lí", grade: "12", date: d0,
+            question: "Khung dây diện tích $S$ đặt trong từ trường đều $\\vec{B}$ sao cho $\\vec{B}$ hợp với MẶT PHẲNG khung dây góc $30^\\circ$. Từ thông qua 1 vòng dây là:",
+            options: ["$BS\\cos 30^\\circ$", "$BS\\sin 30^\\circ$", "$BS\\tan 30^\\circ$", "$0$"],
+            correct: 1, explanation: "Góc giữa $\\vec{B}$ và pháp tuyến là $\\alpha = 90^\\circ - 30^\\circ = 60^\\circ \\Rightarrow \\Phi = BS\\cos 60^\\circ = BS\\sin 30^\\circ$."
+          }
+        ],
+
+        // ================= 3 NHẬT KÝ MẪU =================
+        dailyLogs: [
+          {
+            id: "seed_log_1", date: d0, subject: "Tất cả", goal: "Tổng ôn Tiệm cận xiên, Bayes & Từ thông",
+            content: "Hôm nay đã hệ thống lại công thức Bayes và bẫy góc $\\alpha = 90^\\circ - \\beta$ trong bài toán Từ thông. Cần luyện thêm 10 câu trắc nghiệm.",
+            checklist: [
+              { text: "Ôn 5 thẻ đến hạn SRS trên Flashcard 3D", done: true },
+              { text: "Hoàn thành 12 câu Trắc nghiệm ABCD", done: false },
+              { text: "Sao lưu dữ liệu lên GitHub Gist", done: false }
+            ]
+          },
+          {
+            id: "seed_log_2", date: d1, subject: "Vật lí", goal: "Nắm chắc Khí lí tưởng & Nguyên lí I NĐLH",
+            content: "Đã làm rõ quy ước dấu $A, Q$ trong $\\Delta U = A + Q$ và luôn nhớ đổi độ C sang Kelvin trước khi thay vào $pV = nRT$.",
+            checklist: [
+              { text: "Ghi nhớ hằng số $R = 8{,}31$ và $k = 1{,}38\\times 10^{-23}$", done: true },
+              { text: "Ghi lại 2 lỗi sai vào Sổ Lỗi Sai", done: true }
+            ]
+          },
+          {
+            id: "seed_log_3", date: d2, subject: "Toán học", goal: "Rà soát nền tảng Toán 11 (Logarit & Hình không gian)",
+            content: "Ôn lại bất phương trình Logarit cơ số $0 < a < 1$ và các mẹo bấm Casio tích có hướng Oxyz.",
+            checklist: [
+              { text: "Bấm thử tích có hướng bằng MENU 5 Casio", done: true },
+              { text: "Rà soát lỗi sai tiệm cận đứng", done: true }
+            ]
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & 3-LAYER DATA PROTECTION ENGINE
+    // =========================================================================
+    let state = null;
+    let ghConfig = { token: '', gistId: '', autoSync: false, lastSyncAt: null };
+    let currentSection = 'dashboard';
+    let expandedCards = new Set(['seed_m12_1', 'seed_p12_2']);
+    let activeLatexInput = null;
+    let confirmCallback = null;
+    let autoSyncTimer = null;
+
+    // Filters
+    let dailyFilter = { selectedDate: 'ALL', subject: 'Tất cả', grade: 'Tất cả', type: 'Tất cả' };
+    let mathFilter = { grade: 'Tất cả', chapter: 'Tất cả', mastery: 'all', search: '' };
+    let physFilter = { grade: 'Tất cả', chapter: 'Tất cả', mastery: 'all', search: '' };
+    let mistakeFilter = { subject: 'Tất cả', grade: 'Tất cả', status: 'all' };
+    let quizState = { subject: 'Tất cả', grade: 'Tất cả', list: [], idx: 0, score: 0, answered: false, selectedOpt: null };
+    let fcState = { subject: 'Tất cả', grade: 'Tất cả', onlyDue: false, list: [], idx: 0, flipped: false };
+
+    function loadGhConfig() {
+      try {
+        const raw = localStorage.getItem(GH_CONFIG_KEY);
+        if (raw) ghConfig = { ...ghConfig, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveGhConfig() {
+      try { localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig)); } catch (e) {}
+    }
+
+    // Non-Destructive Merge: adds new items by ID without overwriting user edits/progress or restoring deleted seeds
+    function nonDestructiveMerge(baseState, incomingData, respectDeletedSeeds = true) {
+      const deletedSet = new Set(baseState.deletedSeedIds || []);
+      let addedCount = 0;
+
+      ['cards', 'mistakes', 'quizzes', 'dailyLogs'].forEach(key => {
+        if (!Array.isArray(baseState[key])) baseState[key] = [];
+        const existingIds = new Set(baseState[key].map(x => x.id));
+        const incomingArr = Array.isArray(incomingData[key]) ? incomingData[key] : [];
+        incomingArr.forEach(item => {
+          if (!item || !item.id) return;
+          if (respectDeletedSeeds && deletedSet.has(item.id)) return;
+          if (!existingIds.has(item.id)) {
+            baseState[key].push(item);
+            existingIds.add(item.id);
+            addedCount++;
+          }
+        });
+      });
+
+      if (Array.isArray(incomingData.studyDates)) {
+        const dSet = new Set(baseState.studyDates || []);
+        incomingData.studyDates.forEach(d => dSet.add(d));
+        baseState.studyDates = [...dSet];
+      }
+      return addedCount;
+    }
+
+    function loadStateFromLocal() {
+      const seed = getSeedData();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            examDate: parsed.examDate || seed.examDate,
+            deletedSeedIds: Array.isArray(parsed.deletedSeedIds) ? parsed.deletedSeedIds : [],
+            studyDates: Array.isArray(parsed.studyDates) ? parsed.studyDates : [],
+            lastModified: parsed.lastModified || new Date().toISOString(),
+            lastBackupAt: parsed.lastBackupAt || null,
+            cards: Array.isArray(parsed.cards) ? parsed.cards : [],
+            mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+            quizzes: Array.isArray(parsed.quizzes) ? parsed.quizzes : [],
+            dailyLogs: Array.isArray(parsed.dailyLogs) ? parsed.dailyLogs : []
+          };
+          const added = nonDestructiveMerge(state, seed, true);
+          if (added > 0) saveStateLocal(false);
+        } else {
+          state = seed;
+          saveStateLocal(false);
+        }
+      } catch (e) {
+        state = seed;
+      }
+    }
+
+    // Auto-fetch optional ./updates.json when hosted on GitHub Pages
+    async function checkExternalUpdatesJson() {
+      try {
+        const res = await fetch('./updates.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const added = nonDestructiveMerge(state, data, true);
+        if (added > 0) {
+          saveStateLocal(false);
+          updateSidebarCounters();
+          renderCurrentSection();
+          showToast(`Đã tự động gộp ${added} mục mới từ updates.json!`);
+        }
+      } catch (e) {
+        // Silent fallback if updates.json does not exist
+      }
+    }
+
+    function recordStudyActivity(dateIso = todayStr()) {
+      if (!Array.isArray(state.studyDates)) state.studyDates = [];
+      if (!state.studyDates.includes(dateIso)) state.studyDates.push(dateIso);
+    }
+
+    function saveStateLocal(triggerAutoSync = true) {
+      state.lastModified = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setSyncStatus('Đã lưu cục bộ', 'bg-emerald-500');
+      } catch (e) {
+        setSyncStatus('Lỗi bộ nhớ trình duyệt', 'bg-rose-500');
+      }
+      updateSidebarCounters();
+
+      if (triggerAutoSync && ghConfig.autoSync && ghConfig.token) {
+        clearTimeout(autoSyncTimer);
+        setSyncStatus('Đang chờ đồng bộ GitHub...', 'bg-amber-500');
+        autoSyncTimer = setTimeout(() => {
+          pushToGitHubGist(true);
+        }, 5000);
+      }
+    }
+
+    function setSyncStatus(text, dotCls = 'bg-emerald-500') {
+      const el = document.getElementById('syncStatusText');
+      const dot = document.getElementById('syncStatusDot');
+      if (el) el.textContent = text;
+      if (dot) dot.className = `w-2 h-2 rounded-full shrink-0 ${dotCls}`;
+    }
+
+    function needsBackupReminder() {
+      const refTime = ghConfig.lastSyncAt || state.lastBackupAt;
+      if (!refTime) return true;
+      const diffDays = (Date.now() - new Date(refTime).getTime()) / (1000 * 60 * 60 * 24);
+      return diffDays >= 7;
+    }
+
+    // =========================================================================
+    // 4. GITHUB PRIVATE GIST SYNC (LAYER 2)
+    // =========================================================================
+    async function pushToGitHubGist(silent = false) {
+      if (!ghConfig.token) {
+        if (!silent) showToast('Vui lòng nhập GitHub Token trước!', 'error');
+        return;
+      }
+      setSyncStatus('Đang đẩy lên GitHub...', 'bg-indigo-500 animate-pulse');
+      const payload = JSON.stringify(state, null, 2);
+      const body = {
+        description: "Trung's Notebooks — Backup dữ liệu ôn thi THPTQG 2027",
+        public: false,
+        files: { "trungs-notebooks-backup.json": { content: payload } }
+      };
+
+      try {
+        const url = ghConfig.gistId
+          ? `https://api.github.com/gists/${ghConfig.gistId}`
+          : 'https://api.github.com/gists';
+        const method = ghConfig.gistId ? 'PATCH' : 'POST';
+
+        const res = await fetch(url, {
+          method,
+          headers: {
+            'Authorization': `token ${ghConfig.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const data = await res.json();
+        if (data.id && !ghConfig.gistId) ghConfig.gistId = data.id;
+        ghConfig.lastSyncAt = new Date().toISOString();
+        state.lastBackupAt = ghConfig.lastSyncAt;
+        saveGhConfig();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setSyncStatus('Đã đồng bộ GitHub', 'bg-emerald-500');
+        if (!silent) showToast('Đã đẩy dữ liệu lên GitHub Private Gist thành công!');
+        if (currentSection === 'datahub' || currentSection === 'dashboard') renderCurrentSection();
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('Lỗi đồng bộ GitHub', 'bg-rose-500');
+        if (!silent) showToast('Không thể kết nối GitHub Gist. Kiểm tra lại Token (quyền gist) hoặc Gist ID!', 'error');
+      }
+    }
+
+    async function pullFromGitHubGist(mode = 'merge') {
+      if (!ghConfig.token || !ghConfig.gistId) {
+        showToast('Cần có cả GitHub Token và Gist ID để tải về!', 'error');
+        return;
+      }
+      setSyncStatus('Đang tải từ GitHub...', 'bg-indigo-500 animate-pulse');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${ghConfig.gistId}`, {
+          headers: {
+            'Authorization': `token ${ghConfig.token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const data = await res.json();
+        const fileObj = data.files['trungs-notebooks-backup.json'] || Object.values(data.files)[0];
+        if (!fileObj || !fileObj.content) throw new Error('Gist trống');
+        const remoteState = JSON.parse(fileObj.content);
+
+        if (mode === 'replace') {
+          state = remoteState;
+          saveStateLocal(false);
+          showToast('Đã ghi đè dữ liệu từ GitHub Gist thành công!');
+        } else {
+          const added = nonDestructiveMerge(state, remoteState, false);
+          saveStateLocal(false);
+          showToast(`Đã tải về và gộp thêm ${added} mục mới từ GitHub!`);
+        }
+        ghConfig.lastSyncAt = new Date().toISOString();
+        saveGhConfig();
+        setSyncStatus('Đã đồng bộ GitHub', 'bg-emerald-500');
+        renderCurrentSection();
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('Lỗi tải từ GitHub', 'bg-rose-500');
+        showToast('Không thể tải Gist. Kiểm tra lại Token và Gist ID!', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 5. UI UTILITIES: THEME, KATEX, TOAST, NAVIGATION
+    // =========================================================================
+    function renderKaTeX(targetEl = document.body) {
+      if (typeof renderMathInElement === 'function' && targetEl) {
+        try {
+          renderMathInElement(targetEl, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    const escapeHtml = (s) => s ? String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : '';
+    const formatText = (s) => escapeHtml(s).replace(/\n/g, '<br>');
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800 dark:bg-slate-700' : 'bg-emerald-600';
+      div.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-white text-sm font-medium fade-in ${bg}`;
+      div.textContent = msg;
+      box.appendChild(div);
+      setTimeout(() => div.remove(), 3000);
+    }
+
+    window.toggleTheme = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.documentElement.classList.toggle('light', !isDark);
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      lucide.createIcons();
+      renderKaTeX(document.getElementById(`sec-${currentSection}`));
+    };
+
+    window.toggleMobileSidebar = (show) => {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobileOverlay');
+      sb.classList.toggle('-translate-x-full', !show);
+      ov.classList.toggle('hidden', !show);
+    };
+
+    window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+
+    window.confirmAction = (title, message, cb) => {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = cb;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    };
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      closeModal('confirmModal');
+      if (typeof confirmCallback === 'function') confirmCallback();
+      confirmCallback = null;
+    });
+
+    function getDueCards() {
+      const today = todayStr();
+      return state.cards.filter(c => c.mastery === 'red' || (c.nextReview && c.nextReview <= today));
+    }
+
+    function updateSidebarCounters() {
+      if (!state) return;
+      document.getElementById('navMathCount').textContent = state.cards.filter(c => c.subject === 'Toán học').length;
+      document.getElementById('navPhysCount').textContent = state.cards.filter(c => c.subject === 'Vật lí').length;
+      document.getElementById('navMistakeCount').textContent = state.mistakes.filter(m => !m.resolved).length;
+      document.getElementById('navQuizCount').textContent = state.quizzes.length;
+      document.getElementById('navDueCount').textContent = getDueCards().length;
+      const dot = document.getElementById('navBackupDot');
+      if (dot) {
+        if (needsBackupReminder()) {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        }
+      }
+    }
+
+    const SECTION_TITLES = {
+      dashboard: "Trung's Notebooks • Tổng quan",
+      daily: "Cập nhật theo ngày",
+      math: "Môn Toán (10–11–12)",
+      physics: "Môn Vật lí (10–11–12)",
+      mistakes: "Sổ Lỗi Sai",
+      quiz: "Trắc Nghiệm ABCD",
+      flashcards: "Flashcard & SRS",
+      datahub: "GitHub Sync & Sao lưu"
+    };
+
+    window.switchSection = (secName) => {
+      currentSection = secName;
+      toggleMobileSidebar(false);
+      document.getElementById('mobileHeaderTitle').textContent = SECTION_TITLES[secName] || "Trung's Notebooks";
+
+      document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`sec-${secName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const active = btn.dataset.sec === secName;
+        if (active) {
+          const activeColor = secName === 'physics' ? 'bg-amber-500 text-white shadow-sm' : 'bg-brand-600 text-white shadow-sm';
+          btn.className = `nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${activeColor}`;
+        } else {
+          btn.className = 'nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+        }
+      });
+
+      if (secName === 'quiz') initQuizList(false);
+      if (secName === 'flashcards') initFlashcardList(false);
+      renderCurrentSection();
+    };
+
+    function renderCurrentSection() {
+      if (currentSection === 'dashboard') renderDashboard();
+      if (currentSection === 'daily') renderDailyHub();
+      if (currentSection === 'math') renderSubjectSpace('Toán học', 'sec-math', mathFilter);
+      if (currentSection === 'physics') renderSubjectSpace('Vật lí', 'sec-physics', physFilter);
+      if (currentSection === 'mistakes') renderMistakesSection();
+      if (currentSection === 'quiz') renderQuizSection();
+      if (currentSection === 'flashcards') renderFlashcardsSection();
+      if (currentSection === 'datahub') renderDataHub();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. HEATMAP & STREAK
+    // =========================================================================
+    function getDailyActivityCounts() {
+      const map = {};
+      const add = (d) => { if (d) map[d] = (map[d] || 0) + 1; };
+      state.cards.forEach(c => add(c.date));
+      state.mistakes.forEach(m => add(m.date));
+      state.quizzes.forEach(q => add(q.date));
+      (state.dailyLogs || []).forEach(j => add(j.date));
+      (state.studyDates || []).forEach(d => add(d));
+      return map;
+    }
+
+    function calculateStreak(activityMap) {
+      let streak = 0;
+      for (let i = 0; i < 365; i++) {
+        const d = offsetDateStr(-i);
+        if (activityMap[d] && activityMap[d] > 0) streak++;
+        else if (i === 0) continue;
+        else break;
+      }
+      return streak;
+    }
+
+    // =========================================================================
+    // 7. SECTION 1: DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      const sec = document.getElementById('sec-dashboard');
+      const target = new Date(state.examDate + 'T07:30:00');
+      const daysLeft = Math.max(0, Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24)));
+      const activityMap = getDailyActivityCounts();
+      const streak = calculateStreak(activityMap);
+      const dueCards = getDueCards();
+      const remindBackup = needsBackupReminder();
+
+      const buildSubjectProgress = (subj, accentBg, accentText, borderCls) => {
+        const cards = state.cards.filter(c => c.subject === subj);
+        const green = cards.filter(c => c.mastery === 'green').length;
+        const pct = cards.length ? Math.round((green / cards.length) * 100) : 0;
+        const gradesHtml = ['10', '11', '12'].map(g => {
+          const gCards = cards.filter(c => c.grade === g);
+          const gGreen = gCards.filter(c => c.mastery === 'green').length;
+          const gPct = gCards.length ? Math.round((gGreen / gCards.length) * 100) : 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-medium">
+                <span>Lớp ${g} (${gCards.length} thẻ)</span>
+                <span class="font-bold ${accentText}">${gPct}%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div style="width:${gPct}%" class="h-full ${accentBg} transition-all"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white dark:bg-slate-900 border ${borderCls} rounded-2xl p-5 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-extrabold">${subj} (Lớp 10–11–12)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tổng ${cards.length} thẻ • Thành thạo ${green} thẻ</p>
+              </div>
+              <span class="text-2xl font-black ${accentText}">${pct}%</span>
+            </div>
+            <div class="space-y-2.5">${gradesHtml}</div>
+            <button onclick="switchSection('${subj === 'Toán học' ? 'math' : 'physics'}')" class="w-full py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+              Mở Không gian ${subj} &rarr;
+            </button>
+          </div>
+        `;
+      };
+
+      const heatmapCells = [];
+      for (let i = 29; i >= 0; i--) {
+        const iso = offsetDateStr(-i);
+        const cnt = activityMap[iso] || 0;
+        let color = 'bg-slate-100 dark:bg-slate-800';
+        if (cnt >= 5) color = 'bg-emerald-600';
+        else if (cnt >= 3) color = 'bg-emerald-500';
+        else if (cnt >= 1) color = 'bg-emerald-300 dark:bg-emerald-700';
+        heatmapCells.push(`
+          <button onclick="jumpToDailyDate('${iso}')" title="${iso.split('-').reverse().join('/')}: ${cnt} hoạt động" class="h-8 rounded-lg ${color} hover:ring-2 hover:ring-brand-500 transition flex items-center justify-center text-[10px] font-bold ${cnt >= 3 ? 'text-white' : 'text-slate-500 dark:text-slate-400'}">
+            ${cnt > 0 ? cnt : ''}
+          </button>
+        `);
+      }
+
+      sec.innerHTML = `
+        <!-- Hero Banner -->
+        <div class="rounded-3xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-700 text-white p-6 sm:p-7 shadow-xl shadow-brand-500/15 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-300"></i> Chuỗi học liên tiếp: <b>${streak} ngày</b>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Trung's Notebooks</h2>
+            <p class="text-indigo-100 text-sm max-w-xl">Ôn thi THPTQG 2027 • Toán & Vật Lí chuẩn GDPT 2018. Tự động bảo vệ tiến độ 3 lớp khi chạy trên GitHub Pages.</p>
+          </div>
+          <div onclick="openExamDateModal()" class="cursor-pointer bg-white/15 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:px-6 text-center transition shrink-0">
+            <div class="text-[11px] uppercase tracking-widest text-indigo-100 font-semibold">Đếm ngược THPTQG 2027</div>
+            <div class="text-4xl font-black my-1">${daysLeft} <span class="text-base font-bold">ngày</span></div>
+            <div class="text-xs text-indigo-100 flex items-center justify-center gap-1">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${state.examDate.split('-').reverse().join('/')} (Sửa)
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Protection Status Card -->
+        <div class="bg-white dark:bg-slate-900 border ${remindBackup ? 'border-amber-300 dark:border-amber-800' : 'border-emerald-200 dark:border-emerald-900/60'} rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="p-2 rounded-xl ${remindBackup ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'} shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs space-y-0.5">
+              <div class="font-bold text-sm">Trạng thái bảo vệ dữ liệu (GitHub Pages Ready)</div>
+              <div class="text-slate-500 dark:text-slate-400">
+                Cập nhật cục bộ cuối: <b>${new Date(state.lastModified).toLocaleString('vi-VN')}</b> •
+                GitHub Gist: <b>${ghConfig.lastSyncAt ? 'Đã đồng bộ ' + new Date(ghConfig.lastSyncAt).toLocaleDateString('vi-VN') : 'Chưa kết nối'}</b>
+              </div>
+              ${remindBackup ? `<div class="text-amber-600 dark:text-amber-400 font-semibold">⚠️ Đã hơn 7 ngày chưa sao lưu JSON hoặc đồng bộ GitHub Gist.</div>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Tải JSON ngay</button>
+            <button onclick="switchSection('datahub')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white">GitHub Sync</button>
+          </div>
+        </div>
+
+        <!-- Separate Subject Progress -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${buildSubjectProgress('Toán học', 'bg-indigo-600', 'text-indigo-600 dark:text-indigo-400', 'border-indigo-200/80 dark:border-indigo-900/60')}
+          ${buildSubjectProgress('Vật lí', 'bg-amber-500', 'text-amber-600 dark:text-amber-400', 'border-amber-200/80 dark:border-amber-900/60')}
+        </div>
+
+        <!-- 30-Day Activity Heatmap -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-emerald-500"></i> Biểu đồ nhiệt hoạt động 30 ngày gần nhất</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Di chuột để xem chi tiết, bấm vào từng ngày để mở Nhật ký ngày đó.</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span>Ít</span>
+              <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800"></span>
+              <span class="w-3 h-3 rounded bg-emerald-300 dark:bg-emerald-700"></span>
+              <span class="w-3 h-3 rounded bg-emerald-500"></span>
+              <span class="w-3 h-3 rounded bg-emerald-600"></span>
+              <span>Nhiều</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-10 sm:grid-cols-15 gap-1.5">${heatmapCells.join('')}</div>
+        </div>
+
+        <!-- SRS Due Today -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-rose-500"></i> Thẻ đến hạn ôn tập SRS hôm nay (${dueCards.length} thẻ)</h3>
+            <button onclick="fcState.onlyDue=true;switchSection('flashcards')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Ôn ngay bằng Flashcard 3D &rarr;</button>
+          </div>
+          ${dueCards.length === 0 ? `<p class="text-sm text-slate-400 text-center py-6">Bạn đã hoàn thành toàn bộ thẻ đến hạn hôm nay! 🎉</p>` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${dueCards.slice(0, 6).map(c => `
+                <div onclick="fcState.onlyDue=true;switchSection('flashcards')" class="cursor-pointer p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 bg-slate-50/70 dark:bg-slate-800/40 transition">
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="font-bold ${c.subject === 'Toán học' ? 'text-indigo-600 dark:text-indigo-400' : 'text-amber-600 dark:text-amber-400'}">${c.subject} • Lớp ${c.grade}</span>
+                    <span>${c.mastery === 'red' ? '🔴' : '🟡'}</span>
+                  </div>
+                  <div class="font-semibold text-sm line-clamp-2">${escapeHtml(c.title)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    window.openExamDateModal = () => {
+      document.getElementById('examDateInput').value = state.examDate;
+      document.getElementById('examDateModal').classList.remove('hidden');
+    };
+    window.saveExamDate = () => {
+      const v = document.getElementById('examDateInput').value;
+      if (v) { state.examDate = v; saveStateLocal(); closeModal('examDateModal'); renderDashboard(); showToast('Đã cập nhật ngày thi!'); }
+    };
+    window.jumpToDailyDate = (iso) => {
+      dailyFilter.selectedDate = iso;
+      switchSection('daily');
+    };
+    window.jumpToCard = (id) => {
+      const c = state.cards.find(x => x.id === id);
+      if (!c) return;
+      expandedCards.add(id);
+      if (c.subject === 'Toán học') {
+        mathFilter = { grade: c.grade, chapter: 'Tất cả', mastery: 'all', search: '' };
+        switchSection('math');
+      } else {
+        physFilter = { grade: c.grade, chapter: 'Tất cả', mastery: 'all', search: '' };
+        switchSection('physics');
+      }
+      setTimeout(() => document.getElementById(`card-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+    };
+
+    // =========================================================================
+    // 8. SECTION 2: DAILY UPDATE HUB
+    // =========================================================================
+    function collectAllTimelineItems() {
+      const items = [];
+      state.cards.forEach(c => items.push({
+        type: 'Kiến thức', date: c.date || todayStr(),
+        subject: c.subject, grade: c.grade, title: c.title,
+        subtitle: c.chapter, body: c.theory, id: c.id
+      }));
+      state.mistakes.forEach(m => items.push({
+        type: 'Lỗi sai', date: m.date || todayStr(),
+        subject: m.subject, grade: m.grade, title: m.situation || 'Lỗi sai cần tránh',
+        subtitle: m.resolved ? '✅ Đã khắc phục' : '⏳ Cần khắc phục', body: m.cause, id: m.id
+      }));
+      state.quizzes.forEach(q => items.push({
+        type: 'Trắc nghiệm', date: q.date || todayStr(),
+        subject: q.subject, grade: q.grade, title: 'Câu hỏi Trắc nghiệm ABCD',
+        subtitle: `Đáp án đúng: ${['A','B','C','D'][q.correct]}`, body: q.question, id: q.id
+      }));
+      (state.dailyLogs || []).forEach(j => items.push({
+        type: 'Nhật ký', date: j.date || todayStr(),
+        subject: j.subject || 'Tất cả', grade: '', title: j.goal || 'Nhật ký học tập',
+        subtitle: '', body: j.content, checklist: j.checklist || [], id: j.id
+      }));
+      return items;
+    }
+
+    function renderDailyHub() {
+      const sec = document.getElementById('sec-daily');
+      const allItems = collectAllTimelineItems();
+      const uniqueDates = [...new Set(allItems.map(i => i.date))].sort((a, b) => b.localeCompare(a));
+
+      const filtered = allItems.filter(i => {
+        if (dailyFilter.selectedDate !== 'ALL' && i.date !== dailyFilter.selectedDate) return false;
+        if (dailyFilter.subject !== 'Tất cả' && i.subject !== dailyFilter.subject && i.subject !== 'Tất cả') return false;
+        if (dailyFilter.grade !== 'Tất cả' && i.grade && i.grade !== dailyFilter.grade) return false;
+        if (dailyFilter.type !== 'Tất cả' && i.type !== dailyFilter.type) return false;
+        return true;
+      });
+
+      const grouped = {};
+      filtered.forEach(i => {
+        if (!grouped[i.date]) grouped[i.date] = [];
+        grouped[i.date].push(i);
+      });
+      const sortedDates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+      const activeDate = dailyFilter.selectedDate === 'ALL' ? todayStr() : dailyFilter.selectedDate;
+
+      sec.innerHTML = `
+        <!-- Daily Journal & Quick Add -->
+        <div class="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/60 rounded-2xl p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold flex items-center gap-2"><i data-lucide="calendar-plus" class="w-5 h-5 text-emerald-500"></i> Cập nhật ngày ${activeDate.split('-').reverse().join('/')}</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ghi nhật ký, mục tiêu checklist hoặc thêm nhanh kiến thức/lỗi sai gắn tự động ngày đang chọn.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openCardModal(null, 'Toán học', '12', '${activeDate}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">+ Kiến thức Toán</button>
+              <button onclick="openCardModal(null, 'Vật lí', '12', '${activeDate}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300">+ Kiến thức Vật lí</button>
+              <button onclick="openMistakeModal(null, '${activeDate}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300">+ Lỗi sai</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input id="quickLogGoal" type="text" placeholder="Mục tiêu hôm nay (VD: Ôn xong Tích phân & Khí lí tưởng)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="quickLogChecklist" type="text" placeholder="Checklist công việc (cách nhau dấu ; )" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            <textarea id="quickLogContent" rows="2" placeholder="Nội dung đã học, cảm nhận / lưu ý quan trọng (hỗ trợ KaTeX $...$)" class="md:col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <select id="quickLogSubject" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs">
+              <option value="Tất cả">Toán & Vật lí</option>
+              <option value="Toán học">Toán học</option>
+              <option value="Vật lí">Vật lí</option>
+            </select>
+            <button onclick="saveQuickDailyLog('${activeDate}')" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Lưu Nhật Ký Ngày</button>
+          </div>
+        </div>
+
+        <!-- Date Picker + Quick Scroll Pills -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-500">Chọn ngày:</span>
+              <input type="date" value="${dailyFilter.selectedDate === 'ALL' ? '' : dailyFilter.selectedDate}" onchange="dailyFilter.selectedDate = this.value || 'ALL'; renderDailyHub()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs" />
+            </div>
+            <select onchange="dailyFilter.subject=this.value;renderDailyHub()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs">
+              <option value="Tất cả" ${dailyFilter.subject==='Tất cả'?'selected':''}>Tất cả môn</option>
+              <option value="Toán học" ${dailyFilter.subject==='Toán học'?'selected':''}>Toán học</option>
+              <option value="Vật lí" ${dailyFilter.subject==='Vật lí'?'selected':''}>Vật lí</option>
+            </select>
+            <select onchange="dailyFilter.type=this.value;renderDailyHub()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs">
+              <option value="Tất cả" ${dailyFilter.type==='Tất cả'?'selected':''}>Mọi loại mục</option>
+              <option value="Nhật ký" ${dailyFilter.type==='Nhật ký'?'selected':''}>Nhật ký</option>
+              <option value="Kiến thức" ${dailyFilter.type==='Kiến thức'?'selected':''}>Kiến thức</option>
+              <option value="Lỗi sai" ${dailyFilter.type==='Lỗi sai'?'selected':''}>Lỗi sai</option>
+              <option value="Trắc nghiệm" ${dailyFilter.type==='Trắc nghiệm'?'selected':''}>Trắc nghiệm</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <button onclick="dailyFilter.selectedDate='ALL';renderDailyHub()" class="px-3 py-1 rounded-lg text-xs font-semibold shrink-0 transition ${dailyFilter.selectedDate==='ALL' ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Tất cả các ngày</button>
+            ${uniqueDates.map(d => `
+              <button onclick="dailyFilter.selectedDate='${d}';renderDailyHub()" class="px-3 py-1 rounded-lg text-xs font-medium shrink-0 transition ${dailyFilter.selectedDate===d ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                📅 ${d === todayStr() ? 'Hôm nay' : d === offsetDateStr(-1) ? 'Hôm qua' : d.split('-').reverse().join('/')}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="space-y-6">
+          ${sortedDates.length === 0 ? `<div class="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-400">Không có hoạt động nào phù hợp bộ lọc.</div>` : sortedDates.map(dateKey => `
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300">📅 ${friendlyDateLabel(dateKey)}</span>
+                <span class="text-xs text-slate-400">${grouped[dateKey].length} mục</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pl-2.5 border-l-2 border-slate-200 dark:border-slate-800">
+                ${grouped[dateKey].map(item => {
+                  const typeBadge = item.type === 'Kiến thức' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+                    : item.type === 'Lỗi sai' ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'
+                    : item.type === 'Trắc nghiệm' ? 'bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300'
+                    : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+                  return `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs space-y-2">
+                      <div class="flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="px-2 py-0.5 rounded-md font-bold ${typeBadge}">${item.type}</span>
+                          <span class="font-semibold text-slate-500 dark:text-slate-400">${item.subject}${item.grade ? ' • Lớp ' + item.grade : ''}</span>
+                        </div>
+                        ${item.type === 'Kiến thức' ? `<button onclick="jumpToCard('${item.id}')" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Xem thẻ &rarr;</button>` : ''}
+                      </div>
+                      <div class="font-bold text-sm">${escapeHtml(item.title)}</div>
+                      ${item.subtitle ? `<div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(item.subtitle)}</div>` : ''}
+                      <div class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${formatText(item.body)}</div>
+                      ${item.type === 'Nhật ký' ? `
+                        <div class="pt-2 space-y-1.5 border-t border-slate-100 dark:border-slate-800">
+                          ${(item.checklist || []).map((chk, ci) => `
+                            <label class="flex items-center gap-2 text-xs cursor-pointer">
+                              <input type="checkbox" ${chk.done ? 'checked' : ''} onchange="toggleLogChecklist('${item.id}', ${ci})" class="rounded text-emerald-600" />
+                              <span class="${chk.done ? 'line-through text-slate-400' : ''}">${escapeHtml(chk.text)}</span>
+                            </label>
+                          `).join('')}
+                          <div class="flex gap-1.5 pt-1">
+                            <input id="addChk-${item.id}" type="text" placeholder="+ Thêm việc cần làm..." class="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-xs" />
+                            <button onclick="addLogChecklistItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-semibold">Thêm</button>
+                          </div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      renderKaTeX(sec);
+    }
+
+    window.saveQuickDailyLog = (dateIso) => {
+      const goal = document.getElementById('quickLogGoal').value.trim();
+      const content = document.getElementById('quickLogContent').value.trim();
+      const chkRaw = document.getElementById('quickLogChecklist').value.trim();
+      const subject = document.getElementById('quickLogSubject').value;
+      if (!content && !goal) { showToast('Nhập mục tiêu hoặc nội dung nhật ký!', 'error'); return; }
+      const checklist = chkRaw ? chkRaw.split(';').map(s => s.trim()).filter(Boolean).map(text => ({ text, done: false })) : [];
+      if (!state.dailyLogs) state.dailyLogs = [];
+      state.dailyLogs.unshift({ id: 'log_' + Date.now(), date: dateIso, subject, goal: goal || 'Nhật ký học tập', content, checklist });
+      recordStudyActivity(dateIso);
+      saveStateLocal();
+      renderDailyHub();
+      showToast('Đã lưu nhật ký học tập!');
+    };
+
+    window.toggleLogChecklist = (logId, idx) => {
+      const log = (state.dailyLogs || []).find(x => x.id === logId);
+      if (log && log.checklist[idx]) {
+        log.checklist[idx].done = !log.checklist[idx].done;
+        saveStateLocal();
+        renderDailyHub();
+      }
+    };
+
+    window.addLogChecklistItem = (logId) => {
+      const input = document.getElementById(`addChk-${logId}`);
+      const text = input?.value.trim();
+      if (!text) return;
+      const log = (state.dailyLogs || []).find(x => x.id === logId);
+      if (log) {
+        if (!log.checklist) log.checklist = [];
+        log.checklist.push({ text, done: false });
+        saveStateLocal();
+        renderDailyHub();
+      }
+    };
+
+    // =========================================================================
+    // 9. SECTIONS 3 & 4: MATH SPACE (INDIGO) & PHYSICS SPACE (AMBER)
+    // =========================================================================
+    function renderSubjectSpace(subject, containerId, filterObj) {
+      const sec = document.getElementById(containerId);
+      const isMath = subject === 'Toán học';
+      const theme = isMath ? {
+        headerBg: 'from-indigo-600 to-blue-600',
+        tabActive: 'bg-indigo-600 text-white shadow-sm',
+        badge: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+      } : {
+        headerBg: 'from-amber-500 to-orange-600',
+        tabActive: 'bg-amber-500 text-white shadow-sm',
+        badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+      };
+
+      let chapters = [];
+      if (filterObj.grade === 'Tất cả') {
+        chapters = [...CHAPTER_MAP[subject]['10'], ...CHAPTER_MAP[subject]['11'], ...CHAPTER_MAP[subject]['12']];
+      } else {
+        chapters = [...(CHAPTER_MAP[subject][filterObj.grade] || [])];
+      }
+      state.cards.filter(c => c.subject === subject && (filterObj.grade === 'Tất cả' || c.grade === filterObj.grade)).forEach(c => {
+        if (c.chapter && !chapters.includes(c.chapter)) chapters.push(c.chapter);
+      });
+
+      const filtered = state.cards.filter(c => {
+        if (c.subject !== subject) return false;
+        if (filterObj.grade !== 'Tất cả' && c.grade !== filterObj.grade) return false;
+        if (filterObj.chapter !== 'Tất cả' && c.chapter !== filterObj.chapter) return false;
+        if (filterObj.mastery !== 'all' && c.mastery !== filterObj.mastery) return false;
+        if (filterObj.search.trim()) {
+          const q = filterObj.search.toLowerCase();
+          if (!`${c.title} ${c.chapter} ${c.theory} ${c.traps} ${c.casio} ${c.example}`.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      const filterKey = isMath ? 'math' : 'phys';
+      const gradeTabs = [
+        { val: 'Tất cả', label: 'Tất cả' },
+        { val: '10', label: 'Trọng tâm Lớp 10' },
+        { val: '11', label: 'Trọng tâm Lớp 11' },
+        { val: '12', label: 'Trọng tâm Lớp 12' }
+      ];
+
+      sec.innerHTML = `
+        <div class="rounded-2xl bg-gradient-to-r ${theme.headerBg} text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Không gian Môn ${subject}</h2>
+            <p class="text-xs sm:text-sm opacity-90">Phân cấp rõ trọng tâm Lớp 10 – Lớp 11 – Lớp 12 chuẩn GDPT 2018.</p>
+          </div>
+          <button onclick="openCardModal(null, '${subject}', '${filterObj.grade === 'Tất cả' ? '12' : filterObj.grade}')" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm shadow-sm hover:bg-slate-100 transition shrink-0">
+            + Thêm kiến thức ${isMath ? 'Toán' : 'Vật lí'}
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          ${gradeTabs.map(t => `
+            <button onclick="setSubjectFilter('${filterKey}', 'grade', '${t.val}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${filterObj.grade === t.val ? theme.tabActive : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+              ${t.label}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" value="${escapeHtml(filterObj.search)}" oninput="setSubjectFilter('${filterKey}', 'search', this.value)" placeholder="Tìm công thức, định luật, mẹo Casio..." class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-500" />
+          <select onchange="setSubjectFilter('${filterKey}', 'chapter', this.value)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+            <option value="Tất cả">Tất cả chương (${chapters.length})</option>
+            ${chapters.map(ch => `<option value="${escapeHtml(ch)}" ${filterObj.chapter===ch?'selected':''}>${escapeHtml(ch)}</option>`).join('')}
+          </select>
+          <select onchange="setSubjectFilter('${filterKey}', 'mastery', this.value)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+            <option value="all" ${filterObj.mastery==='all'?'selected':''}>Mọi mức độ (${filtered.length} thẻ)</option>
+            <option value="red" ${filterObj.mastery==='red'?'selected':''}>🔴 Chưa thuộc</option>
+            <option value="yellow" ${filterObj.mastery==='yellow'?'selected':''}>🟡 Đang ôn</option>
+            <option value="green" ${filterObj.mastery==='green'?'selected':''}>🟢 Thành thạo</option>
+          </select>
+        </div>
+
+        <div class="space-y-4">
+          ${filtered.length === 0 ? `<div class="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-400">Chưa có thẻ kiến thức nào phù hợp bộ lọc.</div>` : filtered.map(c => {
+            const isOpen = expandedCards.has(c.id);
+            return `
+              <article id="card-${c.id}" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+                <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div onclick="toggleCardExpand('${c.id}')" class="cursor-pointer flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 text-xs mb-1">
+                      <span class="px-2 py-0.5 rounded-md font-bold ${theme.badge}">${isMath ? 'Toán' : 'Vật lí'} • Lớp ${c.grade}</span>
+                      <span class="text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(c.chapter)}</span>
+                      <span class="text-slate-400">📅 ${c.date || ''}</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">${escapeHtml(c.title)}</h3>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="cycleMastery('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+                      ${c.mastery === 'red' ? '🔴 Chưa thuộc' : c.mastery === 'yellow' ? '🟡 Đang ôn' : '🟢 Thành thạo'}
+                    </button>
+                    <button onclick="openCardModal('${c.id}')" title="Sửa" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                    <button onclick="deleteCard('${c.id}')" title="Xóa" class="p-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    <button onclick="toggleCardExpand('${c.id}')" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400"><i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+
+                ${isOpen ? `
+                  <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3 text-sm leading-relaxed">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+                      <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">1. Lý thuyết & Công thức cốt lõi</div>
+                      <div>${formatText(c.theory)}</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      ${c.traps ? `<div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60"><div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 mb-1">2. Bẫy hay sai</div><div>${formatText(c.traps)}</div></div>` : ''}
+                      ${c.casio ? `<div class="p-3.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60"><div class="text-[11px] font-bold uppercase text-indigo-700 dark:text-indigo-400 mb-1">3. Mẹo Casio / Giải nhanh</div><div>${formatText(c.casio)}</div></div>` : ''}
+                    </div>
+                    ${c.example ? `<div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-800/50"><span class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400 mr-1.5">4. Ví dụ điển hình:</span>${formatText(c.example)}</div>` : ''}
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+      renderKaTeX(sec);
+    }
+
+    window.setSubjectFilter = (which, key, val) => {
+      const f = which === 'math' ? mathFilter : physFilter;
+      f[key] = val;
+      if (key === 'grade') f.chapter = 'Tất cả';
+      renderCurrentSection();
+    };
+    window.toggleCardExpand = (id) => {
+      if (expandedCards.has(id)) expandedCards.delete(id); else expandedCards.add(id);
+      renderCurrentSection();
+    };
+    window.cycleMastery = (id) => {
+      const c = state.cards.find(x => x.id === id);
+      if (!c) return;
+      const order = ['red', 'yellow', 'green'];
+      c.mastery = order[(order.indexOf(c.mastery) + 1) % 3];
+      c.nextReview = c.mastery === 'green' ? offsetDateStr(7) : c.mastery === 'yellow' ? offsetDateStr(3) : todayStr();
+      recordStudyActivity();
+      saveStateLocal();
+      renderCurrentSection();
+    };
+    window.deleteCard = (id) => {
+      confirmAction('Xóa thẻ kiến thức?', 'Thẻ đã xóa sẽ không tự hiện lại khi cập nhật code mới.', () => {
+        state.cards = state.cards.filter(c => c.id !== id);
+        if (id.startsWith('seed_') && !state.deletedSeedIds.includes(id)) state.deletedSeedIds.push(id);
+        saveStateLocal();
+        renderCurrentSection();
+        showToast('Đã xóa thẻ kiến thức.');
+      });
+    };
+
+    // --- Card Modal ---
+    window.populateCardChapterSelect = (selectedCh = null) => {
+      const subj = document.getElementById('cardSubject').value;
+      const grade = document.getElementById('cardGrade').value;
+      const list = [...(CHAPTER_MAP[subj]?.[grade] || ['Chương tổng hợp'])];
+      if (selectedCh && !list.includes(selectedCh)) list.unshift(selectedCh);
+      const sel = document.getElementById('cardChapter');
+      sel.innerHTML = list.map(ch => `<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join('');
+      if (selectedCh) sel.value = selectedCh;
+    };
+
+    window.openCardModal = (editId = null, defaultSubj = 'Toán học', defaultGrade = '12', defaultDate = null) => {
+      document.getElementById('editCardId').value = editId || '';
+      if (editId) {
+        const c = state.cards.find(x => x.id === editId);
+        if (!c) return;
+        document.getElementById('cardModalTitle').innerHTML = '<i data-lucide="edit-3" class="w-5 h-5 text-brand-600"></i> Sửa Thẻ Kiến Thức';
+        document.getElementById('cardSubject').value = c.subject;
+        document.getElementById('cardGrade').value = c.grade || '12';
+        document.getElementById('cardDate').value = c.date || todayStr();
+        populateCardChapterSelect(c.chapter);
+        document.getElementById('cardMastery').value = c.mastery;
+        document.getElementById('cardTitle').value = c.title;
+        document.getElementById('cardTheory').value = c.theory || '';
+        document.getElementById('cardTraps').value = c.traps || '';
+        document.getElementById('cardCasio').value = c.casio || '';
+        document.getElementById('cardExample').value = c.example || '';
+      } else {
+        document.getElementById('cardModalTitle').innerHTML = '<i data-lucide="file-plus-2" class="w-5 h-5 text-brand-600"></i> Thêm Thẻ Kiến Thức Mới';
+        document.getElementById('cardSubject').value = defaultSubj;
+        document.getElementById('cardGrade').value = defaultGrade;
+        document.getElementById('cardDate').value = defaultDate || todayStr();
+        populateCardChapterSelect();
+        document.getElementById('cardMastery').value = 'yellow';
+        ['cardTitle', 'cardTheory', 'cardTraps', 'cardCasio', 'cardExample'].forEach(id => document.getElementById(id).value = '');
+      }
+      document.getElementById('cardModal').classList.remove('hidden');
+      updateLivePreview();
+      lucide.createIcons();
+    };
+
+    window.setActiveLatexInput = (el) => { activeLatexInput = el; };
+    window.insertLatex = (snippet) => {
+      const el = activeLatexInput || document.getElementById('cardTheory');
+      const s = el.selectionStart || 0, e = el.selectionEnd || 0;
+      el.value = el.value.substring(0, s) + snippet + el.value.substring(e);
+      el.focus();
+      el.selectionStart = el.selectionEnd = s + snippet.length;
+      updateLivePreview();
+    };
+
+    window.updateLivePreview = () => {
+      const box = document.getElementById('livePreviewBox');
+      const title = document.getElementById('cardTitle').value;
+      const theory = document.getElementById('cardTheory').value;
+      const traps = document.getElementById('cardTraps').value;
+      const casio = document.getElementById('cardCasio').value;
+      const example = document.getElementById('cardExample').value;
+      if (!title && !theory) {
+        box.innerHTML = '<p class="text-slate-400 italic">Nhập nội dung bên trái để xem công thức hiển thị trực tiếp...</p>';
+        return;
+      }
+      box.innerHTML = `
+        <h4 class="font-bold text-base">${escapeHtml(title || '(Chưa có tiêu đề)')}</h4>
+        ${theory ? `<div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${formatText(theory)}</div>` : ''}
+        ${traps ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800"><b>Bẫy hay sai:</b><br>${formatText(traps)}</div>` : ''}
+        ${casio ? `<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800"><b>Mẹo Casio:</b><br>${formatText(casio)}</div>` : ''}
+        ${example ? `<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800"><b>Ví dụ:</b> ${formatText(example)}</div>` : ''}
+      `;
+      renderKaTeX(box);
+    };
+
+    window.saveCardForm = () => {
+      const id = document.getElementById('editCardId').value;
+      const title = document.getElementById('cardTitle').value.trim();
+      const theory = document.getElementById('cardTheory').value.trim();
+      if (!title || !theory) { showToast('Vui lòng nhập Tiêu đề và Lý thuyết!', 'error'); return; }
+      const dateVal = document.getElementById('cardDate').value || todayStr();
+      const payload = {
+        id: id || 'c_' + Date.now(),
+        subject: document.getElementById('cardSubject').value,
+        grade: document.getElementById('cardGrade').value,
+        chapter: document.getElementById('cardChapter').value,
+        title, mastery: document.getElementById('cardMastery').value,
+        theory,
+        traps: document.getElementById('cardTraps').value.trim(),
+        casio: document.getElementById('cardCasio').value.trim(),
+        example: document.getElementById('cardExample').value.trim(),
+        date: dateVal, nextReview: dateVal, interval: 1, easeFactor: 2.5
+      };
+      if (id) {
+        const idx = state.cards.findIndex(c => c.id === id);
+        if (idx !== -1) {
+          payload.nextReview = state.cards[idx].nextReview || dateVal;
+          payload.interval = state.cards[idx].interval || 1;
+          payload.easeFactor = state.cards[idx].easeFactor || 2.5;
+          state.cards[idx] = payload;
+        }
+      } else {
+        state.cards.unshift(payload);
+        expandedCards.add(payload.id);
+      }
+      recordStudyActivity(dateVal);
+      saveStateLocal();
+      closeModal('cardModal');
+      renderCurrentSection();
+      showToast(id ? 'Đã cập nhật thẻ kiến thức!' : 'Đã thêm thẻ kiến thức mới!');
+    };
+
+    // =========================================================================
+    // 10. SECTION 5: SỔ LỖI SAI
+    // =========================================================================
+    function renderMistakesSection() {
+      const sec = document.getElementById('sec-mistakes');
+      const list = state.mistakes.filter(m => {
+        if (mistakeFilter.subject !== 'Tất cả' && m.subject !== mistakeFilter.subject) return false;
+        if (mistakeFilter.grade !== 'Tất cả' && m.grade !== mistakeFilter.grade) return false;
+        if (mistakeFilter.status === 'unresolved' && m.resolved) return false;
+        if (mistakeFilter.status === 'resolved' && !m.resolved) return false;
+        return true;
+      });
+
+      sec.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2"><i data-lucide="alert-octagon" class="w-5 h-5 text-rose-500"></i> Sổ Lỗi Sai</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Ghi nhận mọi lỗi hay nhầm để không bao giờ mất điểm oan trong phòng thi.</p>
+          </div>
+          <button onclick="openMistakeModal()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">+ Ghi lỗi sai mới</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap gap-2.5">
+          <select onchange="mistakeFilter.subject=this.value;renderMistakesSection()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm">
+            <option value="Tất cả" ${mistakeFilter.subject==='Tất cả'?'selected':''}>Tất cả môn</option>
+            <option value="Toán học" ${mistakeFilter.subject==='Toán học'?'selected':''}>Toán học</option>
+            <option value="Vật lí" ${mistakeFilter.subject==='Vật lí'?'selected':''}>Vật lí</option>
+          </select>
+          <select onchange="mistakeFilter.grade=this.value;renderMistakesSection()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm">
+            <option value="Tất cả" ${mistakeFilter.grade==='Tất cả'?'selected':''}>Lớp 10–11–12</option>
+            <option value="10" ${mistakeFilter.grade==='10'?'selected':''}>Lớp 10</option>
+            <option value="11" ${mistakeFilter.grade==='11'?'selected':''}>Lớp 11</option>
+            <option value="12" ${mistakeFilter.grade==='12'?'selected':''}>Lớp 12</option>
+          </select>
+          <select onchange="mistakeFilter.status=this.value;renderMistakesSection()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm">
+            <option value="all" ${mistakeFilter.status==='all'?'selected':''}>Mọi trạng thái (${list.length})</option>
+            <option value="unresolved" ${mistakeFilter.status==='unresolved'?'selected':''}>⏳ Cần khắc phục</option>
+            <option value="resolved" ${mistakeFilter.status==='resolved'?'selected':''}>✅ Đã khắc phục</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${list.length === 0 ? `<div class="md:col-span-2 text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-400">Không có lỗi sai nào phù hợp bộ lọc.</div>` : list.map(m => `
+            <div class="bg-white dark:bg-slate-900 border ${m.resolved ? 'border-emerald-200 dark:border-emerald-900/50 opacity-80' : 'border-rose-200 dark:border-rose-900/50'} rounded-2xl p-4 space-y-3 shadow-xs">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold ${m.subject==='Toán học'?'text-indigo-600 dark:text-indigo-400':'text-amber-600 dark:text-amber-400'}">${m.subject} • Lớp ${m.grade}</span>
+                <span class="text-slate-400">📅 ${m.date || ''}</span>
+              </div>
+              <div class="font-bold text-sm">${formatText(m.situation || '')}</div>
+              <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/50 text-xs"><b>Cách làm sai / Nguyên nhân:</b> ${formatText(m.cause || '')}</div>
+              <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 text-xs"><b>Cách khắc phục chuẩn:</b> ${formatText(m.solution || '')}</div>
+              <div class="flex justify-between items-center pt-1">
+                <button onclick="toggleMistakeResolved('${m.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${m.resolved ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'}">${m.resolved ? '✅ Đã khắc phục' : '⏳ Đánh dấu đã khắc phục'}</button>
+                <div class="flex gap-1">
+                  <button onclick="openMistakeModal('${m.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                  <button onclick="deleteMistake('${m.id}')" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      renderKaTeX(sec);
+    }
+
+    window.openMistakeModal = (editId = null, defaultDate = null) => {
+      document.getElementById('editMistakeId').value = editId || '';
+      if (editId) {
+        const m = state.mistakes.find(x => x.id === editId);
+        if (!m) return;
+        document.getElementById('mistakeModalTitle').innerHTML = '<i data-lucide="edit-3" class="w-5 h-5 text-rose-500"></i> Sửa Lỗi Sai';
+        document.getElementById('mistakeSubject').value = m.subject;
+        document.getElementById('mistakeGrade').value = m.grade;
+        document.getElementById('mistakeDate').value = m.date || todayStr();
+        document.getElementById('mistakeSituation').value = m.situation || '';
+        document.getElementById('mistakeCause').value = m.cause || '';
+        document.getElementById('mistakeSolution').value = m.solution || '';
+      } else {
+        document.getElementById('mistakeModalTitle').innerHTML = '<i data-lucide="alert-octagon" class="w-5 h-5 text-rose-500"></i> Ghi Nhận Lỗi Sai Mới';
+        document.getElementById('mistakeDate').value = defaultDate || todayStr();
+        ['mistakeSituation', 'mistakeCause', 'mistakeSolution'].forEach(id => document.getElementById(id).value = '');
+      }
+      document.getElementById('mistakeModal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+    window.saveMistakeForm = () => {
+      const id = document.getElementById('editMistakeId').value;
+      const situation = document.getElementById('mistakeSituation').value.trim();
+      const cause = document.getElementById('mistakeCause').value.trim();
+      const solution = document.getElementById('mistakeSolution').value.trim();
+      if (!situation || !cause || !solution) { showToast('Nhập đủ tình huống, nguyên nhân và cách khắc phục!', 'error'); return; }
+      const dateVal = document.getElementById('mistakeDate').value || todayStr();
+      const payload = {
+        id: id || 'err_' + Date.now(),
+        subject: document.getElementById('mistakeSubject').value,
+        grade: document.getElementById('mistakeGrade').value,
+        date: dateVal, situation, cause, solution, resolved: false
+      };
+      if (id) {
+        const idx = state.mistakes.findIndex(m => m.id === id);
+        if (idx !== -1) { payload.resolved = state.mistakes[idx].resolved; state.mistakes[idx] = payload; }
+      } else {
+        state.mistakes.unshift(payload);
+      }
+      recordStudyActivity(dateVal);
+      saveStateLocal();
+      closeModal('mistakeModal');
+      renderCurrentSection();
+      showToast('Đã lưu lỗi sai!');
+    };
+    window.toggleMistakeResolved = (id) => {
+      const m = state.mistakes.find(x => x.id === id);
+      if (m) { m.resolved = !m.resolved; saveStateLocal(); renderMistakesSection(); }
+    };
+    window.deleteMistake = (id) => {
+      confirmAction('Xóa mục lỗi sai?', 'Hành động này không thể hoàn tác.', () => {
+        state.mistakes = state.mistakes.filter(x => x.id !== id);
+        if (id.startsWith('seed_') && !state.deletedSeedIds.includes(id)) state.deletedSeedIds.push(id);
+        saveStateLocal();
+        renderMistakesSection();
+      });
+    };
+
+    // =========================================================================
+    // 11. SECTION 6: TRẮC NGHIỆM ABCD
+    // =========================================================================
+    function initQuizList(reset = true, shuffle = false) {
+      let arr = state.quizzes.filter(q => {
+        if (quizState.subject !== 'Tất cả' && q.subject !== quizState.subject) return false;
+        if (quizState.grade !== 'Tất cả' && q.grade !== quizState.grade) return false;
+        return true;
+      });
+      if (shuffle) arr = [...arr].sort(() => Math.random() - 0.5);
+      quizState.list = arr;
+      if (reset || quizState.idx >= quizState.list.length) {
+        quizState.idx = 0; quizState.score = 0; quizState.answered = false; quizState.selectedOpt = null;
+      }
+    }
+
+    function renderQuizSection() {
+      const sec = document.getElementById('sec-quiz');
+      const total = quizState.list.length;
+      const q = quizState.list[quizState.idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      sec.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-teal-500"></i> Trắc Nghiệm ABCD</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Chấm điểm tức thì kèm giải thích chi tiết bằng công thức KaTeX.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="initQuizList(true, true);renderQuizSection();showToast('Đã trộn thứ tự câu hỏi!','info')" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">🔀 Trộn câu</button>
+            <button onclick="openQuizModal()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">+ Thêm câu hỏi</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap gap-2.5 items-center justify-between">
+          <div class="flex flex-wrap gap-2">
+            <select onchange="quizState.subject=this.value;initQuizList(true);renderQuizSection()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm">
+              <option value="Tất cả" ${quizState.subject==='Tất cả'?'selected':''}>Toán & Vật lí</option>
+              <option value="Toán học" ${quizState.subject==='Toán học'?'selected':''}>Toán học</option>
+              <option value="Vật lí" ${quizState.subject==='Vật lí'?'selected':''}>Vật lí</option>
+            </select>
+            <select onchange="quizState.grade=this.value;initQuizList(true);renderQuizSection()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm">
+              <option value="Tất cả" ${quizState.grade==='Tất cả'?'selected':''}>Lớp 10–11–12</option>
+              <option value="10" ${quizState.grade==='10'?'selected':''}>Lớp 10</option>
+              <option value="11" ${quizState.grade==='11'?'selected':''}>Lớp 11</option>
+              <option value="12" ${quizState.grade==='12'?'selected':''}>Lớp 12</option>
+            </select>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold">Điểm phiên này: ${quizState.score}/${total}</span>
+        </div>
+
+        ${!q ? `<div class="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-400">Chưa có câu hỏi cho bộ lọc này.</div>` : `
+          <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5 shadow-xs">
+            <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span>Câu ${quizState.idx + 1}/${total} • ${q.subject} • Lớp ${q.grade}</span>
+              <span>${Math.round(((quizState.idx + 1) / total) * 100)}%</span>
+            </div>
+            <div class="text-base font-bold leading-relaxed">${formatText(q.question)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.options.map((opt, i) => {
+                let cls = 'border-slate-200 dark:border-slate-700 hover:border-brand-500 bg-slate-50 dark:bg-slate-800/60';
+                if (quizState.answered) {
+                  if (i === q.correct) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100';
+                  else if (i === quizState.selectedOpt) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100';
+                  else cls = 'border-slate-200 dark:border-slate-800 opacity-50';
+                }
+                return `<button onclick="selectQuizOpt(${i})" ${quizState.answered?'disabled':''} class="text-left p-3.5 rounded-xl border-2 transition flex items-start gap-2.5 ${cls}"><span class="w-6 h-6 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-bold text-xs shrink-0">${letters[i]}</span><span class="text-sm">${formatText(opt)}</span></button>`;
+              }).join('')}
+            </div>
+            ${quizState.answered ? `
+              <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm">
+                <b>Giải thích:</b> ${formatText(q.explanation)}
+              </div>
+              <div class="flex justify-between items-center">
+                <button onclick="initQuizList(true);renderQuizSection()" class="text-xs font-semibold text-slate-500 hover:underline">Làm lại từ đầu</button>
+                ${quizState.idx < total - 1
+                  ? `<button onclick="quizState.idx++;quizState.answered=false;quizState.selectedOpt=null;renderQuizSection()" class="px-5 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold">Câu tiếp &rarr;</button>`
+                  : `<button onclick="initQuizList(true);renderQuizSection()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Hoàn thành (${quizState.score}/${total})</button>`}
+              </div>
+            ` : ''}
+          </div>
+        `}
+      `;
+      renderKaTeX(sec);
+    }
+
+    window.selectQuizOpt = (i) => {
+      if (quizState.answered) return;
+      quizState.answered = true; quizState.selectedOpt = i;
+      if (i === quizState.list[quizState.idx].correct) quizState.score++;
+      recordStudyActivity();
+      saveStateLocal(false);
+      renderQuizSection();
+    };
+    window.openQuizModal = (defaultDate = null) => {
+      document.getElementById('quizAddDate').value = defaultDate || todayStr();
+      ['quizAddQuestion', 'quizOptA', 'quizOptB', 'quizOptC', 'quizOptD', 'quizAddExplanation'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('quizModal').classList.remove('hidden');
+    };
+    window.saveQuizForm = () => {
+      const question = document.getElementById('quizAddQuestion').value.trim();
+      const opts = ['quizOptA', 'quizOptB', 'quizOptC', 'quizOptD'].map(id => document.getElementById(id).value.trim());
+      if (!question || opts.some(o => !o)) { showToast('Nhập đủ câu hỏi và 4 đáp án!', 'error'); return; }
+      const dateVal = document.getElementById('quizAddDate').value || todayStr();
+      state.quizzes.unshift({
+        id: 'q_' + Date.now(),
+        subject: document.getElementById('quizAddSubject').value,
+        grade: document.getElementById('quizAddGrade').value,
+        date: dateVal, question, options: opts,
+        correct: parseInt(document.getElementById('quizCorrectIdx').value, 10),
+        explanation: document.getElementById('quizAddExplanation').value.trim() || 'Đáp án chuẩn.'
+      });
+      recordStudyActivity(dateVal);
+      saveStateLocal();
+      closeModal('quizModal');
+      initQuizList(true);
+      renderCurrentSection();
+      showToast('Đã thêm câu trắc nghiệm!');
+    };
+
+    // =========================================================================
+    // 12. SECTION 7: FLASHCARD 3D & SRS (4 BUTTONS: 1d / 2d / 5d / 10d)
+    // =========================================================================
+    function initFlashcardList(reset = true) {
+      const today = todayStr();
+      fcState.list = state.cards.filter(c => {
+        if (fcState.subject !== 'Tất cả' && c.subject !== fcState.subject) return false;
+        if (fcState.grade !== 'Tất cả' && c.grade !== fcState.grade) return false;
+        if (fcState.onlyDue && !(c.mastery === 'red' || (c.nextReview && c.nextReview <= today))) return false;
+        return true;
+      });
+      if (reset || fcState.idx >= fcState.list.length) { fcState.idx = 0; fcState.flipped = false; }
+    }
+
+    function renderFlashcardsSection() {
+      const sec = document.getElementById('sec-flashcards');
+      const total = fcState.list.length;
+      const c = fcState.list[fcState.idx];
+
+      sec.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2"><i data-lucide="layers" class="w-5 h-5 text-violet-500"></i> Flashcard 3D & Lặp lại ngắt quãng (SRS)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Bấm vào thẻ để lật xem công thức, bẫy hay sai và mẹo Casio.</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300">Thẻ ${total ? fcState.idx + 1 : 0} / ${total}</span>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap gap-2.5 items-center">
+          <select onchange="fcState.subject=this.value;initFlashcardList(true);renderFlashcardsSection()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm">
+            <option value="Tất cả" ${fcState.subject==='Tất cả'?'selected':''}>Toán & Vật lí</option>
+            <option value="Toán học" ${fcState.subject==='Toán học'?'selected':''}>Toán học</option>
+            <option value="Vật lí" ${fcState.subject==='Vật lí'?'selected':''}>Vật lí</option>
+          </select>
+          <select onchange="fcState.grade=this.value;initFlashcardList(true);renderFlashcardsSection()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm">
+            <option value="Tất cả" ${fcState.grade==='Tất cả'?'selected':''}>Lớp 10–11–12</option>
+            <option value="10" ${fcState.grade==='10'?'selected':''}>Lớp 10</option>
+            <option value="11" ${fcState.grade==='11'?'selected':''}>Lớp 11</option>
+            <option value="12" ${fcState.grade==='12'?'selected':''}>Lớp 12</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer px-2">
+            <input type="checkbox" ${fcState.onlyDue?'checked':''} onchange="fcState.onlyDue=this.checked;initFlashcardList(true);renderFlashcardsSection()" /> Chỉ ôn thẻ đến hạn SRS
+          </label>
+        </div>
+
+        ${!c ? `<div class="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-400">Không có thẻ nào cần ôn trong bộ lọc này! 🎉</div>` : `
+          <div class="max-w-2xl mx-auto space-y-4">
+            <div onclick="fcState.flipped=!fcState.flipped;renderFlashcardsSection()" class="perspective-1000 cursor-pointer min-h-[350px]">
+              <div class="relative w-full min-h-[350px] transform-style-3d ${fcState.flipped ? 'rotate-y-180' : ''}">
+                <!-- Front -->
+                <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl p-6 flex flex-col items-center justify-center text-center space-y-3 shadow-md">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full ${c.subject==='Toán học'?'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300':'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'}">${c.subject} • Lớp ${c.grade}</span>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(c.chapter)}</div>
+                  <h3 class="text-xl font-extrabold">${escapeHtml(c.title)}</h3>
+                  <p class="text-xs text-slate-400 pt-2">Hãy tự nhẩm lại công thức cốt lõi & bẫy hay sai, sau đó bấm để lật thẻ!</p>
+                </div>
+                <!-- Back -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white dark:bg-slate-900 border-2 border-violet-500 rounded-3xl p-6 overflow-y-auto space-y-3 text-sm shadow-lg">
+                  <div class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Lý thuyết & Công thức cốt lõi</div>
+                  <div>${formatText(c.theory)}</div>
+                  ${c.traps ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-xs"><b>⚠️ Bẫy hay sai:</b> ${formatText(c.traps)}</div>` : ''}
+                  ${c.casio ? `<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-xs"><b>🧮 Mẹo Casio:</b> ${formatText(c.casio)}</div>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 SRS Rating Buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button onclick="rateFlashcard('again')" class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-bold hover:scale-[1.02] transition">🔴 Quên<div class="font-normal opacity-80">1 ngày sau</div></button>
+              <button onclick="rateFlashcard('hard')" class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-bold hover:scale-[1.02] transition">🟠 Khó<div class="font-normal opacity-80">2 ngày sau</div></button>
+              <button onclick="rateFlashcard('good')" class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-bold hover:scale-[1.02] transition">🟡 Tốt<div class="font-normal opacity-80">5 ngày sau</div></button>
+              <button onclick="rateFlashcard('easy')" class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:scale-[1.02] transition">🟢 Dễ<div class="font-normal opacity-80">10 ngày sau</div></button>
+            </div>
+          </div>
+        `}
+      `;
+      renderKaTeX(sec);
+    }
+
+    window.rateFlashcard = (rating) => {
+      const c = fcState.list[fcState.idx];
+      if (!c) return;
+      const orig = state.cards.find(x => x.id === c.id);
+      if (orig) {
+        const map = {
+          again: { days: 1, mastery: 'red', efDelta: -0.2 },
+          hard:  { days: 2, mastery: 'yellow', efDelta: -0.1 },
+          good:  { days: 5, mastery: 'green', efDelta: 0.05 },
+          easy:  { days: 10, mastery: 'green', efDelta: 0.15 }
+        }[rating];
+        orig.mastery = map.mastery;
+        orig.interval = map.days;
+        orig.easeFactor = Math.max(1.3, (orig.easeFactor || 2.5) + map.efDelta);
+        orig.nextReview = offsetDateStr(map.days);
+        recordStudyActivity();
+        saveStateLocal();
+      }
+      fcState.flipped = false;
+      fcState.idx = (fcState.idx + 1) % fcState.list.length;
+      renderFlashcardsSection();
+      showToast('Đã cập nhật lịch ôn SRS!');
+    };
+
+    // =========================================================================
+    // 13. SECTION 8: GITHUB SYNC & DATA HUB (3 LAYERS)
+    // =========================================================================
+    function renderDataHub() {
+      const sec = document.getElementById('sec-datahub');
+      const remindBackup = needsBackupReminder();
+
+      sec.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h2 class="text-xl font-extrabold flex items-center gap-2"><i data-lucide="github" class="w-5 h-5"></i> GitHub Sync & Trung Tâm Sao Lưu</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cơ chế bảo vệ dữ liệu 3 lớp giúp bạn yên tâm cập nhật code lên GitHub Pages mà không bao giờ mất tiến độ học tập.</p>
+          </div>
+
+          ${remindBackup ? `
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300 font-semibold">
+              ⚠️ Nhắc nhở sao lưu: Đã hơn 7 ngày bạn chưa tải file JSON hoặc đồng bộ GitHub Gist. Hãy sao lưu ngay để bảo vệ tiến độ!
+            </div>
+          ` : ''}
+
+          <!-- LAYER 2: GITHUB PRIVATE GIST SYNC -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-indigo-500"></i> Lớp 2: Đồng bộ Đám mây qua GitHub Private Gist</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Token chỉ lưu cục bộ trong trình duyệt của bạn (<code>trungs_notebooks_gh_config</code>) và KHÔNG BAO GIỜ xuất ra file JSON backup.</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
+                Đồng bộ gần nhất: ${ghConfig.lastSyncAt ? new Date(ghConfig.lastSyncAt).toLocaleString('vi-VN') : 'Chưa đồng bộ'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">GitHub Personal Access Token (chỉ cần quyền gist)</label>
+                <input id="ghTokenInput" type="password" value="${escapeHtml(ghConfig.token)}" placeholder="ghp_xxxxxxxxxxxx" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Gist ID (để trống sẽ tự tạo Private Gist mới)</label>
+                <input id="ghGistIdInput" type="text" value="${escapeHtml(ghConfig.gistId)}" placeholder="Tự động điền sau lần Push đầu tiên" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-mono" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                <input id="ghAutoSyncToggle" type="checkbox" ${ghConfig.autoSync ? 'checked' : ''} onchange="saveGhFormConfig()" class="rounded text-brand-600" />
+                Tự động đồng bộ sau 5 giây khi có thay đổi
+              </label>
+              <button onclick="saveGhFormConfig();showToast('Đã lưu cấu hình GitHub!')" class="px-3.5 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Lưu cấu hình</button>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button onclick="saveGhFormConfig();pushToGitHubGist(false)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">⬆️ Đẩy lên GitHub (Push)</button>
+              <button onclick="saveGhFormConfig();pullFromGitHubGist('merge')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">⬇️ Tải về & Gộp (Pull & Merge)</button>
+              <button onclick="confirmAction('Ghi đè toàn bộ từ GitHub?','Dữ liệu cục bộ hiện tại sẽ được thay thế bằng bản trên Gist.',()=>{saveGhFormConfig();pullFromGitHubGist('replace');})" class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 text-xs font-bold">🔄 Ghi đè từ GitHub (Pull & Replace)</button>
+            </div>
+          </div>
+
+          <!-- LAYER 3: MANUAL JSON BACKUP & QUICK APPEND -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-5">
+            <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="database" class="w-4 h-4 text-teal-500"></i> Lớp 3: Sao lưu & Nhập/Xuất JSON thủ công</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                <div class="font-bold text-sm">1. Tải file sao lưu (.json)</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Gồm ${state.cards.length} thẻ kiến thức, ${state.mistakes.length} lỗi sai, ${state.quizzes.length} trắc nghiệm và ${(state.dailyLogs||[]).length} nhật ký.</p>
+                <button onclick="exportDataJSON()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Tải trungs-notebooks-backup-${todayStr()}.json</button>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                <div class="font-bold text-sm">2. Nhập dữ liệu từ file (.json)</div>
+                <div class="flex gap-3 text-xs">
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="importMode" value="merge" checked /> Gộp thông minh</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="importMode" value="replace" /> Thay thế toàn bộ</label>
+                </div>
+                <label class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold text-center cursor-pointer">
+                  Chọn file .json để nhập
+                  <input type="file" accept=".json" onchange="handleImportFile(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Quick Append JSON -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-sm">3. Dán nhanh mảng JSON (Quick Append)</div>
+                <div class="flex gap-2">
+                  <select id="pasteJsonType" class="text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1">
+                    <option value="cards">Thẻ Kiến Thức</option>
+                    <option value="quizzes">Câu Trắc Nghiệm</option>
+                  </select>
+                  <button onclick="copyJsonTemplate()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 font-semibold">Copy mẫu JSON</button>
+                </div>
+              </div>
+              <textarea id="pasteJsonArea" oninput="previewPasteJsonCount()" rows="4" placeholder='Dán mảng JSON: [ { "subject": "Toán học", "grade": "12", "chapter": "...", "title": "...", "theory": "..." } ]' class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono"></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <span id="pasteJsonPreviewCount" class="text-xs text-slate-500">Chưa có dữ liệu dán vào.</span>
+                <button onclick="processQuickPasteJSON()" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Thêm vào kho ngay</button>
+              </div>
+            </div>
+
+            <!-- Layer 1 info & Reset -->
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Lớp 1 (Non-Destructive Merge) đang bật: tự động gộp kiến thức mới từ code hoặc <code>./updates.json</code> mà giữ nguyên tiến độ.</span>
+              <button onclick="confirmAction('Khôi phục dữ liệu mặc định?', 'Toàn bộ dữ liệu cục bộ hiện tại sẽ đặt lại về bộ mẫu chuẩn GDPT 2018.', resetToDefaultData)" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800">Khôi phục mặc định</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.saveGhFormConfig = () => {
+      ghConfig.token = document.getElementById('ghTokenInput').value.trim();
+      ghConfig.gistId = document.getElementById('ghGistIdInput').value.trim();
+      ghConfig.autoSync = document.getElementById('ghAutoSyncToggle').checked;
+      saveGhConfig();
+    };
+
+    window.exportDataJSON = () => {
+      state.lastBackupAt = new Date().toISOString();
+      saveStateLocal(false);
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `trungs-notebooks-backup-${todayStr()}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file sao lưu JSON!');
+      if (currentSection === 'dashboard' || currentSection === 'datahub') renderCurrentSection();
+    };
+
+    window.handleImportFile = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const mode = document.querySelector('input[name="importMode"]:checked')?.value || 'merge';
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (mode === 'replace') {
+            state = data;
+          } else {
+            nonDestructiveMerge(state, data, false);
+          }
+          saveStateLocal();
+          renderCurrentSection();
+          showToast(mode === 'replace' ? 'Đã thay thế dữ liệu thành công!' : 'Đã gộp dữ liệu thông minh thành công!');
+        } catch (err) { showToast('File JSON không hợp lệ!', 'error'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    };
+
+    window.previewPasteJsonCount = () => {
+      const el = document.getElementById('pasteJsonPreviewCount');
+      const raw = document.getElementById('pasteJsonArea').value.trim();
+      if (!raw) { el.textContent = 'Chưa có dữ liệu dán vào.'; return; }
+      try {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) el.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">✅ Hợp lệ: phát hiện ${arr.length} mục sẵn sàng thêm.</span>`;
+        else el.innerHTML = `<span class="text-rose-600 font-semibold">⚠️ Cần dán một mảng JSON [...]</span>`;
+      } catch {
+        el.innerHTML = `<span class="text-rose-600 font-semibold">❌ Cú pháp JSON chưa đúng.</span>`;
+      }
+    };
+
+    window.copyJsonTemplate = () => {
+      const type = document.getElementById('pasteJsonType').value;
+      const tpl = type === 'cards' ? JSON.stringify([{
+        subject: "Toán học", grade: "12", chapter: "Xác suất có điều kiện & Công thức Bayes",
+        title: "Bài toán xét nghiệm y khoa (Bayes)", mastery: "yellow",
+        theory: "$$P(B|A) = \\frac{P(B)P(A|B)}{P(A)}$$",
+        traps: "Vẽ sơ đồ cây để tránh nhầm nhánh.", casio: "Bấm phân số trực tiếp.", example: "Tỉ lệ dương tính giả."
+      }], null, 2) : JSON.stringify([{
+        subject: "Vật lí", grade: "12", question: "Hạt nhân $^{14}_6 C$ có bao nhiêu neutron?",
+        options: ["6", "8", "14", "20"], correct: 1, explanation: "$N = A - Z = 14 - 6 = 8$."
+      }], null, 2);
+      const ta = document.createElement('textarea');
+      ta.value = tpl; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      showToast('Đã copy mẫu JSON!');
+    };
+
+    window.processQuickPasteJSON = () => {
+      const raw = document.getElementById('pasteJsonArea').value.trim();
+      const type = document.getElementById('pasteJsonType').value;
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) throw new Error();
+        const today = todayStr();
+        if (type === 'cards') {
+          arr.forEach((c, i) => state.cards.unshift({
+            id: c.id || 'c_' + Date.now() + '_' + i,
+            subject: c.subject || 'Toán học', grade: String(c.grade || '12'),
+            chapter: c.chapter || 'Chương tổng hợp', title: c.title || 'Thẻ mới',
+            mastery: c.mastery || 'yellow', date: c.date || today, nextReview: today, interval: 1, easeFactor: 2.5,
+            theory: c.theory || '', traps: c.traps || '', casio: c.casio || '', example: c.example || ''
+          }));
+        } else {
+          arr.forEach((q, i) => state.quizzes.unshift({
+            id: q.id || 'q_' + Date.now() + '_' + i,
+            subject: q.subject || 'Toán học', grade: String(q.grade || '12'), date: q.date || today,
+            question: q.question || '', options: q.options || ['A', 'B', 'C', 'D'],
+            correct: typeof q.correct === 'number' ? q.correct : 0, explanation: q.explanation || ''
+          }));
+        }
+        recordStudyActivity();
+        saveStateLocal();
+        renderDataHub();
+        showToast(`Đã thêm ${arr.length} mục mới thành công!`);
+      } catch {
+        showToast('Cú pháp JSON không hợp lệ!', 'error');
+      }
+    };
+
+    window.resetToDefaultData = () => {
+      state = getSeedData();
+      saveStateLocal(false);
+      renderCurrentSection();
+      showToast('Đã khôi phục dữ liệu mẫu THPTQG 2027!');
+    };
+
+    // =========================================================================
+    // 14. BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadGhConfig();
+      loadStateFromLocal();
+      updateSidebarCounters();
+      switchSection('dashboard');
+      checkExternalUpdatesJson();
+    });
+  </script>
+</body>
+</html>
