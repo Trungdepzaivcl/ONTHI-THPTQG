@@ -1,0 +1,131 @@
+{
+  "cards": [
+    {
+      "id": "phys12-20261221-01",
+      "subject": "physics",
+      "grade": 12,
+      "chapter": "Chương 1: Vật lí nhiệt",
+      "title": "Nguyên lí I Nhiệt động lực học & Đồ thị chuyển thể",
+      "date": "2026-12-21",
+      "theory": "Công thức: $$\\Delta U = A + Q$$. Quy ước dấu theo góc nhìn của hệ khí: $Q > 0$ (nhận nhiệt), $Q < 0$ (tỏa nhiệt); $A > 0$ (nhận công / bị nén, $V$ giảm), $A < 0$ (thực hiện công / dãn nở, $V$ tăng). Với quá trình đẳng áp: $A = -p\\Delta V$. Khi chuyển thể (nóng chảy, sôi, đông đặc, ngưng tụ), nhiệt độ chất rắn kết tinh giữ nguyên nhưng ẩn nhiệt $Q = m\\lambda$ hoặc $Q = mL$ làm thay đổi thế năng phân tử nên nội năng $U$ vẫn biến thiên.",
+      "pitfalls": "1. Nhầm đoạn nằm ngang trên đồ thị chuyển thể có $\\Delta U = 0$ (sai: chỉ động năng trung bình không đổi, nội năng vẫn thay đổi). 2. Nhầm đẳng nhiệt ($\\Delta U = 0$) với đoạn nhiệt ($Q = 0$). 3. Quên dấu trừ của $A$ khi khí dãn nở đẩy pit-tông.",
+      "casioTip": "Kiểm tra nhanh đẳng áp: bấm $|A| = p \\cdot |V_2 - V_1|$ (đổi $V$ ra $\\text{m}^3$ và $p$ ra $\\text{Pa}$), sau đó gắn dấu theo chiều tăng/giảm của thể tích trước khi cộng vào $Q$.",
+      "example": "Khí nhận nhiệt lượng $Q = 120\\text{ J}$ và dãn nở thực hiện công $40\\text{ J}$ ($A = -40\\text{ J}$) $\\Rightarrow \\Delta U = 120 + (-40) = 80\\text{ J}$ (nội năng tăng $80\\text{ J}$).",
+      "mastery": 1
+    },
+    {
+      "id": "phys12-20261221-02",
+      "subject": "physics",
+      "grade": 12,
+      "chapter": "Chương 2: Khí lí tưởng",
+      "title": "Các đẳng quá trình & Phương trình trạng thái khí lí tưởng",
+      "date": "2026-12-21",
+      "theory": "Phương trình trạng thái: $$\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2}$$ và Clapeyron: $$pV = nRT = \\frac{m}{M}RT$$. Đẳng nhiệt (Boyle): $p_1 V_1 = p_2 V_2$; Đẳng áp (Charles): $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$; Đẳng tích: $\\frac{p_1}{T_1} = \\frac{p_2}{T_2}$. Đồ thị $(p, V)$: đường đẳng nhiệt càng xa gốc có $T$ càng lớn. Đồ thị $(p, T)$ hoặc $(V, T)$: đường thẳng qua gốc càng dốc thì $V$ hoặc $p$ tương ứng càng nhỏ.",
+      "pitfalls": "1. Thay trực tiếp $t(^\\circ\\text{C})$ thay vì $T = t + 273\\text{ (K)}$. 2. Trộn lẫn đơn vị giữa hệ SI ($\\text{Pa}, \\text{m}^3, R = 8{,}31$) và hệ thực tế ($\\text{atm}, \\text{L}, R = 0{,}082$). 3. Áp dụng công thức đẳng quá trình khi cả 3 thông số $(p, V, T)$ đều đổi.",
+      "casioTip": "Gặp bài lập tỉ số $\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2}$ thì chỉ cần $p_1, p_2$ cùng đơn vị và $V_1, V_2$ cùng đơn vị (không cần đổi về SI), nhưng $T_1, T_2$ BẮT BUỘC đổi ra Kelvin rồi dùng SHIFT SOLVE.",
+      "example": "Đun nóng đẳng áp một lượng khí từ $27^\\circ\\text{C}$ ($300\\text{ K}$) đến $127^\\circ\\text{C}$ ($400\\text{ K}$) thì thể tích tăng $\\frac{400}{300} = \\frac{4}{3}$ lần (không phải tăng $\\frac{127}{27}$ lần).",
+      "mastery": 1
+    },
+    {
+      "id": "phys12-20261221-03",
+      "subject": "physics",
+      "grade": 12,
+      "chapter": "Chương 2: Khí lí tưởng",
+      "title": "Áp suất khí lí tưởng & Vận tốc căn quân phương (v_rms)",
+      "date": "2026-12-21",
+      "theory": "Áp suất theo mô hình động học phân tử: $$p = \\frac{1}{3}\\mu m \\overline{v^2} = \\frac{2}{3}\\mu \\overline{E_d} = \\frac{1}{3}\\rho \\overline{v^2}$$. Động năng tịnh tiến trung bình của 1 phân tử: $$\\overline{E_d} = \\frac{3}{2}kT$$ ($k \\approx 1{,}38 \\times 10^{-23}\\text{ J/K}$). Vận tốc căn quân phương: $$v_{\\text{rms}} = \\sqrt{\\overline{v^2}} = \\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3p}{\\rho}}$$.",
+      "pitfalls": "Quên đổi khối lượng mol $M$ từ $\\text{g/mol}$ sang $\\text{kg/mol}$ (nhân $10^{-3}$) trong công thức $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$, làm kết quả nhỏ hơn thực tế $\\approx 31{,}6$ lần. Nhầm mật độ phân tử $\\mu = \\frac{N}{V}$ (đơn vị $\\text{m}^{-3}$) với số mol $n$.",
+      "casioTip": "Trên Casio fx-580VN X / 880BTG có sẵn hằng số vật lí: $R$ và $k$ (hằng số Boltzmann). Luôn nhập $M \\times 10^{-3}$ ở mẫu và ước lượng kết quả phải nằm tầm $300 - 2000\\text{ m/s}$ ở nhiệt độ thường.",
+      "example": "Tính $v_{\\text{rms}}$ của phân tử $\\text{O}_2$ ($M = 32 \\times 10^{-3}\\text{ kg/mol}$) ở $27^\\circ\\text{C}$ ($300\\text{ K}$): $v_{\\text{rms}} = \\sqrt{\\frac{3 \\cdot 8{,}31 \\cdot 300}{0{,}032}} \\approx 483{,}4\\text{ m/s}$.",
+      "mastery": 1
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "err-20261221-01",
+      "subject": "physics",
+      "grade": 12,
+      "date": "2026-12-21",
+      "topic": "Vận tốc căn quân phương v_rms",
+      "mistake": "Thay trực tiếp khối lượng mol M theo đơn vị g/mol (ví dụ 32 cho O2) vào công thức v_rms = sqrt(3RT/M) và quên đổi nhiệt độ từ °C sang K.",
+      "fix": "Bắt buộc đổi M sang kg/mol (nhân 10^-3) và T = t + 273. Luôn kiểm tra độ hợp lí: vận tốc phân tử khí ở nhiệt độ phòng cỡ vài trăm đến hơn nghìn m/s."
+    },
+    {
+      "id": "err-20261221-02",
+      "subject": "physics",
+      "grade": 12,
+      "date": "2026-12-21",
+      "topic": "Nguyên lí I & Đồ thị chuyển thể",
+      "mistake": "Nhầm lẫn giữa độ biến thiên nội năng ΔU với nhiệt lượng Q, hoặc cho rằng đoạn nằm ngang trên đồ thị chuyển thể có nội năng không đổi vì nhiệt độ không đổi.",
+      "fix": "Phân tách rạch ròi: T không đổi chỉ đảm bảo ΔU = 0 đối với khí lí tưởng không chuyển thể. Khi chất đang nóng chảy/hóa hơi, thế năng phân tử tăng nên ΔU > 0 dù T không đổi; đồng thời xét đúng dấu công A (nén A > 0, dãn A < 0)."
+    },
+    {
+      "id": "err-20261221-03",
+      "subject": "physics",
+      "grade": 12,
+      "date": "2026-12-21",
+      "topic": "Các đẳng quá trình chất khí",
+      "mistake": "Áp dụng nhầm công thức của đẳng quá trình này sang quá trình khác hoặc dùng sai hằng số R khi đơn vị áp suất và thể tích chưa đồng bộ.",
+      "fix": "Tóm tắt đủ 3 thông số (p, V, T) ở trạng thái 1 và 2 trước khi chọn công thức. Khóa chặt 2 hệ đơn vị: (Pa, m^3, R = 8,31) hoặc (atm, lít, R = 0,082)."
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "qz-20261221-01",
+      "subject": "physics",
+      "grade": 12,
+      "date": "2026-12-21",
+      "question": "Khi nén đẳng nhiệt một khối khí lí tưởng xác định, phát biểu nào sau đây là ĐÚNG theo Nguyên lí I nhiệt động lực học?",
+      "options": [
+        "Nội năng khí tăng, khí nhận công và nhận nhiệt lượng.",
+        "Nội năng khí không đổi, khí nhận công ($A > 0$) và tỏa nhiệt lượng ($Q < 0$).",
+        "Nội năng khí không đổi, khí thực hiện công ($A < 0$) và nhận nhiệt lượng ($Q > 0$).",
+        "Nội năng khí giảm do khí tỏa nhiệt ra môi trường."
+      ],
+      "answer": 1,
+      "explanation": "Vì là khí lí tưởng và quá trình đẳng nhiệt ($T = \\text{const}$) nên $\\Delta U = 0$. Khí bị nén ($V$ giảm) nên khí nhận công ($A > 0$). Từ $\\Delta U = A + Q = 0 \\Rightarrow Q = -A < 0$, tức khí tỏa nhiệt lượng."
+    },
+    {
+      "id": "qz-20261221-02",
+      "subject": "physics",
+      "grade": 12,
+      "date": "2026-12-21",
+      "question": "Tính vận tốc căn quân phương $v_{\\text{rms}}$ của phân tử khí Nitrogen ($\\text{N}_2$, $M = 28\\text{ g/mol}$) ở nhiệt độ $27^\\circ\\text{C}$. Lấy $R = 8{,}31\\text{ J/(mol}\\cdot\\text{K)}$.",
+      "options": [
+        "$16{,}3\\text{ m/s}$",
+        "$155{,}0\\text{ m/s}$",
+        "$516{,}8\\text{ m/s}$",
+        "$267{,}1\\text{ m/s}$"
+      ],
+      "answer": 2,
+      "explanation": "Đổi $T = 27 + 273 = 300\\text{ K}$ và $M = 28 \\times 10^{-3}\\text{ kg/mol}$. Ta có $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3 \\cdot 8{,}31 \\cdot 300}{0{,}028}} \\approx 516{,}8\\text{ m/s}$. (Đáp án $16{,}3\\text{ m/s}$ là bẫy quên đổi $M$ sang $\\text{kg/mol}$)."
+    },
+    {
+      "id": "qz-20261221-03",
+      "subject": "physics",
+      "grade": 12,
+      "date": "2026-12-21",
+      "question": "Nếu nhiệt độ tuyệt đối $T$ của một khối khí lí tưởng tăng lên $4$ lần thì tốc độ căn quân phương $v_{\\text{rms}}$ và động năng tịnh tiến trung bình $\\overline{E_d}$ của các phân tử khí thay đổi như thế nào?",
+      "options": [
+        "$v_{\\text{rms}}$ tăng $2$ lần, $\\overline{E_d}$ tăng $4$ lần.",
+        "$v_{\\text{rms}}$ tăng $4$ lần, $\\overline{E_d}$ tăng $4$ lần.",
+        "$v_{\\text{rms}}$ tăng $2$ lần, $\\overline{E_d}$ tăng $2$ lần.",
+        "$v_{\\text{rms}}$ tăng $4$ lần, $\\overline{E_d}$ tăng $16$ lần."
+      ],
+      "answer": 0,
+      "explanation": "Vì $\\overline{E_d} = \\frac{3}{2}kT \\propto T$ nên $T$ tăng $4$ lần thì $\\overline{E_d}$ tăng $4$ lần. Còn $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}} \\propto \\sqrt{T}$ nên $v_{\\text{rms}}$ chỉ tăng $\\sqrt{4} = 2$ lần."
+    }
+  ],
+  "dailyLogs": [
+    {
+      "id": "log-20261221",
+      "date": "2026-12-21",
+      "summary": "Giải và tổng kết đề kiểm tra cuối kì I môn Vật lí 12 (16 câu TN, 2 câu Đúng/Sai, 3 câu Trả lời ngắn và Tự luận) trọng tâm Chương 1 (Vật lí nhiệt) và Chương 2 (Khí lí tưởng).",
+      "tasks": [
+        { "text": "Ôn chắc quy ước dấu A, Q trong Nguyên lí I nhiệt động lực học", "done": true },
+        { "text": "Khóa bẫy đổi đơn vị Kelvin và kg/mol khi tính v_rms", "done": true },
+        { "text": "Luyện lại các câu Đúng/Sai về đồ thị đẳng quá trình và chuyển thể", "done": false }
+      ]
+    }
+  ]
+}
