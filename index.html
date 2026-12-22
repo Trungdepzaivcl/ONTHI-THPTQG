@@ -70,6 +70,18 @@
     ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .focus-overlay-bg {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.22), transparent 45%),
+        linear-gradient(135deg, #090d1f 0%, #0f172a 55%, #18102b 100%);
+    }
+    .cd-digit-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex transition-colors duration-200 selection:bg-brand-500 selection:text-white">
@@ -95,11 +107,15 @@
       </button>
     </div>
 
-    <!-- Navigation Links (8 Phân hệ) -->
+    <!-- Navigation Links (9 Phân hệ) -->
     <nav class="flex-1 overflow-y-auto p-3 space-y-1">
       <div class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Học tập & Theo dõi</div>
       <button onclick="switchSection('dashboard')" data-sec="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
         <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan
+      </button>
+      <button onclick="switchSection('countdown')" data-sec="countdown" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <span class="flex items-center gap-3"><i data-lucide="timer" class="w-4 h-4 text-rose-500"></i> Đếm ngược thi</span>
+        <span data-cd="pill" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 tabular-nums">--d</span>
       </button>
       <button onclick="switchSection('daily')" data-sec="daily" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
         <span class="flex items-center gap-3"><i data-lucide="calendar-days" class="w-4 h-4"></i> Cập nhật theo ngày</span>
@@ -137,6 +153,23 @@
       </button>
     </nav>
 
+    <!-- Mini Live Countdown Widget -->
+    <div class="px-3 pb-2">
+      <div onclick="switchSection('countdown')" class="cursor-pointer rounded-xl p-2.5 bg-gradient-to-r from-indigo-600 via-brand-600 to-rose-600 text-white shadow-sm hover:opacity-95 transition">
+        <div class="flex items-center justify-between text-[10px] uppercase tracking-wider opacity-90 font-semibold">
+          <span class="truncate pr-1" data-cd="title">THPTQG 2027</span>
+          <span>Live</span>
+        </div>
+        <div class="flex items-baseline justify-between mt-1 tabular-nums">
+          <span class="text-sm font-black"><span data-cd="days">--</span> <span class="text-[10px] font-semibold opacity-90">ngày</span></span>
+          <span class="text-xs font-bold opacity-95"><span data-cd="hours">--</span>:<span data-cd="mins">--</span>:<span data-cd="secs">--</span></span>
+        </div>
+        <div class="w-full h-1 rounded-full bg-white/25 mt-1.5 overflow-hidden">
+          <div data-cd="progressBar" style="width:0%" class="h-full bg-white transition-all duration-500"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- Bottom Storage Status & Dark Mode Toggle -->
     <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
       <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs">
@@ -162,18 +195,22 @@
       <button onclick="toggleMobileSidebar(true)" class="p-2 -ml-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
-      <div class="text-center truncate">
+      <div class="text-center truncate flex-1">
         <div id="mobileHeaderTitle" class="text-sm font-extrabold truncate">Trung's Notebooks</div>
       </div>
-      <button onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="switchSection('countdown')" title="Mở chế độ Đếm ngược" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 text-[11px] font-bold tabular-nums" data-cd="pill">--d</button>
+        <button onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
         <i data-lucide="moon" class="w-4 h-4 dark:hidden text-indigo-600"></i>
-        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-      </button>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
     </header>
 
     <!-- ACTIVE VIEWPORT -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <section id="sec-dashboard" class="app-section space-y-6 fade-in"></section>
+      <section id="sec-countdown" class="app-section hidden space-y-6 fade-in"></section>
       <section id="sec-daily" class="app-section hidden space-y-6 fade-in"></section>
       <section id="sec-math" class="app-section hidden space-y-6 fade-in"></section>
       <section id="sec-physics" class="app-section hidden space-y-6 fade-in"></section>
@@ -407,15 +444,175 @@
     </div>
   </div>
 
-  <!-- 4. EDIT EXAM DATE MODAL -->
+  <!-- 4. EDIT EXAM DATE & COUNTDOWN SETTINGS MODAL -->
   <div id="examDateModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-sm p-5 space-y-4">
-      <h3 class="text-base font-bold">Chỉnh Ngày Thi THPTQG 2027</h3>
-      <input id="examDateInput" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="timer" class="w-5 h-5 text-rose-500"></i> Cài đặt Đếm ngược Kỳ thi</h3>
+        <button onclick="closeModal('examDateModal')" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Tên kỳ thi / Mục tiêu</label>
+          <input id="examTitleInput" type="text" placeholder="Kỳ thi THPTQG 2027" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Ngày thi</label>
+            <input id="examDateInput" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Giờ thi</label>
+            <input id="examTimeInput" type="time" value="07:30" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Ngày bắt đầu ôn</label>
+            <input id="prepStartDateInput" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Giờ tự học / ngày</label>
+            <input id="dailyStudyHoursInput" type="number" min="0.5" max="16" step="0.5" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Câu động lực riêng (để trống sẽ tự đổi)</label>
+          <input id="examQuoteInput" type="text" placeholder="VD: Kỷ luật hôm nay tạo nên điểm số ngày mai!" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Ngày mặc định <b>25/06/2027 07:30</b> chỉ mang tính dự kiến. Bạn hãy cập nhật lại khi có lịch thi chính thức.</p>
+      </div>
       <div class="flex justify-end gap-2">
         <button onclick="closeModal('examDateModal')" class="px-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800">Hủy</button>
-        <button onclick="saveExamDate()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white">Lưu</button>
+        <button onclick="saveExamDate()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Lưu cài đặt</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 4b. ADD / EDIT MILESTONE MODAL -->
+  <div id="milestoneModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="milestoneModalTitle" class="text-base font-bold flex items-center gap-2"><i data-lucide="flag" class="w-5 h-5 text-indigo-500"></i> Thêm Mốc Thi Thử / Mục Tiêu</h3>
+        <button onclick="closeModal('milestoneModal')" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <input type="hidden" id="editMilestoneId" />
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Tên mốc / Kỳ thi thử *</label>
+          <input id="milestoneTitleInput" type="text" placeholder="VD: Thi thử Toán & Vật lí lần 1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Ngày mốc *</label>
+            <input id="milestoneDateInput" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Phân loại</label>
+            <select id="milestoneTagInput" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm">
+              <option value="Thi thử">Thi thử</option>
+              <option value="Ôn tập">Ôn tập</option>
+              <option value="Hồ sơ">Hồ sơ</option>
+              <option value="Mục tiêu">Mục tiêu</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Ghi chú thêm</label>
+          <input id="milestoneNoteInput" type="text" placeholder="VD: Mục tiêu 8.5+ cả Toán và Lí" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('milestoneModal')" class="px-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800">Hủy</button>
+        <button onclick="saveMilestoneForm()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Lưu mốc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. FULLSCREEN FOCUS COUNTDOWN OVERLAY -->
+  <div id="focusCountdownOverlay" class="fixed inset-0 z-[70] hidden focus-overlay-bg text-white flex flex-col justify-between p-5 sm:p-8 overflow-y-auto">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
+          <i data-lucide="timer" class="w-5 h-5 text-rose-300"></i>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-widest text-indigo-200 font-semibold">Chế độ Tập trung & Đếm ngược</div>
+          <div id="focusNowClock" class="text-xs text-slate-300 tabular-nums">--:--:--</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleBrowserFullscreen()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Toàn màn hình</span>
+        </button>
+        <button onclick="closeFocusCountdown()" class="px-3.5 py-2 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="x" class="w-4 h-4"></i> Thoát (ESC)
+        </button>
+      </div>
+    </div>
+
+    <div class="my-auto py-8 max-w-5xl w-full mx-auto text-center space-y-6">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-indigo-100">
+          <span>🎯</span> <span data-cd="title">Kỳ thi THPTQG 2027</span> • <span data-cd="targetLabel">--/--/----</span>
+        </div>
+        <h2 id="focusCountdownStatus" class="text-sm sm:text-base text-slate-300">Còn lại cho đến giờ mở đề</h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 tabular-nums">
+        <div class="cd-digit-card rounded-3xl p-5 sm:p-7">
+          <div data-cd="days" class="text-5xl sm:text-7xl font-black tracking-tight">--</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest text-indigo-200 mt-1 font-semibold">Ngày</div>
+        </div>
+        <div class="cd-digit-card rounded-3xl p-5 sm:p-7">
+          <div data-cd="hours" class="text-5xl sm:text-7xl font-black tracking-tight">--</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest text-indigo-200 mt-1 font-semibold">Giờ</div>
+        </div>
+        <div class="cd-digit-card rounded-3xl p-5 sm:p-7">
+          <div data-cd="mins" class="text-5xl sm:text-7xl font-black tracking-tight">--</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest text-indigo-200 mt-1 font-semibold">Phút</div>
+        </div>
+        <div class="cd-digit-card rounded-3xl p-5 sm:p-7 border-rose-400/35">
+          <div data-cd="secs" class="text-5xl sm:text-7xl font-black tracking-tight text-rose-300">--</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest text-rose-200 mt-1 font-semibold">Giây</div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="max-w-2xl mx-auto space-y-2">
+        <div class="flex justify-between text-xs text-slate-300">
+          <span>Tiến độ hành trình ôn thi</span>
+          <span class="font-bold text-emerald-300 tabular-nums"><span data-cd="progressPct">0</span>%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+          <div data-cd="progressBar" style="width:0%" class="h-full bg-gradient-to-r from-indigo-400 via-violet-400 to-rose-400 transition-all duration-500"></div>
+        </div>
+      </div>
+
+      <!-- Built-in Pomodoro mini timer -->
+      <div class="max-w-xl mx-auto rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-200" data-pomo="modeLabel">Phiên tự học Pomodoro</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPomoPreset(25, 'Tập trung 25p')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold">25p</button>
+            <button onclick="setPomoPreset(45, 'Luyện đề 45p')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold">45p</button>
+            <button onclick="setPomoPreset(50, 'Tập trung 50p')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold">50p</button>
+            <button onclick="setPomoPreset(5, 'Nghỉ ngắn 5p')" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 text-[11px] font-semibold text-emerald-200">Nghỉ 5p</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div data-pomo="display" class="text-3xl sm:text-4xl font-black tabular-nums tracking-wider">25:00</div>
+          <div class="flex items-center gap-2">
+            <button onclick="togglePomoTimer()" data-pomo="toggleBtn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">Bắt đầu</button>
+            <button onclick="resetPomoTimer()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">Đặt lại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center space-y-1.5">
+      <p id="focusQuoteText" class="text-sm sm:text-base italic text-indigo-100/90 max-w-2xl mx-auto">""</p>
+      <button onclick="cycleExamQuote()" class="text-[11px] text-slate-400 hover:text-white underline">Đổi câu động lực khác</button>
     </div>
   </div>
 
@@ -522,6 +719,11 @@
 
       return {
         examDate: "2027-06-25",
+        examTime: "07:30",
+        examTitle: "Kỳ thi THPTQG 2027",
+        prepStartDate: "2026-09-05",
+        dailyStudyHours: 3,
+        examQuote: "",
         deletedSeedIds: [],
         studyDates: [d0, d1, d2],
         lastModified: new Date().toISOString(),
@@ -843,6 +1045,24 @@
             traps: "BẪY GÓC $\\alpha$: Nếu đề cho góc $\\beta$ giữa $\\vec{B}$ và **mặt phẳng khung dây** thì phải lấy $\\alpha = 90^\\circ - \\beta$!",
             casio: "Tính nhanh độ lớn $|e_c| = N\\frac{|\\Delta\\Phi|}{\\Delta t}$.",
             example: "Đường sức từ hợp mặt phẳng khung dây $30^\\circ \\Rightarrow \\alpha = 60^\\circ \\Rightarrow \\Phi = BS\\cos 60^\\circ = 0{,}5BS$."
+          },
+          {
+            id: "seed_p12_8", subject: "Vật lí", grade: "12", chapter: "Khí lí tưởng",
+            title: "Nguyên lí I NĐLH trong 3 đẳng quá trình (Đẳng nhiệt, Đẳng tích, Đẳng áp)",
+            mastery: "yellow", date: d0, nextReview: d0, interval: 1, easeFactor: 2.3,
+            theory: "• **Cột Đẳng nhiệt ($T = \\text{const} \\Rightarrow \\Delta T = 0$):**\n  ◦ Vì $\\Delta T = 0$ nên $\\Delta U = 0$.\n  ◦ Thay vào Nguyên lí I: $Q + A = 0 \\Rightarrow Q = -A$ (hay $A = -Q$). Khí sinh công bao nhiêu thì nhận nhiệt bấy nhiêu để bù lại.\n\n• **Cột Đẳng tích ($V = \\text{const} \\Rightarrow \\Delta V = 0$):**\n  ◦ Thể tích không đổi nên khí không đẩy hay bị đẩy $\\Rightarrow$ công $A = 0$.\n  ◦ Vì $V$ không đổi nên từ $pV = nRT$ có $nR\\Delta T = V\\Delta p \\Rightarrow \\Delta U = \\frac{3}{2}nR\\Delta T = \\frac{3}{2}V\\Delta p$.\n  ◦ Thay $A = 0$ vào Nguyên lí I $\\Rightarrow Q = \\Delta U$ (nhiệt nhận vào dồn hết vào việc làm tăng nội năng).\n\n• **Cột Đẳng áp ($p = \\text{const}$):**\n  ◦ Vì $p$ không đổi nên $p\\Delta V = nR\\Delta T$.\n  ◦ Công khí nhận: $A = -p\\Delta V = -nR\\Delta T$ (dấu trừ vì khi khí giãn nở $\\Delta V > 0$, khí sinh công nên công khí nhận phải âm).\n  ◦ Nội năng: $\\Delta U = \\frac{3}{2}nR\\Delta T = \\frac{3}{2}p\\Delta V$.\n  ◦ Rút $Q$ từ Nguyên lí I: $$Q = \\Delta U - A = \\frac{3}{2}p\\Delta V - (-p\\Delta V) = \\frac{5}{2}p\\Delta V = \\frac{5}{2}nR\\Delta T$$",
+            comparisonTable: {
+              headers: ["Đại lượng", "Đẳng nhiệt ($T=\\text{const}$)", "Đẳng tích ($V=\\text{const}$)", "Đẳng áp ($p=\\text{const}$)"],
+              rows: [
+                ["Điều kiện", "$\\Delta T = 0$", "$\\Delta V = 0$", "$p\\Delta V = nR\\Delta T$"],
+                ["Công khí nhận ($A$)", "$A = -Q$", "$A = 0$", "$A = -p\\Delta V = -nR\\Delta T$"],
+                ["Nội năng ($\\Delta U$)", "$\\Delta U = 0$", "$\\Delta U = \\frac{3}{2}nR\\Delta T = \\frac{3}{2}V\\Delta p$", "$\\Delta U = \\frac{3}{2}nR\\Delta T = \\frac{3}{2}p\\Delta V$"],
+                ["Nhiệt lượng ($Q$)", "$Q = -A$", "$Q = \\Delta U$", "$Q = \\frac{5}{2}p\\Delta V = \\frac{5}{2}nR\\Delta T$"]
+              ]
+            },
+            traps: "• **BẪY DẤU $A$ Ở ĐẲNG ÁP:** Khi khí giãn nở ($\\Delta V > 0$), khí sinh công nên công **khí nhận** phải âm: $A = -p\\Delta V$. Đừng quên dấu trừ khi tính $Q = \\Delta U - A$!\n• **Lưu ý loại khí:** Hệ số $\\frac{3}{2}$ và $\\frac{5}{2}$ áp dụng chuẩn cho **khí lí tưởng đơn nguyên tử** (He, Ne, Ar). Với khí lưỡng nguyên tử ($\\text{O}_2, \\text{N}_2, \\text{H}_2$), hệ số lần lượt là $\\frac{5}{2}$ (cho $\\Delta U$) và $\\frac{7}{2}$ (cho $Q$ đẳng áp).",
+            casio: "• **Tỉ lệ vàng (đẳng áp, khí đơn nguyên tử):** $Q : \\Delta U : |A| = \\frac{5}{2} : \\frac{3}{2} : 1 = 5 : 3 : 2$ (60% nhiệt lượng tăng nội năng, 40% sinh công).\n• Đổi chuẩn SI trước khi bấm: $p(\\text{Pa})$, $V(\\text{m}^3)$ với $1\\text{ lít} = 10^{-3}\\text{ m}^3$, $R = 8{,}31\\text{ J/(mol}\\cdot\\text{K)}$.",
+            example: "$1\\text{ mol}$ khí lí tưởng đơn nguyên tử giãn nở đẳng áp ở $p = 10^5\\text{ Pa}$, tăng thể tích thêm $\\Delta V = 2\\text{ lít} = 2\\times 10^{-3}\\text{ m}^3 \\Rightarrow p\\Delta V = 200\\text{ J}$.\nKhi đó: $A = -200\\text{ J}$, $\\Delta U = \\frac{3}{2}\\cdot 200 = 300\\text{ J}$, $Q = \\frac{5}{2}\\cdot 200 = 500\\text{ J}$ (kiểm tra: $\\Delta U = A + Q = -200 + 500 = 300\\text{ J}$)."
           }
         ],
 
@@ -883,6 +1103,12 @@
             situation: "Tính lực từ $F = B I l \\sin\\alpha$ tác dụng lên đoạn dây dẫn",
             cause: "Để nguyên chiều dài dây $l = 20\\text{ cm}$ thay vào công thức khiến kết quả lớn gấp 100 lần.",
             solution: "Luôn đổi chiều dài dây sang mét: $20\\text{ cm} = 0{,}2\\text{ m}$ trước khi nhân."
+          },
+          {
+            id: "seed_err_7", subject: "Vật lí", grade: "12", date: d0, resolved: false,
+            situation: "Tính nhiệt lượng $Q$ trong quá trình giãn nở đẳng áp từ Nguyên lí I: $Q = \\Delta U - A$",
+            cause: "Thay nhầm $A = +p\\Delta V$ khi khí giãn nở ($\\Delta V > 0$) nên tính sai thành $Q = \\frac{3}{2}p\\Delta V - p\\Delta V = \\frac{1}{2}p\\Delta V$.",
+            solution: "Khí giãn nở ($\\Delta V > 0$) tức khí sinh công nên công **khí nhận** $A = -p\\Delta V < 0$. Do đó $Q = \\Delta U - A = \\frac{3}{2}p\\Delta V - (-p\\Delta V) = \\frac{5}{2}p\\Delta V = \\frac{5}{2}nR\\Delta T$ (khí đơn nguyên tử)."
           }
         ],
 
@@ -959,11 +1185,38 @@
             question: "Khung dây diện tích $S$ đặt trong từ trường đều $\\vec{B}$ sao cho $\\vec{B}$ hợp với MẶT PHẲNG khung dây góc $30^\\circ$. Từ thông qua 1 vòng dây là:",
             options: ["$BS\\cos 30^\\circ$", "$BS\\sin 30^\\circ$", "$BS\\tan 30^\\circ$", "$0$"],
             correct: 1, explanation: "Góc giữa $\\vec{B}$ và pháp tuyến là $\\alpha = 90^\\circ - 30^\\circ = 60^\\circ \\Rightarrow \\Phi = BS\\cos 60^\\circ = BS\\sin 30^\\circ$."
+          },
+          {
+            id: "seed_q13", subject: "Vật lí", grade: "12", date: d0,
+            question: "Trong quá trình biến đổi **đẳng nhiệt** ($T = \\text{const}$) của một lượng khí lí tưởng xác định, kết luận nào đúng theo Nguyên lí I NĐLH?",
+            options: ["$\\Delta U = 0$ và $Q = -A$", "$\\Delta U = 0$ và $Q = A$", "$A = 0$ và $Q = \\Delta U$", "$Q = \\frac{5}{2}p\\Delta V$"],
+            correct: 0, explanation: "Vì $T = \\text{const} \\Rightarrow \\Delta T = 0 \\Rightarrow \\Delta U = 0$. Thay vào $\\Delta U = A + Q$ được $Q + A = 0 \\Rightarrow Q = -A$ (sinh công bao nhiêu thì nhận nhiệt bấy nhiêu)."
+          },
+          {
+            id: "seed_q14", subject: "Vật lí", grade: "12", date: d0,
+            question: "Một khối khí lí tưởng đơn nguyên tử biến đổi **đẳng tích** ($V = \\text{const}$) với độ biến thiên áp suất $\\Delta p$. Biểu thức đúng là:",
+            options: ["$A = p\\Delta V$ và $Q = \\frac{5}{2}V\\Delta p$", "$A = 0$ và $Q = \\Delta U = \\frac{3}{2}V\\Delta p$", "$A = 0$ và $Q = -\\Delta U$", "$\\Delta U = 0$ và $Q = -V\\Delta p$"],
+            correct: 1, explanation: "Vì $V = \\text{const} \\Rightarrow A = 0$. Từ $pV = nRT \\Rightarrow nR\\Delta T = V\\Delta p \\Rightarrow \\Delta U = \\frac{3}{2}nR\\Delta T = \\frac{3}{2}V\\Delta p$, và $Q = \\Delta U$."
+          },
+          {
+            id: "seed_q15", subject: "Vật lí", grade: "12", date: d0,
+            question: "Một khối khí lí tưởng đơn nguyên tử biến đổi **đẳng áp** ($p = \\text{const}$) với độ biến thiên thể tích $\\Delta V$. Hệ thức đúng là:",
+            options: ["$A = p\\Delta V,\\; Q = \\frac{1}{2}p\\Delta V$", "$A = -p\\Delta V,\\; \\Delta U = \\frac{3}{2}p\\Delta V,\\; Q = \\frac{5}{2}p\\Delta V$", "$A = -p\\Delta V,\\; \\Delta U = \\frac{5}{2}p\\Delta V,\\; Q = \\frac{3}{2}p\\Delta V$", "$A = 0,\\; Q = \\frac{3}{2}p\\Delta V$"],
+            correct: 1, explanation: "Công khí nhận $A = -p\\Delta V = -nR\\Delta T$; nội năng $\\Delta U = \\frac{3}{2}p\\Delta V$; nhiệt lượng $Q = \\Delta U - A = \\frac{3}{2}p\\Delta V - (-p\\Delta V) = \\frac{5}{2}p\\Delta V = \\frac{5}{2}nR\\Delta T$."
           }
         ],
 
-        // ================= 3 NHẬT KÝ MẪU =================
+        // ================= NHẬT KÝ MẪU =================
         dailyLogs: [
+          {
+            id: "seed_log_4", date: d0, subject: "Vật lí", goal: "Cập nhật Nguyên lí I NĐLH (3 đẳng quá trình) & Đếm ngược THPTQG",
+            content: "Đã bổ sung bảng tổng hợp Đẳng nhiệt ($\\Delta U = 0, Q = -A$), Đẳng tích ($A = 0, Q = \\Delta U = \\frac{3}{2}V\\Delta p$) và Đẳng áp ($A = -p\\Delta V, \\Delta U = \\frac{3}{2}p\\Delta V, Q = \\frac{5}{2}p\\Delta V$) kèm 1 lỗi sai dấu $A$ và 3 câu trắc nghiệm mới. Kích hoạt chế độ Đếm ngược thời gian thực & Focus Mode.",
+            checklist: [
+              { text: "Nhớ dấu $A = -p\\Delta V$ khi khí giãn nở đẳng áp", done: false },
+              { text: "Làm 3 câu trắc nghiệm mới về 3 đẳng quá trình (câu 13–15)", done: false },
+              { text: "Kiểm tra mốc thi thử & ngày giờ thi trong mục Đếm ngược", done: false }
+            ]
+          },
           {
             id: "seed_log_1", date: d0, subject: "Tất cả", goal: "Tổng ôn Tiệm cận xiên, Bayes & Từ thông",
             content: "Hôm nay đã hệ thống lại công thức Bayes và bẫy góc $\\alpha = 90^\\circ - \\beta$ trong bài toán Từ thông. Cần luyện thêm 10 câu trắc nghiệm.",
@@ -989,6 +1242,30 @@
               { text: "Rà soát lỗi sai tiệm cận đứng", done: true }
             ]
           }
+        ],
+
+        // ================= 4 MỐC THỜI GIAN ÔN THI MẪU =================
+        milestones: [
+          {
+            id: "seed_ms_1", date: "2027-01-15", tag: "Ôn tập", done: false,
+            title: "Tổng kết HKI lớp 12 & rà soát nền tảng 10–11",
+            note: "Kiểm tra lại toàn bộ thẻ đỏ trên Flashcard SRS."
+          },
+          {
+            id: "seed_ms_2", date: "2027-03-15", tag: "Mục tiêu", done: false,
+            title: "Hoàn thành chương trình Toán & Vật lí 12",
+            note: "Nắm chắc Khí lí tưởng, Từ trường, Tích phân, Oxyz và Xác suất Bayes."
+          },
+          {
+            id: "seed_ms_3", date: "2027-04-30", tag: "Thi thử", done: false,
+            title: "Giai đoạn tổng ôn & luyện đề thi thử đợt 1",
+            note: "Cập nhật ngày thi thử chính thức của trường vào đây."
+          },
+          {
+            id: "seed_ms_4", date: "2027-06-01", tag: "Ôn tập", done: false,
+            title: "Nước rút: rà soát Sổ Lỗi Sai & Flashcard",
+            note: "Không để mất điểm oan các bẫy đơn vị, dấu và điều kiện."
+          }
         ]
       };
     }
@@ -999,7 +1276,7 @@
     let state = null;
     let ghConfig = { token: '', gistId: '', autoSync: false, lastSyncAt: null };
     let currentSection = 'dashboard';
-    let expandedCards = new Set(['seed_m12_1', 'seed_p12_2']);
+    let expandedCards = new Set(['seed_m12_1', 'seed_p12_2', 'seed_p12_8']);
     let activeLatexInput = null;
     let confirmCallback = null;
     let autoSyncTimer = null;
@@ -1027,7 +1304,7 @@
       const deletedSet = new Set(baseState.deletedSeedIds || []);
       let addedCount = 0;
 
-      ['cards', 'mistakes', 'quizzes', 'dailyLogs'].forEach(key => {
+      ['cards', 'mistakes', 'quizzes', 'dailyLogs', 'milestones'].forEach(key => {
         if (!Array.isArray(baseState[key])) baseState[key] = [];
         const existingIds = new Set(baseState[key].map(x => x.id));
         const incomingArr = Array.isArray(incomingData[key]) ? incomingData[key] : [];
@@ -1058,6 +1335,11 @@
           const parsed = JSON.parse(raw);
           state = {
             examDate: parsed.examDate || seed.examDate,
+            examTime: parsed.examTime || seed.examTime,
+            examTitle: parsed.examTitle || seed.examTitle,
+            prepStartDate: parsed.prepStartDate || seed.prepStartDate,
+            dailyStudyHours: typeof parsed.dailyStudyHours === 'number' && parsed.dailyStudyHours > 0 ? parsed.dailyStudyHours : seed.dailyStudyHours,
+            examQuote: typeof parsed.examQuote === 'string' ? parsed.examQuote : '',
             deletedSeedIds: Array.isArray(parsed.deletedSeedIds) ? parsed.deletedSeedIds : [],
             studyDates: Array.isArray(parsed.studyDates) ? parsed.studyDates : [],
             lastModified: parsed.lastModified || new Date().toISOString(),
@@ -1065,7 +1347,8 @@
             cards: Array.isArray(parsed.cards) ? parsed.cards : [],
             mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
             quizzes: Array.isArray(parsed.quizzes) ? parsed.quizzes : [],
-            dailyLogs: Array.isArray(parsed.dailyLogs) ? parsed.dailyLogs : []
+            dailyLogs: Array.isArray(parsed.dailyLogs) ? parsed.dailyLogs : [],
+            milestones: Array.isArray(parsed.milestones) ? parsed.milestones : []
           };
           const added = nonDestructiveMerge(state, seed, true);
           if (added > 0) saveStateLocal(false);
@@ -1242,7 +1525,14 @@
     }
 
     const escapeHtml = (s) => s ? String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : '';
-    const formatText = (s) => escapeHtml(s).replace(/\n/g, '<br>');
+    const formatText = (s) => {
+      if (!s) return '';
+      const parts = String(s).split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
+      return parts.map((part, i) => {
+        if (i % 2 === 1) return escapeHtml(part);
+        return escapeHtml(part).replace(/\*\*([^*\n]+)\*\*/g, '<strong class="font-bold text-slate-900 dark:text-white">$1</strong>');
+      }).join('').replace(/\n/g, '<br>');
+    };
 
     function showToast(msg, type = 'success') {
       const box = document.getElementById('toastContainer');
@@ -1307,6 +1597,7 @@
 
     const SECTION_TITLES = {
       dashboard: "Trung's Notebooks • Tổng quan",
+      countdown: "Chế độ Đếm ngược THPTQG",
       daily: "Cập nhật theo ngày",
       math: "Môn Toán (10–11–12)",
       physics: "Môn Vật lí (10–11–12)",
@@ -1327,7 +1618,7 @@
       document.querySelectorAll('.nav-item').forEach(btn => {
         const active = btn.dataset.sec === secName;
         if (active) {
-          const activeColor = secName === 'physics' ? 'bg-amber-500 text-white shadow-sm' : 'bg-brand-600 text-white shadow-sm';
+          const activeColor = secName === 'physics' ? 'bg-amber-500 text-white shadow-sm' : secName === 'countdown' ? 'bg-rose-600 text-white shadow-sm' : 'bg-brand-600 text-white shadow-sm';
           btn.className = `nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${activeColor}`;
         } else {
           btn.className = 'nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
@@ -1341,6 +1632,7 @@
 
     function renderCurrentSection() {
       if (currentSection === 'dashboard') renderDashboard();
+      if (currentSection === 'countdown') renderCountdownSection();
       if (currentSection === 'daily') renderDailyHub();
       if (currentSection === 'math') renderSubjectSpace('Toán học', 'sec-math', mathFilter);
       if (currentSection === 'physics') renderSubjectSpace('Vật lí', 'sec-physics', physFilter);
@@ -1451,11 +1743,33 @@
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Trung's Notebooks</h2>
             <p class="text-indigo-100 text-sm max-w-xl">Ôn thi THPTQG 2027 • Toán & Vật Lí chuẩn GDPT 2018. Tự động bảo vệ tiến độ 3 lớp khi chạy trên GitHub Pages.</p>
           </div>
-          <div onclick="openExamDateModal()" class="cursor-pointer bg-white/15 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:px-6 text-center transition shrink-0">
-            <div class="text-[11px] uppercase tracking-widest text-indigo-100 font-semibold">Đếm ngược THPTQG 2027</div>
-            <div class="text-4xl font-black my-1">${daysLeft} <span class="text-base font-bold">ngày</span></div>
-            <div class="text-xs text-indigo-100 flex items-center justify-center gap-1">
-              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${state.examDate.split('-').reverse().join('/')} (Sửa)
+          <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 text-center space-y-2.5 shrink-0 min-w-[260px]">
+            <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-widest text-indigo-100 font-semibold">
+              <span data-cd="title" class="truncate">${escapeHtml(state.examTitle || 'THPTQG 2027')}</span>
+              <span class="px-1.5 py-0.5 rounded bg-rose-500/80 text-white text-[9px] font-bold">LIVE</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 tabular-nums">
+              <div class="rounded-xl bg-white/15 py-1.5 px-1">
+                <div data-cd="days" class="text-xl sm:text-2xl font-black leading-none">${daysLeft}</div>
+                <div class="text-[10px] text-indigo-100 mt-0.5">Ngày</div>
+              </div>
+              <div class="rounded-xl bg-white/15 py-1.5 px-1">
+                <div data-cd="hours" class="text-xl sm:text-2xl font-black leading-none">--</div>
+                <div class="text-[10px] text-indigo-100 mt-0.5">Giờ</div>
+              </div>
+              <div class="rounded-xl bg-white/15 py-1.5 px-1">
+                <div data-cd="mins" class="text-xl sm:text-2xl font-black leading-none">--</div>
+                <div class="text-[10px] text-indigo-100 mt-0.5">Phút</div>
+              </div>
+              <div class="rounded-xl bg-rose-500/35 py-1.5 px-1">
+                <div data-cd="secs" class="text-xl sm:text-2xl font-black leading-none">--</div>
+                <div class="text-[10px] text-rose-100 mt-0.5">Giây</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[11px] pt-0.5">
+              <button onclick="openFocusCountdown()" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 font-bold transition">Focus ⛶</button>
+              <button onclick="switchSection('countdown')" class="px-2.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white font-semibold transition">Chi tiết</button>
+              <button onclick="openExamDateModal()" title="Chỉnh ngày giờ thi" class="px-2.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white font-semibold transition">Sửa</button>
             </div>
           </div>
         </div>
@@ -1527,15 +1841,484 @@
           `}
         </div>
       `;
+      updateCountdownDOM();
     }
 
+    // =========================================================================
+    // 7b. DEDICATED COUNTDOWN MODE, FOCUS OVERLAY, POMODORO & MILESTONES
+    // =========================================================================
+    const EXAM_QUOTES = [
+      "Mỗi công thức nắm chắc hôm nay là thêm một điểm tự tin trong phòng thi.",
+      "Đừng đợi hoàn hảo mới bắt đầu — hãy bắt đầu mỗi ngày một ít nhưng đều đặn.",
+      "Sai trong Sổ Lỗi Sai hôm nay tốt hơn gấp trăm lần sai trong phòng thi thật.",
+      "Kỷ luật thắng cảm hứng: 30 phút tập trung mỗi ngày tạo nên khác biệt lớn.",
+      "Khi muốn bỏ cuộc, hãy nhớ lí do bạn đã đặt mục tiêu cho kỳ thi THPTQG 2027.",
+      "Hiểu bản chất công thức, đọc kỹ đơn vị và dấu — đó là vũ khí mạnh nhất của Toán & Vật lí."
+    ];
+    let currentQuoteIdx = 0;
+    let countdownInterval = null;
+    let pomoState = { remaining: 25 * 60, duration: 25 * 60, modeLabel: 'Tập trung 25p', running: false, timerId: null };
+
+    function getExamTargetDate() {
+      const datePart = state.examDate || '2027-06-25';
+      const timePart = state.examTime || '07:30';
+      const dt = new Date(`${datePart}T${timePart}:00`);
+      return isNaN(dt.getTime()) ? new Date('2027-06-25T07:30:00') : dt;
+    }
+
+    function getCountdownSnapshot() {
+      const now = new Date();
+      const target = getExamTargetDate();
+      const diffMs = target.getTime() - now.getTime();
+      const isPast = diffMs <= 0;
+      const absSec = Math.max(0, Math.floor(Math.max(0, diffMs) / 1000));
+      const days = Math.floor(absSec / 86400);
+      const hours = Math.floor((absSec % 86400) / 3600);
+      const mins = Math.floor((absSec % 3600) / 60);
+      const secs = absSec % 60;
+
+      const startRaw = state.prepStartDate || '2026-09-05';
+      const startDt = new Date(`${startRaw}T00:00:00`);
+      const totalSpan = Math.max(86400000, target.getTime() - (isNaN(startDt.getTime()) ? now.getTime() : startDt.getTime()));
+      const elapsed = Math.max(0, now.getTime() - (isNaN(startDt.getTime()) ? now.getTime() : startDt.getTime()));
+      const progressPct = Math.min(100, Math.max(0, Math.round((elapsed / totalSpan) * 1000) / 10));
+      const elapsedDays = Math.max(0, Math.floor(elapsed / 86400000));
+
+      return { now, target, diffMs, isPast, days, hours, mins, secs, progressPct, elapsedDays };
+    }
+
+    function countRemainingWeekends(now, target) {
+      if (target <= now) return 0;
+      let count = 0;
+      const cur = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const end = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+      let guard = 0;
+      while (cur <= end && guard < 2000) {
+        const dow = cur.getDay();
+        if (dow === 6 || dow === 0) count++;
+        cur.setDate(cur.getDate() + 1);
+        guard++;
+      }
+      return Math.ceil(count / 2);
+    }
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+
+    function getActiveQuote() {
+      if (state.examQuote && state.examQuote.trim()) return state.examQuote.trim();
+      return EXAM_QUOTES[currentQuoteIdx % EXAM_QUOTES.length];
+    }
+
+    window.cycleExamQuote = () => {
+      if (state.examQuote && state.examQuote.trim()) {
+        showToast('Đang dùng câu động lực riêng. Xóa ô đó trong Cài đặt nếu muốn đổi ngẫu nhiên.', 'info');
+        return;
+      }
+      currentQuoteIdx = (currentQuoteIdx + 1) % EXAM_QUOTES.length;
+      const fq = document.getElementById('focusQuoteText');
+      const cq = document.getElementById('countdownQuoteText');
+      if (fq) fq.textContent = `"${getActiveQuote()}"`;
+      if (cq) cq.textContent = `"${getActiveQuote()}"`;
+    };
+
+    function updateCountdownDOM() {
+      if (!state) return;
+      const snap = getCountdownSnapshot();
+      const title = state.examTitle || 'Kỳ thi THPTQG 2027';
+      const targetDateFmt = (state.examDate || '2027-06-25').split('-').reverse().join('/');
+      const targetLabel = `${targetDateFmt} • ${state.examTime || '07:30'}`;
+
+      document.querySelectorAll('[data-cd="days"]').forEach(el => el.textContent = snap.days);
+      document.querySelectorAll('[data-cd="hours"]').forEach(el => el.textContent = pad2(snap.hours));
+      document.querySelectorAll('[data-cd="mins"]').forEach(el => el.textContent = pad2(snap.mins));
+      document.querySelectorAll('[data-cd="secs"]').forEach(el => el.textContent = pad2(snap.secs));
+      document.querySelectorAll('[data-cd="pill"]').forEach(el => el.textContent = snap.isPast ? '0d' : `${snap.days}d`);
+      document.querySelectorAll('[data-cd="title"]').forEach(el => el.textContent = title);
+      document.querySelectorAll('[data-cd="targetLabel"]').forEach(el => el.textContent = targetLabel);
+      document.querySelectorAll('[data-cd="progressPct"]').forEach(el => el.textContent = snap.progressPct.toFixed(1));
+      document.querySelectorAll('[data-cd="progressBar"]').forEach(el => el.style.width = `${snap.progressPct}%`);
+
+      const focusClock = document.getElementById('focusNowClock');
+      if (focusClock) {
+        focusClock.textContent = snap.now.toLocaleString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+      const focusStatus = document.getElementById('focusCountdownStatus');
+      if (focusStatus) {
+        focusStatus.textContent = snap.isPast ? 'Đã đến ngày thi! Chúc bạn bình tĩnh, tự tin và đạt điểm cao! 🎉' : 'Còn lại cho đến giờ mở đề';
+      }
+    }
+
+    function startCountdownTicker() {
+      updateCountdownDOM();
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(updateCountdownDOM, 1000);
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.65);
+      } catch (e) {}
+    }
+
+    function updatePomoDOM() {
+      const m = Math.floor(pomoState.remaining / 60);
+      const s = pomoState.remaining % 60;
+      const text = `${pad2(m)}:${pad2(s)}`;
+      document.querySelectorAll('[data-pomo="display"]').forEach(el => el.textContent = text);
+      document.querySelectorAll('[data-pomo="modeLabel"]').forEach(el => el.textContent = pomoState.modeLabel);
+      document.querySelectorAll('[data-pomo="toggleBtn"]').forEach(el => el.textContent = pomoState.running ? 'Tạm dừng' : 'Bắt đầu');
+    }
+
+    window.setPomoPreset = (mins, label) => {
+      if (pomoState.timerId) { clearInterval(pomoState.timerId); pomoState.timerId = null; }
+      pomoState.running = false;
+      pomoState.duration = mins * 60;
+      pomoState.remaining = mins * 60;
+      pomoState.modeLabel = label || `Tập trung ${mins}p`;
+      updatePomoDOM();
+    };
+
+    window.togglePomoTimer = () => {
+      if (pomoState.running) {
+        clearInterval(pomoState.timerId);
+        pomoState.timerId = null;
+        pomoState.running = false;
+      } else {
+        if (pomoState.remaining <= 0) pomoState.remaining = pomoState.duration;
+        pomoState.running = true;
+        pomoState.timerId = setInterval(() => {
+          pomoState.remaining--;
+          if (pomoState.remaining <= 0) {
+            pomoState.remaining = 0;
+            clearInterval(pomoState.timerId);
+            pomoState.timerId = null;
+            pomoState.running = false;
+            playChime();
+            recordStudyActivity();
+            saveStateLocal(false);
+            showToast(`Hoàn thành phiên: ${pomoState.modeLabel}! 🎉`);
+          }
+          updatePomoDOM();
+        }, 1000);
+      }
+      updatePomoDOM();
+    };
+
+    window.resetPomoTimer = () => {
+      if (pomoState.timerId) { clearInterval(pomoState.timerId); pomoState.timerId = null; }
+      pomoState.running = false;
+      pomoState.remaining = pomoState.duration;
+      updatePomoDOM();
+    };
+
+    window.openFocusCountdown = () => {
+      const ov = document.getElementById('focusCountdownOverlay');
+      ov.classList.remove('hidden');
+      const fq = document.getElementById('focusQuoteText');
+      if (fq) fq.textContent = `"${getActiveQuote()}"`;
+      updateCountdownDOM();
+      updatePomoDOM();
+      lucide.createIcons();
+    };
+
+    window.closeFocusCountdown = () => {
+      document.getElementById('focusCountdownOverlay').classList.add('hidden');
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    };
+
+    window.toggleBrowserFullscreen = () => {
+      const el = document.getElementById('focusCountdownOverlay');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen?.().catch(() => showToast('Trình duyệt không hỗ trợ fullscreen tự động.', 'info'));
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const ov = document.getElementById('focusCountdownOverlay');
+        if (ov && !ov.classList.contains('hidden')) closeFocusCountdown();
+      }
+    });
+
+    function renderCountdownSection() {
+      const sec = document.getElementById('sec-countdown');
+      const snap = getCountdownSnapshot();
+      const weeksLeft = snap.isPast ? 0 : Math.ceil(snap.days / 7);
+      const weekendsLeft = countRemainingWeekends(snap.now, snap.target);
+      const dailyHours = Number(state.dailyStudyHours) || 3;
+      const totalHoursLeft = Math.round(snap.days * dailyHours);
+
+      const mathCards = state.cards.filter(c => c.subject === 'Toán học');
+      const mathPct = mathCards.length ? Math.round((mathCards.filter(c => c.mastery === 'green').length / mathCards.length) * 100) : 0;
+      const physCards = state.cards.filter(c => c.subject === 'Vật lí');
+      const physPct = physCards.length ? Math.round((physCards.filter(c => c.mastery === 'green').length / physCards.length) * 100) : 0;
+      const unresolvedErr = state.mistakes.filter(m => !m.resolved).length;
+      const dueCount = getDueCards().length;
+
+      const milestones = [...(state.milestones || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const todayIso = todayStr();
+
+      sec.innerHTML = `
+        <!-- Hero Countdown Card -->
+        <div class="rounded-3xl focus-overlay-bg text-white p-6 sm:p-8 shadow-xl space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-rose-200">
+                <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span> Đếm ngược thời gian thực
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black tracking-tight" data-cd="title">${escapeHtml(state.examTitle || 'Kỳ thi THPTQG 2027')}</h2>
+              <p class="text-xs sm:text-sm text-indigo-100/90 flex items-center gap-1.5">
+                <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                Mốc giờ mở đề: <b data-cd="targetLabel">${(state.examDate || '2027-06-25').split('-').reverse().join('/')} • ${state.examTime || '07:30'}</b>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openFocusCountdown()" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i> Chế độ Toàn màn hình
+              </button>
+              <button onclick="openExamDateModal()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="settings-2" class="w-4 h-4"></i> Cài đặt ngày thi
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 tabular-nums text-center">
+            <div class="cd-digit-card rounded-2xl p-4 sm:p-5">
+              <div data-cd="days" class="text-4xl sm:text-6xl font-black">${snap.days}</div>
+              <div class="text-xs uppercase tracking-widest text-indigo-200 mt-1 font-semibold">Ngày</div>
+            </div>
+            <div class="cd-digit-card rounded-2xl p-4 sm:p-5">
+              <div data-cd="hours" class="text-4xl sm:text-6xl font-black">${pad2(snap.hours)}</div>
+              <div class="text-xs uppercase tracking-widest text-indigo-200 mt-1 font-semibold">Giờ</div>
+            </div>
+            <div class="cd-digit-card rounded-2xl p-4 sm:p-5">
+              <div data-cd="mins" class="text-4xl sm:text-6xl font-black">${pad2(snap.mins)}</div>
+              <div class="text-xs uppercase tracking-widest text-indigo-200 mt-1 font-semibold">Phút</div>
+            </div>
+            <div class="cd-digit-card rounded-2xl p-4 sm:p-5 border-rose-400/40">
+              <div data-cd="secs" class="text-4xl sm:text-6xl font-black text-rose-300">${pad2(snap.secs)}</div>
+              <div class="text-xs uppercase tracking-widest text-rose-200 mt-1 font-semibold">Giây</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap justify-between text-xs text-slate-200 gap-2">
+              <span>Bắt đầu: <b>${(state.prepStartDate || '2026-09-05').split('-').reverse().join('/')}</b> (đã đi qua <b>${snap.elapsedDays} ngày</b>)</span>
+              <span>Tiến độ hành trình: <b class="text-emerald-300 tabular-nums"><span data-cd="progressPct">${snap.progressPct.toFixed(1)}</span>%</b></span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/15 overflow-hidden">
+              <div data-cd="progressBar" style="width:${snap.progressPct}%" class="h-full bg-gradient-to-r from-indigo-400 via-violet-400 to-rose-400 transition-all duration-500"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
+            <p id="countdownQuoteText" class="text-xs sm:text-sm italic text-indigo-100/90">"${escapeHtml(getActiveQuote())}"</p>
+            <button onclick="cycleExamQuote()" class="text-[11px] font-semibold text-indigo-200 hover:text-white underline shrink-0">Đổi câu động lực</button>
+          </div>
+        </div>
+
+        <!-- 4 Time & Readiness Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Số tuần còn lại</div>
+            <div class="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1 tabular-nums">${weeksLeft} tuần</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tính theo mốc thi đã đặt</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Cuối tuần luyện đề</div>
+            <div class="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1 tabular-nums">${weekendsLeft} đợt</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Số cuối tuần T7–CN còn lại</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Quỹ giờ học ước tính</div>
+            <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">${totalHoursLeft.toLocaleString('vi-VN')} giờ</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Với mục tiêu ${dailyHours} giờ/ngày</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Độ sẵn sàng hiện tại</div>
+            <div class="text-sm font-extrabold mt-1.5 space-y-0.5">
+              <div class="text-indigo-600 dark:text-indigo-400">Toán: ${mathPct}% • Lí: ${physPct}%</div>
+              <div class="text-xs font-medium text-rose-600 dark:text-rose-400">${unresolvedErr} lỗi chưa sửa • ${dueCount} thẻ SRS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pomodoro + Milestones Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <!-- Pomodoro Timer -->
+          <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
+            <div>
+              <h3 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="hourglass" class="w-4 h-4 text-amber-500"></i> Đồng hồ tập trung (Pomodoro)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tự động cộng chuỗi ngày học khi hoàn thành phiên.</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-5 text-center space-y-2">
+              <div data-pomo="modeLabel" class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">${escapeHtml(pomoState.modeLabel)}</div>
+              <div data-pomo="display" class="text-5xl font-black tabular-nums tracking-wider">${pad2(Math.floor(pomoState.remaining / 60))}:${pad2(pomoState.remaining % 60)}</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setPomoPreset(25, 'Tập trung 25p')" class="flex-1 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">25p</button>
+              <button onclick="setPomoPreset(45, 'Luyện đề 45p')" class="flex-1 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">45p</button>
+              <button onclick="setPomoPreset(50, 'Tập trung 50p')" class="flex-1 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">50p</button>
+              <button onclick="setPomoPreset(5, 'Nghỉ ngắn 5p')" class="flex-1 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Nghỉ 5p</button>
+              <button onclick="setPomoPreset(10, 'Nghỉ dài 10p')" class="flex-1 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">10p</button>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="togglePomoTimer()" data-pomo="toggleBtn" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition">${pomoState.running ? 'Tạm dừng' : 'Bắt đầu'}</button>
+              <button onclick="resetPomoTimer()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold transition">Đặt lại</button>
+            </div>
+          </div>
+
+          <!-- Milestones -->
+          <div class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="flag" class="w-4 h-4 text-indigo-500"></i> Mốc thi thử & Mục tiêu chặng</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Các mốc mẫu có thể chỉnh sửa hoặc thay bằng lịch thi thử của trường bạn.</p>
+              </div>
+              <button onclick="openMilestoneModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Thêm mốc</button>
+            </div>
+            <div class="space-y-2.5">
+              ${milestones.length === 0 ? `<p class="text-sm text-slate-400 text-center py-6">Chưa có mốc mục tiêu nào. Bấm "+ Thêm mốc" để tạo lịch thi thử riêng!</p>` : milestones.map(ms => {
+                const diffDays = Math.ceil((new Date(`${ms.date}T00:00:00`) - new Date(`${todayIso}T00:00:00`)) / 86400000);
+                const statusBadge = ms.done
+                  ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">✅ Đã xong</span>'
+                  : diffDays < 0
+                    ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Đã qua ${Math.abs(diffDays)} ngày</span>`
+                    : diffDays === 0
+                      ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Hôm nay!</span>'
+                      : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 tabular-nums">Còn ${diffDays} ngày</span>`;
+                return `
+                  <div class="p-3.5 rounded-xl border ${ms.done ? 'border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/15 opacity-80' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'} flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                      <input type="checkbox" ${ms.done ? 'checked' : ''} onchange="toggleMilestoneDone('${ms.id}')" class="mt-1 rounded text-emerald-600 cursor-pointer" />
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] mb-0.5">
+                          <span class="font-semibold text-slate-500 dark:text-slate-400">📅 ${(ms.date || '').split('-').reverse().join('/')}</span>
+                          <span class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-[10px] font-semibold">${escapeHtml(ms.tag || 'Mục tiêu')}</span>
+                          ${statusBadge}
+                        </div>
+                        <div class="font-bold text-sm ${ms.done ? 'line-through text-slate-500' : ''}">${escapeHtml(ms.title)}</div>
+                        ${ms.note ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(ms.note)}</div>` : ''}
+                      </div>
+                    </div>
+                    <div class="flex gap-1 shrink-0">
+                      <button onclick="openMilestoneModal('${ms.id}')" title="Sửa" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>
+                      <button onclick="deleteMilestone('${ms.id}')" title="Xóa" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      updateCountdownDOM();
+      updatePomoDOM();
+    }
+
+    window.openMilestoneModal = (editId = null) => {
+      document.getElementById('editMilestoneId').value = editId || '';
+      if (editId) {
+        const ms = (state.milestones || []).find(x => x.id === editId);
+        if (!ms) return;
+        document.getElementById('milestoneModalTitle').innerHTML = '<i data-lucide="edit-3" class="w-5 h-5 text-indigo-500"></i> Sửa Mốc Mục Tiêu';
+        document.getElementById('milestoneTitleInput').value = ms.title || '';
+        document.getElementById('milestoneDateInput').value = ms.date || todayStr();
+        document.getElementById('milestoneTagInput').value = ms.tag || 'Mục tiêu';
+        document.getElementById('milestoneNoteInput').value = ms.note || '';
+      } else {
+        document.getElementById('milestoneModalTitle').innerHTML = '<i data-lucide="flag" class="w-5 h-5 text-indigo-500"></i> Thêm Mốc Thi Thử / Mục Tiêu';
+        document.getElementById('milestoneTitleInput').value = '';
+        document.getElementById('milestoneDateInput').value = offsetDateStr(30);
+        document.getElementById('milestoneTagInput').value = 'Thi thử';
+        document.getElementById('milestoneNoteInput').value = '';
+      }
+      document.getElementById('milestoneModal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.saveMilestoneForm = () => {
+      const id = document.getElementById('editMilestoneId').value;
+      const title = document.getElementById('milestoneTitleInput').value.trim();
+      const date = document.getElementById('milestoneDateInput').value;
+      if (!title || !date) { showToast('Vui lòng nhập tên mốc và ngày!', 'error'); return; }
+      const payload = {
+        id: id || 'ms_' + Date.now(),
+        title, date,
+        tag: document.getElementById('milestoneTagInput').value,
+        note: document.getElementById('milestoneNoteInput').value.trim(),
+        done: false
+      };
+      if (!Array.isArray(state.milestones)) state.milestones = [];
+      if (id) {
+        const idx = state.milestones.findIndex(x => x.id === id);
+        if (idx !== -1) { payload.done = state.milestones[idx].done; state.milestones[idx] = payload; }
+      } else {
+        state.milestones.push(payload);
+      }
+      saveStateLocal();
+      closeModal('milestoneModal');
+      renderCurrentSection();
+      showToast(id ? 'Đã cập nhật mốc mục tiêu!' : 'Đã thêm mốc mục tiêu mới!');
+    };
+
+    window.toggleMilestoneDone = (id) => {
+      const ms = (state.milestones || []).find(x => x.id === id);
+      if (ms) { ms.done = !ms.done; saveStateLocal(); renderCurrentSection(); }
+    };
+
+    window.deleteMilestone = (id) => {
+      confirmAction('Xóa mốc mục tiêu này?', 'Mốc mẫu đã xóa sẽ không tự hiện lại khi cập nhật code mới.', () => {
+        state.milestones = (state.milestones || []).filter(x => x.id !== id);
+        if (id.startsWith('seed_') && !state.deletedSeedIds.includes(id)) state.deletedSeedIds.push(id);
+        saveStateLocal();
+        renderCurrentSection();
+        showToast('Đã xóa mốc mục tiêu.');
+      });
+    };
+
     window.openExamDateModal = () => {
-      document.getElementById('examDateInput').value = state.examDate;
+      document.getElementById('examTitleInput').value = state.examTitle || 'Kỳ thi THPTQG 2027';
+      document.getElementById('examDateInput').value = state.examDate || '2027-06-25';
+      document.getElementById('examTimeInput').value = state.examTime || '07:30';
+      document.getElementById('prepStartDateInput').value = state.prepStartDate || '2026-09-05';
+      document.getElementById('dailyStudyHoursInput').value = state.dailyStudyHours || 3;
+      document.getElementById('examQuoteInput').value = state.examQuote || '';
       document.getElementById('examDateModal').classList.remove('hidden');
+      lucide.createIcons();
     };
     window.saveExamDate = () => {
       const v = document.getElementById('examDateInput').value;
-      if (v) { state.examDate = v; saveStateLocal(); closeModal('examDateModal'); renderDashboard(); showToast('Đã cập nhật ngày thi!'); }
+      if (!v) { showToast('Vui lòng chọn ngày thi!', 'error'); return; }
+      state.examDate = v;
+      state.examTime = document.getElementById('examTimeInput').value || '07:30';
+      state.examTitle = document.getElementById('examTitleInput').value.trim() || 'Kỳ thi THPTQG 2027';
+      state.prepStartDate = document.getElementById('prepStartDateInput').value || '2026-09-05';
+      const hrs = parseFloat(document.getElementById('dailyStudyHoursInput').value);
+      state.dailyStudyHours = (!isNaN(hrs) && hrs > 0) ? Math.min(16, hrs) : 3;
+      state.examQuote = document.getElementById('examQuoteInput').value.trim();
+      saveStateLocal();
+      closeModal('examDateModal');
+      updateCountdownDOM();
+      renderCurrentSection();
+      showToast('Đã cập nhật cài đặt đếm ngược!');
     };
     window.jumpToDailyDate = (iso) => {
       dailyFilter.selectedDate = iso;
@@ -1858,9 +2641,27 @@
 
                 ${isOpen ? `
                   <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3 text-sm leading-relaxed">
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 space-y-3">
                       <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">1. Lý thuyết & Công thức cốt lõi</div>
                       <div>${formatText(c.theory)}</div>
+                      ${c.comparisonTable && Array.isArray(c.comparisonTable.headers) ? `
+                        <div class="overflow-x-auto pt-2">
+                          <table class="w-full text-xs border-collapse rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+                            <thead>
+                              <tr class="bg-slate-200/70 dark:bg-slate-700/70 text-slate-800 dark:text-slate-100">
+                                ${c.comparisonTable.headers.map(h => `<th class="p-2.5 text-left font-bold border border-slate-200 dark:border-slate-700">${formatText(h)}</th>`).join('')}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              ${(c.comparisonTable.rows || []).map((row, ri) => `
+                                <tr class="${ri % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/80 dark:bg-slate-800/50'}">
+                                  ${row.map((cell, ci) => `<td class="p-2.5 border border-slate-200 dark:border-slate-700 ${ci === 0 ? 'font-semibold whitespace-nowrap' : ''}">${formatText(cell)}</td>`).join('')}
+                                </tr>
+                              `).join('')}
+                            </tbody>
+                          </table>
+                        </div>
+                      ` : ''}
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                       ${c.traps ? `<div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60"><div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 mb-1">2. Bẫy hay sai</div><div>${formatText(c.traps)}</div></div>` : ''}
@@ -2003,6 +2804,7 @@
           payload.nextReview = state.cards[idx].nextReview || dateVal;
           payload.interval = state.cards[idx].interval || 1;
           payload.easeFactor = state.cards[idx].easeFactor || 2.5;
+          if (state.cards[idx].comparisonTable) payload.comparisonTable = state.cards[idx].comparisonTable;
           state.cards[idx] = payload;
         }
       } else {
@@ -2590,6 +3392,7 @@
       loadStateFromLocal();
       updateSidebarCounters();
       switchSection('dashboard');
+      startCountdownTicker();
       checkExternalUpdatesJson();
     });
   </script>
