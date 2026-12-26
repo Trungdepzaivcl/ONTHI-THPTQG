@@ -896,6 +896,134 @@
             casio: "Nhập thẳng phân số theo các nhánh của sơ đồ hình cây.",
             example: "Xét nghiệm bệnh: $P(\\text{Bệnh}|\\text{Dương tính}) = \\frac{P(\\text{Bệnh})P(+|\\text{Bệnh})}{P(+)}$."
           },
+          {
+            id: "seed_m12_8",
+            subject: "Toán học",
+            grade: "12",
+            chapter: "Mặt phẳng, Đường thẳng, Mặt cầu Oxyz",
+            title: "Hình chiếu vuông góc, Điểm đối xứng & Góc giữa hai mặt phẳng (Oxyz)",
+            mastery: "yellow",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.3,
+            theory: "• **Tìm hình chiếu vuông góc $H$ của $M(x_0;y_0;z_0)$ lên $(P): Ax+By+Cz+D=0$:**\n  1) Viết đường thẳng $d$ qua $M$ và vuông góc $(P)$ (nhận $\\vec{n}_P=(A;B;C)$ làm VTCP): $\\begin{cases} x = x_0 + At \\\\ y = y_0 + Bt \\\\ z = z_0 + Ct \\end{cases}$.\n  2) Thay $x,y,z$ theo $t$ vào $(P)$ để giải tìm $t \\Rightarrow$ suy ra tọa độ $H$.\n• **Điểm đối xứng $M'$ của $M$ qua $(P)$:** Vì $H$ là trung điểm $MM'$ nên $$M' = 2H - M \\quad (\\text{hoặc thay nhanh } t' = 2t \\text{ vào } d)$$\n• **Mặt phẳng $(Q)$ chứa $A, B$ và vuông góc $(P)$:** có VTPT $\\vec{n}_Q = [\\overrightarrow{AB}, \\vec{n}_P]$.\n• **Góc $\\varphi \\in [0^\\circ; 90^\\circ]$ giữa hai mặt phẳng $(P)$ và $(Q)$:** $$\\cos\\varphi = \\frac{|\\vec{n}_P \\cdot \\vec{n}_Q|}{|\\vec{n}_P|\\cdot|\\vec{n}_Q|}$$",
+            traps: "• **Tránh nhầm VTCP:** Khi tìm hình chiếu của $A$ lên $(P)$ phải dùng $\\vec{n}_P$, **KHÔNG** dùng $\\overrightarrow{AB}$ (vì $\\overrightarrow{AB}$ cho ra giao điểm $AB \\cap (P)$).\n• **Mặt phẳng khuyết ẩn** nào thì hệ số của ẩn đó trong $\\vec{n}$ bằng $0$ (VD: $x + 2z - 1 = 0$ có $\\vec{n} = (1; 0; 2)$).\n• **Bẫy bình phương 2 vế:** Khi giải phương trình góc (VD: $\\cos 60^\\circ = \\frac{1}{2}$), nhớ bình phương **cả mẫu số**: $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$.",
+            casio: "Giải nhanh tham số $t$: bấm trực tiếp $t = -\\frac{Ax_0 + By_0 + Cz_0 + D}{A^2 + B^2 + C^2}$, sau đó nhân $2t$ để lấy thẳng tọa độ điểm đối xứng $M'$ mà không cần tìm trung gian $H$.",
+            example: "Cho $M(1;2;3)$ và $(P): x + 2y - 2z + 4 = 0$. Ta có $t = -\\frac{1+4-6+4}{1+4+4} = -\\frac{1}{3} \\Rightarrow H\\left(\\frac{2}{3}; \\frac{4}{3}; \\frac{11}{3}\\right)$ và $M' = 2H - M = \\left(\\frac{1}{3}; \\frac{2}{3}; \\frac{13}{3}\\right)$."
+          },
+          {
+            id: "seed_m12_9",
+            subject: "Toán học",
+            grade: "12",
+            chapter: "Mặt phẳng, Đường thẳng, Mặt cầu Oxyz",
+            title: "Chùm mặt phẳng & Mặt phẳng qua đường thẳng thỏa tỉ lệ khoảng cách",
+            mastery: "red",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.2,
+            theory: "• **Chùm mặt phẳng chứa giao tuyến $d = (R) \\cap (T)$:** Mọi mặt phẳng $(P)$ chứa $d$ đều có dạng: $$m(A_1x+B_1y+C_1z+D_1) + n(A_2x+B_2y+C_2z+D_2) = 0 \\quad (m^2+n^2 > 0)$$\n• **Bài toán vô số $(P)$ qua đường thẳng $CD$ thỏa $d(A,(P)) = k\\cdot d(B,(P))$ ($k>0, k\\neq 1$):**\n  ◦ **Bản chất (gáy sách xoay quanh trục $CD$):** Mọi $(P)$ thỏa tỉ lệ khoảng cách đều đi qua điểm cố định $I_1$ hoặc $I_2$ trên đường thẳng $AB$ sao cho $IA = k\\cdot IB$. Để có vô số $(P)$ qua $CD$ thì $I \\in CD$ ($C, D, I$ thẳng hàng).\n  ◦ **Chia trong ($A,B$ khác phía):** $\\overrightarrow{I_1A} = -k\\overrightarrow{I_1B} \\Rightarrow I_1 = \\frac{A + kB}{1 + k}$.\n  ◦ **Chia ngoài ($A,B$ cùng phía):** $\\overrightarrow{I_2A} = k\\overrightarrow{I_2B} \\Rightarrow I_2 = \\frac{kB - A}{k - 1}$.\n  ◦ **Trường hợp $k = 1$ (cách đều):** Khác phía $\\Rightarrow (P)$ qua trung điểm $AB$; cùng phía $\\Rightarrow (P) \\parallel AB$.",
+            comparisonTable: {
+              headers: ["Trường hợp vị trí $A, B$", "Điều kiện $k$", "Tính chất điểm/phương cố định"],
+              rows: [
+                ["$A, B$ khác phía (chia trong)", "$k > 0, k \\neq 1$", "$I_1 = \\frac{A + kB}{1 + k} \\in CD$"],
+                ["$A, B$ cùng phía (chia ngoài)", "$k > 0, k \\neq 1$", "$I_2 = \\frac{kB - A}{k - 1} \\in CD$"],
+                ["$A, B$ cách đều ($k = 1$)", "$k = 1$", "Khác phía: qua trung điểm $AB$; Cùng phía: $(P) \\parallel AB$"]
+              ]
+            },
+            traps: "• **Phân biệt:** Giao tuyến $d$ là **hệ 2 phương trình**, còn $m(R) + n(T) = 0$ là **1 phương trình bậc nhất** nên luôn biểu diễn **một mặt phẳng**.\n• Khi tìm $I_2$ (chia ngoài), tránh viết nhầm thứ tự dấu ở mẫu $k - 1$ và tử $kB - A$.",
+            casio: "**Mẹo chọn chéo hệ số chùm mặt phẳng:** Thay tọa độ điểm $N \\in (P)$ vào chùm ra dạng $am = bn \\Rightarrow$ chọn ngay $m = b, n = a$ (rút gọn tối giản nếu được) rồi thay ngược lại ra ngay phương trình $(P)$.",
+            example: "Thay $N$ vào chùm $m(x+y-1)+n(2x-z+3)=0$ được $3m = 5n \\Rightarrow$ chọn $m = 5, n = 3 \\Rightarrow 11x + 5y - 3z + 4 = 0$."
+          },
+          {
+            id: "seed_m12_10",
+            subject: "Toán học",
+            grade: "12",
+            chapter: "Vectơ & Hệ tọa độ Oxyz",
+            title: "Cực trị Vectơ & Phương pháp Tâm tỉ cự trong không gian Oxyz",
+            mastery: "red",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.2,
+            theory: "• **Tâm tỉ cự $I$** của hệ điểm $A, B, C$ ứng với bộ hệ số $a, b, c$ ($a + b + c \\neq 0$) là điểm duy nhất thỏa mãn $a\\overrightarrow{IA} + b\\overrightarrow{IB} + c\\overrightarrow{IC} = \\vec{0}$: $$I = \\frac{aA + bB + cC}{a + b + c}$$\n  *(Khi $a=b=c=1$, $I$ chính là trọng tâm $G = \\frac{A+B+C}{3}$ của $\\triangle ABC$.)*\n• **Dạng 1 — Độ dài tổng vectơ:** $$T = |a\\overrightarrow{MA} + b\\overrightarrow{MB} + c\\overrightarrow{MC}| = |a + b + c|\\cdot MI$$\n  Với $M \\in (P)$, $T_{\\min} \\Leftrightarrow MI_{\\min} \\Leftrightarrow M$ là **hình chiếu vuông góc của $I$ lên $(P)$**.\n• **Dạng 2 — Tổng bình phương độ dài:** $$S = aMA^2 + bMB^2 + cMC^2 = (a + b + c)MI^2 + \\text{hằng số}$$\n  ◦ Nếu $a+b+c > 0$: $S$ đạt **GTNN** khi $MI$ nhỏ nhất ($M$ là hình chiếu của $I$ lên $(P)$).\n  ◦ Nếu $a+b+c < 0$: $S$ đạt **GTLN** khi $MI$ nhỏ nhất ($M$ là hình chiếu của $I$ lên $(P)$).\n• **Mở rộng mặt cầu:** Nếu $M \\in (S)$ tâm $O$, thì $MI$ đạt cực trị khi $M$ là giao điểm của đường thẳng $OI$ với $(S)$.",
+            comparisonTable: {
+              headers: ["Dạng bài toán", "Biến đổi qua Tâm tỉ cự $I$", "Điểm $M$ đạt cực trị"],
+              rows: [
+                ["$T = |a\\overrightarrow{MA}+b\\overrightarrow{MB}+c\\overrightarrow{MC}|$", "$T = |a+b+c|\\cdot MI$", "$T_{\\min}$ khi $M = \\text{hình chiếu } I \\text{ lên } (P)$"],
+                ["$S = aMA^2+bMB^2+cMC^2$ ($a+b+c>0$)", "$S = (a+b+c)MI^2 + C$", "$S_{\\min}$ khi $MI$ nhỏ nhất"],
+                ["$S = aMA^2+bMB^2+cMC^2$ ($a+b+c<0$)", "$S = (a+b+c)MI^2 + C$", "$S_{\\max}$ khi $MI$ nhỏ nhất"]
+              ]
+            },
+            traps: "• Quên kiểm tra dấu của tổng hệ số $(a+b+c)$ ở Dạng 2: khi $a+b+c < 0$, $MI$ **nhỏ nhất** cho ra $S$ **LỚN NHẤT**!\n• Nếu $a+b+c = 0$, không tồn tại tâm tỉ cự; khi đó vectơ $a\\overrightarrow{MA}+b\\overrightarrow{MB}+c\\overrightarrow{MC}$ là vectơ không đổi.",
+            casio: "Tính nhanh từng tọa độ $x_I, y_I, z_I$ bằng công thức trung bình có trọng số rồi chiếu $I$ lên $(P)$ bằng $t = -\\frac{Ax_I+By_I+Cz_I+D}{A^2+B^2+C^2}$.",
+            example: "Tìm $M \\in (P)$ để $|2\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}|$ nhỏ nhất $\\Rightarrow$ tìm $I = \\frac{2A+B+C}{4}$, khi đó $M$ là hình chiếu vuông góc của $I$ trên $(P)$."
+          },
+          {
+            id: "seed_m12_11",
+            subject: "Toán học",
+            grade: "12",
+            chapter: "Mặt phẳng, Đường thẳng, Mặt cầu Oxyz",
+            title: "Mặt phẳng theo đoạn chắn, Tứ diện vuông OABC & Cực trị OA + OB + OC",
+            mastery: "yellow",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.3,
+            theory: "• **Phương trình mặt phẳng theo đoạn chắn** cắt $Ox, Oy, Oz$ tại $A(a;0;0), B(0;b;0), C(0;0;c)$ ($a,b,c \\neq 0$): $$\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1$$\n• **Thể tích tứ diện vuông $OABC$:** $$V_{OABC} = \\frac{1}{6}OA\\cdot OB\\cdot OC = \\frac{1}{6}|abc|$$\n  *(Mẹo nhớ hệ số thể tích/diện tích: Tam giác chia $2$, tứ diện chia $6 = 3!$, hình hộp không chia.)*\n• **Cực trị $T = OA + OB + OC = a + b + c$ nhỏ nhất** với $(P)$ qua $M(x_0;y_0;z_0)$ ($x_0, y_0, z_0 > 0$) cắt 3 **tia** $Ox, Oy, Oz$:\n  ◦ Áp dụng BĐT Bunhiacopxki: $(a+b+c)\\left(\\frac{x_0}{a}+\\frac{y_0}{b}+\\frac{z_0}{c}\\right) \\ge (\\sqrt{x_0}+\\sqrt{y_0}+\\sqrt{z_0})^2$.\n  ◦ Công thức mặt phẳng giải nhanh trắc nghiệm: $$\\frac{x}{\\sqrt{x_0}} + \\frac{y}{\\sqrt{y_0}} + \\frac{z}{\\sqrt{z_0}} = \\sqrt{x_0} + \\sqrt{y_0} + \\sqrt{z_0}$$",
+            traps: "• Phân biệt cắt 3 **trục** ($a,b,c \\neq 0$, có thể âm) với cắt 3 **tia** $Ox, Oy, Oz$ (BẮT BUỘC $a, b, c > 0$).\n• Công thức giải nhanh cực trị $OA+OB+OC$ chỉ dùng khi $x_0, y_0, z_0 > 0$ và mặt phẳng cắt 3 tia dương.",
+            casio: "Thay nhanh $\\sqrt{x_0}, \\sqrt{y_0}, \\sqrt{z_0}$ rồi quy đồng khử mẫu để khớp với phương án trắc nghiệm; giá trị nhỏ nhất luôn là $T_{\\min} = (\\sqrt{x_0}+\\sqrt{y_0}+\\sqrt{z_0})^2$.",
+            example: "Mặt phẳng $(P)$ qua $M(1; 4; 9)$ cắt 3 tia $Ox, Oy, Oz$ để $OA+OB+OC$ nhỏ nhất có PT: $\\frac{x}{1} + \\frac{y}{2} + \\frac{z}{3} = 1 + 2 + 3 = 6 \\Leftrightarrow 6x + 3y + 2z - 36 = 0$, với $T_{\\min} = 6^2 = 36$."
+          },
+          {
+            id: "seed_m12_12",
+            subject: "Toán học",
+            grade: "12",
+            chapter: "Ứng dụng đạo hàm & Khảo sát hàm số",
+            title: "Xét dấu hệ số hàm bậc 3, Hệ số góc TCX & Tương giao 2 nhánh đồ thị",
+            mastery: "yellow",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.3,
+            theory: "• **Xét dấu hệ số hàm bậc ba $y = ax^3 + bx^2 + cx + d$:**\n  ◦ Nhánh cuối đi lên $\\Rightarrow a > 0$; nhánh cuối đi xuống $\\Rightarrow a < 0$.\n  ◦ Giao trục tung $(0; d)$ nằm trên $Ox \\Rightarrow d > 0$.\n  ◦ Đạo hàm $y' = 3ax^2 + 2bx + c = 0$. Theo Vi-ét cho 2 điểm cực trị $x_1, x_2$: $$x_1 + x_2 = -\\frac{2b}{3a}, \\qquad x_1 x_2 = \\frac{c}{3a}$$\n• **Hệ số góc TCX nhanh của phân thức bậc 2/bậc 1** $y = \\frac{ax^2+bx+c}{mx+n}$: $$k = \\frac{a}{m} \\quad (\\text{khi } m \\neq 1 \\text{ không được lấy } k = a!)$$\n• **Tương giao cắt 2 nhánh đồ thị phân thức (TCĐ $x = x_0$, yêu cầu $x_1 < x_0 < x_2$):**\n  ◦ *Hai nghiệm trái dấu ($x_1 < 0 < x_2$):* $Ax^2+Bx+C=0$ có $x_1 < 0 < x_2 \\Leftrightarrow A\\cdot C < 0$ (tự động có $\\Delta = B^2-4AC > 0$, không cần xét $\\Delta$).\n  ◦ *Cách 1 (Đặt ẩn phụ):* Đặt $t = x - x_0$ để đưa về $t_1 < 0 < t_2 \\Leftrightarrow A'\\cdot C' < 0$.\n  ◦ *Cách 2 (Trực tiếp):* Giải $A\\cdot g(x_0) < 0$ (với $g(x) = Ax^2+Bx+C = 0$ là PT bậc 2 sau khi quy đồng khử mẫu).",
+            traps: "• **Bẫy Vi-ét cực trị hàm bậc 3:** Viết nhầm $x_1+x_2 = -\\frac{b}{a}, x_1x_2 = \\frac{c}{a}$ (quên hệ số $3$ và $2$ của đạo hàm $3ax^2+2bx+c$!).\n• **Bẫy hệ số góc TCX:** VD $y = \\frac{4x^2+6x+5}{2x+1}$ có $k = \\frac{4}{2} = 2$, không phải $4$.\n• **Bẫy đạo hàm phân thức:** Luôn đóng ngoặc đa thức phía sau dấu trừ trong $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - (v'u)}{v^2}$.",
+            casio: "Kiểm tra nhanh PT hoành độ giao điểm bằng MENU 9 $\\to$ 2 $\\to$ 2 với 1 giá trị $m$ cụ thể để xác nhận hai nghiệm nằm về hai phía của $x_0$.",
+            example: "Để $g(x) = x^2 - 2mx + m - 3 = 0$ có 2 nghiệm thỏa $x_1 < 1 < x_2$: giải trực tiếp $1\\cdot g(1) < 0 \\Leftrightarrow 1 - 2m + m - 3 < 0 \\Leftrightarrow m > -2$."
+          },
+          {
+            id: "seed_m12_13",
+            subject: "Toán học",
+            grade: "12",
+            chapter: "Nguyên hàm & Tích phân",
+            title: "Bẫy dấu tốc độ giảm, Tích phân tan²x & Mẹo Casio kiểm tra nguyên hàm",
+            mastery: "yellow",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.3,
+            theory: "• **Nguyên hàm lũy thừa hàm hợp khi $a < 0$:** $$\\int (at+b)^n\\,dt = \\frac{1}{a}\\cdot\\frac{(at+b)^{n+1}}{n+1} + C$$\n  *(VD: $a = -1 \\Rightarrow \\int (30-t)^2\\,dt = -\\frac{(30-t)^3}{3} + C$.)*\n• **Bản chất hằng số $C$ giữa hai cách giải:** Hai nguyên hàm của cùng một hàm số luôn chỉ chênh nhau một hằng số không đổi (VD: giữ nguyên hàm hợp $\\frac{k}{3}(30-t)^3 + C_2$ và khai triển $-k\\left(\\frac{t^3}{3}-30t^2+900t\\right)+C_1$ hoàn toàn tương đương vì $C_1 - C_2 = 9000k$).\n• **Biến đổi lượng giác & Hằng số trong tích phân:**\n  ◦ $$\\int \\tan^2 x\\,dx = \\int \\left(\\frac{1}{\\cos^2 x} - 1\\right)dx = \\tan x - x + C$$\n  ◦ Không quên lấy tích phân của hằng số: $\\int_a^b c\\,dx = c(b - a)$.",
+            traps: "• **Bẫy dấu trừ ở bài toán tốc độ giảm:** Đề cho $-M'(t) = k(30-t)^2$ ($k > 0$) thì BẮT BUỘC chuyển dấu trừ sang vế phải thành $M'(t) = -k(30-t)^2$ rồi mới lấy nguyên hàm!\n• Đừng quên dấu trừ từ hệ số $a = -1$ khi lấy nguyên hàm $(30-t)^2$.",
+            casio: "• **Cách 1 (So sánh đạo hàm — khuyên dùng):** Bấm $\\left.\\frac{d}{dx}(\\text{Nguyên hàm tìm được})\\right|_{x=5} - f(5)$. Ra $0$ (hoặc $\\sim 10^{-10}$) là đúng 100%.\n• **Cách 2 (Kiểm tra 2 nguyên hàm tương đương):** Nhập $(F_1(x)) - (F_2(x))$ (chọn đại $k=1$), CALC tại $x=2$ (ra $A$) và $x=5$ (ra $B$). Nếu $A = B$ (không cần bằng $0$) thì hai biểu thức tương đương nhau!",
+            example: "Cho $-M'(t) = k(30-t)^2 \\Rightarrow M'(t) = -k(30-t)^2 \\Rightarrow M(t) = \\frac{k}{3}(30-t)^3 + C$ (kiểm tra đạo hàm: $\\left[\\frac{k}{3}(30-t)^3\\right]' = k(30-t)^2\\cdot(-1) = -k(30-t)^2$)."
+          },
+          {
+            id: "seed_m12_14",
+            subject: "Toán học",
+            grade: "12",
+            chapter: "Thống kê mẫu số liệu ghép nhóm",
+            title: "Khoảng biến thiên mẫu ghép nhóm & Bẫy nhóm có tần số bằng 0",
+            mastery: "red",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.2,
+            theory: "• **Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm:** $$R = a_{\\text{cuối}} - a_{\\text{đầu}}$$\n  Trong đó $a_{\\text{đầu}}$ là đầu mút trái của **nhóm đầu tiên có tần số $> 0$**, và $a_{\\text{cuối}}$ là đầu mút phải của **nhóm cuối cùng có tần số $> 0$**.\n• **Ý nghĩa:** $R$ đo mức độ phân tán toàn mẫu nhưng nhạy cảm với giá trị ngoại lệ; ngược lại khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ không bị ảnh hưởng bởi giá trị ngoại lệ.",
+            traps: "**BẪY KINH ĐIỂN TRONG ĐỀ 2026–2027:** Nếu nhóm đầu tiên (hoặc nhóm cuối cùng) trong bảng có **tần số bằng $0$** thì BẮT BUỘC **BỎ QUA** nhóm đó! Không được lấy đầu mút của nhóm rỗng để trừ.",
+            casio: "Luôn liếc nhanh dòng tần số $n_i$ ở hai đầu bảng trước khi bấm phép trừ $a_{\\text{cuối}} - a_{\\text{đầu}}$.",
+            example: "Bảng gồm các nhóm $[0;1), [1;2), [2;3), [3;4), [4;5)$ với tần số lần lượt $0; 4; 7; 5; 2$. Vì nhóm $[0;1)$ có tần số $0$ nên lấy đầu mút trái của nhóm $[1;2)$ là $1 \\Rightarrow R = 5 - 1 = 4$."
+          },
 
           // ================= MÔN VẬT LÍ — LỚP 10 (4 thẻ) =================
           {
@@ -1109,6 +1237,46 @@
             situation: "Tính nhiệt lượng $Q$ trong quá trình giãn nở đẳng áp từ Nguyên lí I: $Q = \\Delta U - A$",
             cause: "Thay nhầm $A = +p\\Delta V$ khi khí giãn nở ($\\Delta V > 0$) nên tính sai thành $Q = \\frac{3}{2}p\\Delta V - p\\Delta V = \\frac{1}{2}p\\Delta V$.",
             solution: "Khí giãn nở ($\\Delta V > 0$) tức khí sinh công nên công **khí nhận** $A = -p\\Delta V < 0$. Do đó $Q = \\Delta U - A = \\frac{3}{2}p\\Delta V - (-p\\Delta V) = \\frac{5}{2}p\\Delta V = \\frac{5}{2}nR\\Delta T$ (khí đơn nguyên tử)."
+          },
+          {
+            id: "seed_err_8",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            resolved: false,
+            situation: "Tìm hình chiếu vuông góc $H$ của $A$ lên mặt phẳng $(P)$ & tính góc giữa hai mặt phẳng",
+            cause: "Dùng nhầm $\\overrightarrow{AB}$ làm VTCP thay vì $\\vec{n}_P$ (ra giao điểm $AB \\cap (P)$), hoặc quên bình phương mẫu số $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ khi giải $\\cos 60^\\circ = \\frac{1}{2}$.",
+            solution: "Luôn dùng $\\vec{n}_P = (A;B;C)$ làm VTCP cho đường thẳng vuông góc qua $A$; mặt phẳng khuyết ẩn nào thì tọa độ tương ứng trong $\\vec{n}$ bằng $0$; nhớ bình phương cả tử và mẫu."
+          },
+          {
+            id: "seed_err_9",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            resolved: false,
+            situation: "Áp dụng hệ thức Vi-ét cho hai cực trị hàm bậc ba $y = ax^3+bx^2+cx+d$ và tìm hệ số góc TCX",
+            cause: "Viết nhầm $x_1+x_2 = -\\frac{b}{a}, x_1x_2 = \\frac{c}{a}$ (quên đạo hàm $y'=3ax^2+2bx+c$), hoặc lấy hệ số góc TCX của $\\frac{4x^2+6x+5}{2x+1}$ là $k=4$ thay vì $k=\\frac{4}{2}=2$.",
+            solution: "Luôn đạo hàm trước: $y'=3ax^2+2bx+c=0 \\Rightarrow x_1+x_2 = -\\frac{2b}{3a},\\; x_1x_2 = \\frac{c}{3a}$. Hệ số góc TCX của $\\frac{ax^2+bx+c}{mx+n}$ luôn là $k = \\frac{a}{m}$."
+          },
+          {
+            id: "seed_err_10",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            resolved: false,
+            situation: "Bài toán thực tế tốc độ giảm $-M'(t) = k(30-t)^2$ ($k > 0$) và nguyên hàm $(30-t)^2$",
+            cause: "Quên chuyển dấu trừ sang vế phải $M'(t) = -k(30-t)^2$, hoặc quên nhân $\\frac{1}{a} = -1$ khi lấy nguyên hàm $(30-t)^2$.",
+            solution: "Bước 1: Đưa về $M'(t) = -k(30-t)^2$. Bước 2: Dùng $\\int(at+b)^n dt = \\frac{1}{a}\\frac{(at+b)^{n+1}}{n+1}+C$ ra $M(t) = \\frac{k}{3}(30-t)^3 + C$, rồi thử lại bằng đạo hàm hoặc Casio $\\frac{d}{dx}$."
+          },
+          {
+            id: "seed_err_11",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            resolved: false,
+            situation: "Tính khoảng biến thiên $R$ của mẫu số liệu ghép nhóm khi nhóm đầu hoặc cuối có tần số bằng $0$",
+            cause: "Lấy thẳng đầu mút trái của nhóm đầu tiên $[0; 1)$ dù nhóm này có tần số $n_1 = 0$, dẫn đến sai $R = 5 - 0 = 5$.",
+            solution: "Bỏ qua mọi nhóm ở hai đầu có tần số $= 0$. Chỉ lấy $R = a_{\\text{cuối}} - a_{\\text{đầu}}$ của các nhóm **có chứa dữ liệu ($n_i > 0$)** (VD: nhóm $[1;2) \\dots [4;5) \\Rightarrow R = 5 - 1 = 4$)."
           }
         ],
 
@@ -1203,11 +1371,89 @@
             question: "Một khối khí lí tưởng đơn nguyên tử biến đổi **đẳng áp** ($p = \\text{const}$) với độ biến thiên thể tích $\\Delta V$. Hệ thức đúng là:",
             options: ["$A = p\\Delta V,\\; Q = \\frac{1}{2}p\\Delta V$", "$A = -p\\Delta V,\\; \\Delta U = \\frac{3}{2}p\\Delta V,\\; Q = \\frac{5}{2}p\\Delta V$", "$A = -p\\Delta V,\\; \\Delta U = \\frac{5}{2}p\\Delta V,\\; Q = \\frac{3}{2}p\\Delta V$", "$A = 0,\\; Q = \\frac{3}{2}p\\Delta V$"],
             correct: 1, explanation: "Công khí nhận $A = -p\\Delta V = -nR\\Delta T$; nội năng $\\Delta U = \\frac{3}{2}p\\Delta V$; nhiệt lượng $Q = \\Delta U - A = \\frac{3}{2}p\\Delta V - (-p\\Delta V) = \\frac{5}{2}p\\Delta V = \\frac{5}{2}nR\\Delta T$."
+          },
+          {
+            id: "seed_q16",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            question: "Trong $Oxyz$, cho các điểm $A, B, C$ và mặt phẳng $(P)$. Điểm $M \\in (P)$ sao cho $T = |2\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}|$ đạt GTNN là:",
+            options: ["Hình chiếu vuông góc của trọng tâm $G = \\frac{A+B+C}{3}$ lên $(P)$", "Hình chiếu vuông góc của tâm tỉ cự $I = \\frac{2A+B+C}{4}$ lên $(P)$", "Giao điểm của đường thẳng $AB$ với $(P)$", "Điểm đối xứng của $I = \\frac{2A+B+C}{4}$ qua $(P)$"],
+            correct: 1,
+            explanation: "Gọi $I = \\frac{2A+B+C}{2+1+1} = \\frac{2A+B+C}{4} \\Rightarrow T = |4\\overrightarrow{MI}| = 4MI$. Do đó $T_{\\min} \\Leftrightarrow M$ là hình chiếu vuông góc của $I$ lên $(P)$."
+          },
+          {
+            id: "seed_q17",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            question: "Trong $Oxyz$, nếu $H$ là hình chiếu vuông góc của $M$ lên mặt phẳng $(P)$ ứng với tham số $t$ trên đường thẳng $d$ đi qua $M$ và vuông góc $(P)$, thì điểm $M'$ đối xứng với $M$ qua $(P)$ thỏa mãn:",
+            options: ["$M' = H - M$ (ứng với $t' = -t$)", "$M' = \\frac{M + H}{2}$ (ứng với $t' = \\frac{t}{2}$)", "$M' = 2H - M$ (ứng với $t' = 2t$)", "$M' = 2M - H$ (ứng với $t' = -2t$)"],
+            correct: 2,
+            explanation: "Vì $H$ là trung điểm của đoạn $MM'$ nên $M' = 2H - M$, tương ứng thay nhanh $t' = 2t$ vào phương trình tham số đường thẳng $d$."
+          },
+          {
+            id: "seed_q18",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            question: "Mặt phẳng $(P)$ đi qua $M(1; 4; 9)$ và cắt 3 tia $Ox, Oy, Oz$ tại $A, B, C$ sao cho $OA + OB + OC$ đạt GTNN có phương trình là:",
+            options: ["$x + 4y + 9z - 98 = 0$", "$6x + 3y + 2z - 36 = 0$", "$x + 2y + 3z - 36 = 0$", "$6x + 3y + 2z - 6 = 0$"],
+            correct: 1,
+            explanation: "Dùng công thức giải nhanh: $\\frac{x}{\\sqrt{1}} + \\frac{y}{\\sqrt{4}} + \\frac{z}{\\sqrt{9}} = 1 + 2 + 3 = 6 \\Leftrightarrow x + \\frac{y}{2} + \\frac{z}{3} = 6 \\Leftrightarrow 6x + 3y + 2z - 36 = 0$."
+          },
+          {
+            id: "seed_q19",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            question: "Khi dùng phương trình chùm mặt phẳng $m(R) + n(T) = 0$ đi qua điểm $N$, ta thay tọa độ $N$ vào và rút ra $3m = 5n$. Cách chọn cặp hệ số $(m; n)$ nhanh và chính xác nhất là:",
+            options: ["$m = 3,\\; n = 5$", "$m = 5,\\; n = 3$", "$m = 5,\\; n = -3$", "$m = -3,\\; n = 5$"],
+            correct: 1,
+            explanation: "Áp dụng mẹo chọn chéo: từ $am = bn$ chọn $m = b, n = a$. Với $3m = 5n$ ta chọn $m = 5, n = 3$ (thử lại: $3\\cdot 5 = 5\\cdot 3$ đúng)."
+          },
+          {
+            id: "seed_q20",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            question: "Cho hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\neq 0$) có hai điểm cực trị $x_1, x_2$. Hệ thức Vi-ét đúng là:",
+            options: ["$x_1 + x_2 = -\\frac{b}{a},\\; x_1x_2 = \\frac{c}{a}$", "$x_1 + x_2 = -\\frac{2b}{3a},\\; x_1x_2 = \\frac{c}{3a}$", "$x_1 + x_2 = \\frac{2b}{3a},\\; x_1x_2 = \\frac{c}{3a}$", "$x_1 + x_2 = -\\frac{b}{3a},\\; x_1x_2 = \\frac{c}{a}$"],
+            correct: 1,
+            explanation: "Ta có $y' = 3ax^2 + 2bx + c = 0$, nên theo Vi-ét: $x_1 + x_2 = -\\frac{2b}{3a}$ và $x_1x_2 = \\frac{c}{3a}$."
+          },
+          {
+            id: "seed_q21",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            question: "Cho mẫu số liệu ghép nhóm gồm các nhóm $[0;1), [1;2), [2;3), [3;4), [4;5)$ có tần số tương ứng là $0;\\; 4;\\; 7;\\; 5;\\; 2$. Khoảng biến thiên $R$ của mẫu số liệu là:",
+            options: ["$5$", "$4$", "$3$", "$4{,}5$"],
+            correct: 1,
+            explanation: "Bỏ qua nhóm đầu $[0;1)$ vì có tần số bằng $0$. Nhóm đầu tiên có dữ liệu là $[1;2)$ (đầu mút trái $1$), nhóm cuối là $[4;5)$ (đầu mút phải $5$) $\\Rightarrow R = 5 - 1 = 4$."
+          },
+          {
+            id: "seed_q22",
+            subject: "Toán học",
+            grade: "12",
+            date: d0,
+            question: "Họ nguyên hàm của hàm số $f(t) = (30 - t)^2$ là:",
+            options: ["$\\frac{(30 - t)^3}{3} + C$", "$-\\frac{(30 - t)^3}{3} + C$", "$-(30 - t)^3 + C$", "$-2(30 - t) + C$"],
+            correct: 1,
+            explanation: "Áp dụng $\\int (at+b)^n dt = \\frac{1}{a}\\cdot\\frac{(at+b)^{n+1}}{n+1} + C$ với $a = -1 \\Rightarrow \\int(30-t)^2 dt = -\\frac{(30-t)^3}{3} + C$."
           }
         ],
 
         // ================= NHẬT KÝ MẪU =================
         dailyLogs: [
+          {
+            id: "seed_log_5",
+            date: d0,
+            subject: "Toán học",
+            goal: "Cập nhật chọn lọc Oxyz nâng cao & Trọng tâm Đề 04 Toán 12",
+            content: "Đã bổ sung 7 thẻ Toán 12 chưa có (Hình chiếu–Đối xứng–Góc 2 mặt phẳng, Chùm mặt phẳng & Tỉ lệ khoảng cách, Tâm tỉ cự, Đoạn chắn & Cực trị $OA+OB+OC$, Xét dấu hàm bậc 3 & Tương giao 2 nhánh, Bẫy dấu tốc độ giảm & Mẹo Casio nguyên hàm, Khoảng biến thiên $R$ bỏ nhóm tần số $0$), kèm 4 lỗi sai mới và 7 câu trắc nghiệm ABCD.",
+            checklist: [{"text": "Ôn 4 thẻ Oxyz mới (đặc biệt Tâm tỉ cự & Chùm mặt phẳng)", "done": false}, {"text": "Làm 7 câu trắc nghiệm Toán 12 mới (câu 16–22)", "done": false}, {"text": "Ghi nhớ bẫy Vi-ét cực trị $-2b/(3a)$ và nhóm tần số $0$ trong $R$", "done": false}]
+          },
           {
             id: "seed_log_4", date: d0, subject: "Vật lí", goal: "Cập nhật Nguyên lí I NĐLH (3 đẳng quá trình) & Đếm ngược THPTQG",
             content: "Đã bổ sung bảng tổng hợp Đẳng nhiệt ($\\Delta U = 0, Q = -A$), Đẳng tích ($A = 0, Q = \\Delta U = \\frac{3}{2}V\\Delta p$) và Đẳng áp ($A = -p\\Delta V, \\Delta U = \\frac{3}{2}p\\Delta V, Q = \\frac{5}{2}p\\Delta V$) kèm 1 lỗi sai dấu $A$ và 3 câu trắc nghiệm mới. Kích hoạt chế độ Đếm ngược thời gian thực & Focus Mode.",
@@ -1276,7 +1522,7 @@
     let state = null;
     let ghConfig = { token: '', gistId: '', autoSync: false, lastSyncAt: null };
     let currentSection = 'dashboard';
-    let expandedCards = new Set(['seed_m12_1', 'seed_p12_2', 'seed_p12_8']);
+    let expandedCards = new Set(['seed_m12_1', 'seed_m12_10', 'seed_m12_12', 'seed_p12_2', 'seed_p12_8']);
     let activeLatexInput = null;
     let confirmCallback = null;
     let autoSyncTimer = null;
