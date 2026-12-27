@@ -701,7 +701,8 @@
         "12": [
           "Vật lí nhiệt",
           "Khí lí tưởng",
-          "Từ trường & Cảm ứng điện từ"
+          "Từ trường & Cảm ứng điện từ",
+          "Vật lí hạt nhân"
         ]
       }
     };
@@ -1191,6 +1192,75 @@
             traps: "• **BẪY DẤU $A$ Ở ĐẲNG ÁP:** Khi khí giãn nở ($\\Delta V > 0$), khí sinh công nên công **khí nhận** phải âm: $A = -p\\Delta V$. Đừng quên dấu trừ khi tính $Q = \\Delta U - A$!\n• **Lưu ý loại khí:** Hệ số $\\frac{3}{2}$ và $\\frac{5}{2}$ áp dụng chuẩn cho **khí lí tưởng đơn nguyên tử** (He, Ne, Ar). Với khí lưỡng nguyên tử ($\\text{O}_2, \\text{N}_2, \\text{H}_2$), hệ số lần lượt là $\\frac{5}{2}$ (cho $\\Delta U$) và $\\frac{7}{2}$ (cho $Q$ đẳng áp).",
             casio: "• **Tỉ lệ vàng (đẳng áp, khí đơn nguyên tử):** $Q : \\Delta U : |A| = \\frac{5}{2} : \\frac{3}{2} : 1 = 5 : 3 : 2$ (60% nhiệt lượng tăng nội năng, 40% sinh công).\n• Đổi chuẩn SI trước khi bấm: $p(\\text{Pa})$, $V(\\text{m}^3)$ với $1\\text{ lít} = 10^{-3}\\text{ m}^3$, $R = 8{,}31\\text{ J/(mol}\\cdot\\text{K)}$.",
             example: "$1\\text{ mol}$ khí lí tưởng đơn nguyên tử giãn nở đẳng áp ở $p = 10^5\\text{ Pa}$, tăng thể tích thêm $\\Delta V = 2\\text{ lít} = 2\\times 10^{-3}\\text{ m}^3 \\Rightarrow p\\Delta V = 200\\text{ J}$.\nKhi đó: $A = -200\\text{ J}$, $\\Delta U = \\frac{3}{2}\\cdot 200 = 300\\text{ J}$, $Q = \\frac{5}{2}\\cdot 200 = 500\\text{ J}$ (kiểm tra: $\\Delta U = A + Q = -200 + 500 = 300\\text{ J}$)."
+          },
+          {
+            id: "seed_p12_9",
+            subject: "Vật lí",
+            grade: "12",
+            chapter: "Vật lí hạt nhân",
+            title: "Động lượng, 4 Định luật bảo toàn & Hệ thức p² = 2mK trong Phản ứng hạt nhân",
+            mastery: "yellow",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.3,
+            theory: "• **Động lượng** ($\\vec{p} = m\\vec{v}$) là đại lượng vectơ cùng phương, cùng chiều với $\\vec{v}$, đặc trưng cho khả năng truyền chuyển động khi tương tác.\n• **4 định luật bảo toàn trong phản ứng hạt nhân:**\n  1) **Bảo toàn số khối** (tổng số nucleon $A$): $A_1 + A_2 = A_3 + A_4$.\n  2) **Bảo toàn điện tích** ($Z$): $Z_1 + Z_2 = Z_3 + Z_4$.\n  3) **Bảo toàn động lượng:** $\\vec{p}_1 + \\vec{p}_2 = \\vec{p}_3 + \\vec{p}_4$.\n  4) **Bảo toàn năng lượng toàn phần:** Tổng năng lượng nghỉ và động năng (kèm năng lượng bức xạ $\\gamma$ nếu có) được bảo toàn.\n• **Liên hệ Động lượng – Động năng – Vận tốc:**\n  ◦ **Hệ thức vàng:** $$p^2 = 2mK$$\n  ◦ Khi hai hạt có **cùng vận tốc** ($v_1 = v_2$): $\\frac{K_1}{K_2} = \\frac{p_1}{p_2} = \\frac{m_1}{m_2}$.\n  ◦ Tổng quát: $\\frac{K_1}{K_2} = \\frac{m_1}{m_2}\\cdot\\left(\\frac{v_1}{v_2}\\right)^2$.\n  ◦ **Tính nhanh tốc độ** ($K$ tính bằng $\\text{MeV}$, $m$ tính bằng $\\text{u}$, $1\\text{ u}c^2 = 931{,}5\\text{ MeV}$): $$v = c\\sqrt{\\frac{2K}{m\\cdot 931{,}5}} \\quad (c = 3\\times 10^8\\text{ m/s})$$",
+            traps: "**BẪY LÝ THUYẾT KINH ĐIỂN:** Trong phản ứng hạt nhân **KHÔNG** có định luật bảo toàn nguyên tố, **KHÔNG** bảo toàn khối lượng nghỉ, **KHÔNG** bảo toàn số neutron (hay proton) riêng lẻ (vì neutron và proton có thể chuyển hóa cho nhau trong phân rã $\\beta^-$ và $\\beta^+$).",
+            casio: "Khi đề cho $K(\\text{MeV})$ và $m(\\text{u})$, bấm thẳng $v = 3\\times 10^8\\sqrt{\\frac{2K}{m\\cdot 931{,}5}}$ thay vì đổi thủ công sang kg và Jun để tiết kiệm thời gian và tránh sai số mũ.",
+            example: "Hạt $\\alpha$ ($m \\approx 4\\text{ u}$) có động năng $K = 4\\text{ MeV}$ chuyển động với tốc độ $v = 3\\times 10^8\\sqrt{\\frac{2\\cdot 4}{4\\cdot 931{,}5}} \\approx 1{,}39\\times 10^7\\text{ m/s}$."
+          },
+          {
+            id: "seed_p12_10",
+            subject: "Vật lí",
+            grade: "12",
+            chapter: "Vật lí hạt nhân",
+            title: "Năng lượng Phản ứng hạt nhân (ΔE) & Bản chất Độ bền vững",
+            mastery: "red",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.2,
+            theory: "• **4 công thức tính năng lượng tỏa/thu của một phản ứng hạt nhân:** $$\\Delta E = (m_{\\text{trước}} - m_{\\text{sau}})c^2 = \\left(\\sum \\Delta m_{\\text{sau}} - \\sum \\Delta m_{\\text{trước}}\\right)c^2 = \\sum W_{\\text{lk,sau}} - \\sum W_{\\text{lk,trước}} = \\sum K_{\\text{sau}} - \\sum K_{\\text{trước}}$$\n• **Tổng năng lượng của $N$ phản ứng:** $A = N\\cdot \\Delta E$ (chú ý hệ số tỉ lượng nếu 1 phản ứng sinh ra 2 hạt giống nhau như ${}^4_2\\text{He}$).\n• **Bản chất độ bền vững:** $W_{\\text{lk}}$ không phải năng lượng hạt nhân \"cất giữ\", mà là phần năng lượng đã giải phóng khi các nucleon hút chặt vào nhau (năng lượng cần bơm vào để phá vỡ hạt). Trạng thái có năng lượng nghỉ càng thấp thì càng bền vững.\n• **Tách bạch \"vốn mồi\" và \"lãi/lỗ ròng\":** Phản ứng tỏa năng lượng vẫn có thể cần động năng mồi ban đầu của hạt đạn để vượt lực đẩy tĩnh điện; dấu của $\\Delta E$ chỉ xét phần chênh lệch ròng giữa trước và sau.",
+            comparisonTable: {
+              headers: ["Đại lượng so sánh", "Phản ứng tỏa năng lượng", "Phản ứng thu năng lượng"],
+              rows: [
+                ["Dấu năng lượng phản ứng", "$\\Delta E > 0$ (hệ sinh thêm năng lượng)", "$\\Delta E < 0$ (phải bù năng lượng từ ngoài)"],
+                ["Tổng khối lượng nghỉ ($m$)", "$m_{\\text{trước}} > m_{\\text{sau}}$", "$m_{\\text{trước}} < m_{\\text{sau}}$"],
+                ["Tổng độ hụt khối ($\\Delta m$)", "$\\Delta m_{\\text{trước}} < \\Delta m_{\\text{sau}}$", "$\\Delta m_{\\text{trước}} > \\Delta m_{\\text{sau}}$"],
+                ["Tổng năng lượng liên kết ($W_{\\text{lk}}$)", "$W_{\\text{lk,trước}} < W_{\\text{lk,sau}}$", "$W_{\\text{lk,trước}} > W_{\\text{lk,sau}}$"],
+                ["Tổng động năng ($K$, không có $\\gamma$)", "$K_{\\text{trước}} < K_{\\text{sau}}$", "$K_{\\text{trước}} > K_{\\text{sau}}$"],
+                ["Độ bền vững trung bình của hệ", "Tăng lên (kém bền $\\to$ bền hơn)", "Giảm đi (bền $\\to$ kém bền hơn)"]
+              ]
+            },
+            traps: "• **BẪY THỨ TỰ TRỪ:** Chỉ có khối lượng nghỉ $m$ lấy **trước $-$ sau**, còn $\\Delta m, W_{\\text{lk}}, K$ đều lấy **sau $-$ trước**!\n• **BẮT BUỘC dùng khối lượng chính xác** đề cho khi tính $\\Delta E$ (vì chênh lệch rất nhỏ; lấy xấp xỉ số khối sẽ bị sai về $0$).\n• **Bẫy hệ số tỉ lượng:** Nếu 1 phản ứng sinh ra 2 hạt ${}^4_2\\text{He}$, thì số phản ứng ứng với $N_{\\text{He}}$ hạt tạo thành là $N = \\frac{1}{2}N_{\\text{He}}$.",
+            casio: "Quy đổi nhanh $1\\text{ u}c^2 = 931{,}5\\text{ MeV}$: bấm trực tiếp $\\Delta E(\\text{MeV}) = (m_{\\text{trước}} - m_{\\text{sau}})_{\\text{u}} \\times 931{,}5$.",
+            example: "Phản ứng có $m_{\\text{trước}} - m_{\\text{sau}} = 0{,}0186\\text{ u} \\Rightarrow \\Delta E = 0{,}0186\\times 931{,}5 \\approx +17{,}33\\text{ MeV} > 0$: phản ứng tỏa năng lượng, tổng $W_{\\text{lk}}$ tăng và hệ sau bền vững hơn."
+          },
+          {
+            id: "seed_p12_11",
+            subject: "Vật lí",
+            grade: "12",
+            chapter: "Vật lí hạt nhân",
+            title: "3 Dạng toán Vectơ động lượng, Pytago & Định lí Cosin (Phản ứng hạt nhân)",
+            mastery: "red",
+            date: d0,
+            nextReview: d0,
+            interval: 1,
+            easeFactor: 2.2,
+            theory: "Xét phản ứng $A + B \\to C + D$ với hạt bia $B$ đứng yên ($\\vec{p}_A = \\vec{p}_C + \\vec{p}_D$), kết hợp $p^2 = 2mK$:\n• **Dạng 1 — Hạt mẹ đứng yên phóng xạ ra 2 hạt con** ($\\vec{0} = \\vec{p}_1 + \\vec{p}_2$): Hai hạt con bay ngược chiều nhau, độ lớn động lượng bằng nhau: $$p_1 = p_2 \\Rightarrow m_1K_1 = m_2K_2 \\Rightarrow \\frac{K_1}{K_2} = \\frac{m_2}{m_1}$$\n• **Dạng 2 — Hai hạt bay vuông góc nhau (Định lí Pytago):**\n  ◦ *Quy tắc tránh nhầm cạnh huyền:* Hai hạt nào vuông góc nhau luôn nằm chung một vế (2 cạnh góc vuông), hạt còn lại nằm một mình ở vế kia (cạnh huyền).\n  ◦ $\\vec{p}_C \\perp \\vec{p}_A$ (hạt con vuông góc phương tới): $p_D^2 = p_A^2 + p_C^2 \\Rightarrow m_D K_D = m_A K_A + m_C K_C$.\n  ◦ $\\vec{p}_C \\perp \\vec{p}_D$ (2 hạt con vuông góc nhau): $p_A^2 = p_C^2 + p_D^2 \\Rightarrow m_A K_A = m_C K_C + m_D K_D$.\n• **Dạng 3 — Góc bất kì & Trường hợp đối xứng:**\n  ◦ Góc $\\alpha = (\\vec{p}_C, \\vec{p}_D)$: $$m_A K_A = m_C K_C + m_D K_D + 2\\sqrt{m_C K_C m_D K_D}\\cos\\alpha$$\n  ◦ **Trường hợp đối xứng** (2 hạt sản phẩm giống nhau $X$, cùng động năng $K_X$, mỗi hạt hợp phương tới góc $\\varphi$, góc giữa 2 hạt $\\alpha = 2\\varphi$): $$m_A K_A = 2m_X K_X(1 + \\cos\\alpha) \\quad \\text{hoặc} \\quad p_A = 2p_X\\cos\\varphi \\Rightarrow m_A K_A = 4m_X K_X\\cos^2\\varphi$$\n  ◦ **Điều kiện góc khi phản ứng tỏa năng lượng** ($\\Delta E = 2K_X - K_A > 0$): Thay $K_A$ vào BPT để tìm điều kiện của $\\cos\\alpha$. Trên $[0^\\circ; 180^\\circ]$, góc tăng thì $\\cos$ giảm nên khi bỏ $\\cos$ **phải đổi chiều BPT** (VD: $\\cos\\alpha < -0{,}75 \\Rightarrow \\alpha > 138{,}59^\\circ$).",
+            comparisonTable: {
+              headers: ["Dạng bài toán", "Quan hệ vectơ", "Hệ thức động năng nhanh"],
+              rows: [
+                ["Hạt mẹ đứng yên phóng xạ", "$\\vec{p}_1 = -\\vec{p}_2$", "$m_1K_1 = m_2K_2 \\Rightarrow \\frac{K_1}{K_2} = \\frac{m_2}{m_1}$"],
+                ["Hạt con $C \\perp$ hạt đạn $A$", "$\\vec{p}_C \\perp \\vec{p}_A$", "$m_DK_D = m_AK_A + m_CK_C$"],
+                ["Hai hạt con vuông góc nhau", "$\\vec{p}_C \\perp \\vec{p}_D$", "$m_AK_A = m_CK_C + m_DK_D$"],
+                ["Hai hạt sản phẩm góc $\\alpha$", "$\\vec{p}_A = \\vec{p}_C + \\vec{p}_D$", "$m_AK_A = m_CK_C + m_DK_D + 2\\sqrt{m_CK_Cm_DK_D}\\cos\\alpha$"],
+                ["Đối xứng ($2$ hạt $X$, $\\alpha=2\\varphi$)", "$p_A = 2p_X\\cos\\varphi$", "$m_AK_A = 2m_XK_X(1+\\cos\\alpha) = 4m_XK_X\\cos^2\\varphi$"]
+              ]
+            },
+            traps: "• **Đổi chiều BPT lượng giác:** Trên $[0^\\circ; 180^\\circ]$, $\\cos\\alpha$ nghịch biến nên $\\cos\\alpha < -0{,}75 \\Rightarrow \\alpha > 138{,}59^\\circ$.\n• **Quên trừ $1$ khi rút $\\cos\\alpha$:** Từ $m_AK_A = 2m_XK_X(1+\\cos\\alpha) \\Rightarrow \\cos\\alpha = \\frac{m_AK_A}{2m_XK_X} - 1$.\n• **Nhầm góc $\\varphi$ và $\\alpha = 2\\varphi$:** Luôn vẽ phác 2 vectơ con xòe hai bên đường chéo $\\vec{p}_A$.",
+            casio: "• **Kiểm tra đơn vị góc (`D`/`R`)** trước khi bấm lượng giác (độ $\\to$ rad: nhân $\\frac{\\pi}{180}$; rad $\\to$ độ: nhân $\\frac{180}{\\pi}$).\n• **Thoát khỏi dấu căn trước khi nhân $\\cos$:** Luôn bấm phím mũi tên phải $\\to$ sau $\\sqrt{48X(10{,}6-X)}$ rồi mới bấm $\\times\\cos(80^\\circ)$.\n• Trong PT động lượng có thể lấy xấp xỉ số khối $A$ nếu đáp án cách xa nhau.",
+            example: "Hạt nhân đứng yên phóng xạ $\\alpha$ ($A=4$) tạo hạt con có số khối $206$: tỉ số động năng $\\frac{K_\\alpha}{K_{\\text{con}}} = \\frac{206}{4} = 51{,}5$ (hạt nhẹ nhận phần lớn động năng)."
           }
         ],
 
@@ -1277,6 +1347,36 @@
             situation: "Tính khoảng biến thiên $R$ của mẫu số liệu ghép nhóm khi nhóm đầu hoặc cuối có tần số bằng $0$",
             cause: "Lấy thẳng đầu mút trái của nhóm đầu tiên $[0; 1)$ dù nhóm này có tần số $n_1 = 0$, dẫn đến sai $R = 5 - 0 = 5$.",
             solution: "Bỏ qua mọi nhóm ở hai đầu có tần số $= 0$. Chỉ lấy $R = a_{\\text{cuối}} - a_{\\text{đầu}}$ của các nhóm **có chứa dữ liệu ($n_i > 0$)** (VD: nhóm $[1;2) \\dots [4;5) \\Rightarrow R = 5 - 1 = 4$)."
+          },
+          {
+            id: "seed_err_12",
+            subject: "Vật lí",
+            grade: "12",
+            date: d0,
+            resolved: false,
+            situation: "Tính năng lượng phản ứng hạt nhân $\\Delta E$ & nhận diện các định luật bảo toàn",
+            cause: "Lấy xấp xỉ số khối $A$ thay cho khối lượng chính xác đề cho khi tính $\\Delta E$, hoặc nhầm rằng khối lượng nghỉ / số neutron riêng lẻ được bảo toàn.",
+            solution: "Tính $\\Delta E$ BẮT BUỘC dùng khối lượng chính xác đề cho ($m_{\\text{trước}} - m_{\\text{sau}}$). Chỉ có 4 định luật bảo toàn: số khối $A$, điện tích $Z$, động lượng và năng lượng toàn phần (KHÔNG bảo toàn khối lượng nghỉ, nguyên tố hay số $n, p$ riêng lẻ)."
+          },
+          {
+            id: "seed_err_13",
+            subject: "Vật lí",
+            grade: "12",
+            date: d0,
+            resolved: false,
+            situation: "Giải bất phương trình điều kiện góc $\\cos\\alpha$ trên $[0^\\circ; 180^\\circ]$ & phân biệt góc $\\varphi$ với $\\alpha = 2\\varphi$",
+            cause: "Giữ nguyên chiều bất phương trình khi bỏ $\\cos$ (viết nhầm $\\cos\\alpha < -0{,}75 \\Rightarrow \\alpha < 138{,}59^\\circ$), hoặc nhầm góc hợp với phương tới ($\\varphi$) thành góc giữa hai hạt con ($\\alpha = 2\\varphi$).",
+            solution: "Trên $[0^\\circ; 180^\\circ]$, hàm $\\cos$ nghịch biến nên bỏ $\\cos$ PHẢI ĐỔI CHIỀU: $\\cos\\alpha < -0{,}75 \\Rightarrow \\alpha > 138{,}59^\\circ$. Luôn vẽ phác 2 vectơ con xòe hai bên đường chéo $\\vec{p}_A$ để không nhầm $\\varphi$ và $\\alpha = 2\\varphi$."
+          },
+          {
+            id: "seed_err_14",
+            subject: "Vật lí",
+            grade: "12",
+            date: d0,
+            resolved: false,
+            situation: "Bấm Casio bài toán động lượng phản ứng hạt nhân chứa căn thức và $\\cos\\alpha$",
+            cause: "Quên bấm mũi tên thoát dấu căn khiến $\\cos$ bị nằm trong căn $\\sqrt{...\\cos 80^\\circ}$, quên trừ $1$ khi rút $\\cos\\alpha$ từ $1 + \\cos\\alpha$, hoặc để nhầm máy ở chế độ Radian (`R`) khi bấm góc độ.",
+            solution: "Kiểm tra màn hình đang ở chế độ `D` hay `R`; bấm phím mũi tên phải $\\to$ để thoát căn trước khi nhấn $\\times\\cos$; nhớ trừ $1$: $\\cos\\alpha = \\frac{m_A K_A}{2m_X K_X} - 1$."
           }
         ],
 
@@ -1441,11 +1541,69 @@
             options: ["$\\frac{(30 - t)^3}{3} + C$", "$-\\frac{(30 - t)^3}{3} + C$", "$-(30 - t)^3 + C$", "$-2(30 - t) + C$"],
             correct: 1,
             explanation: "Áp dụng $\\int (at+b)^n dt = \\frac{1}{a}\\cdot\\frac{(at+b)^{n+1}}{n+1} + C$ với $a = -1 \\Rightarrow \\int(30-t)^2 dt = -\\frac{(30-t)^3}{3} + C$."
+          },
+          {
+            id: "seed_q23",
+            subject: "Vật lí",
+            grade: "12",
+            date: d0,
+            question: "Trong một phản ứng hạt nhân, đại lượng nào sau đây **KHÔNG** được bảo toàn?",
+            options: ["Số khối (tổng số nucleon $A$)", "Điện tích ($Z$)", "Khối lượng nghỉ của hệ hạt", "Động lượng toàn phần của hệ"],
+            correct: 2,
+            explanation: "Phản ứng hạt nhân tuân theo 4 định luật bảo toàn: số khối $A$, điện tích $Z$, động lượng và năng lượng toàn phần; **không** bảo toàn khối lượng nghỉ, nguyên tố hay số neutron/proton riêng lẻ."
+          },
+          {
+            id: "seed_q24",
+            subject: "Vật lí",
+            grade: "12",
+            date: d0,
+            question: "Xét một phản ứng hạt nhân **tỏa năng lượng** ($\\Delta E > 0$, không phát bức xạ $\\gamma$). Nhận định nào sau đây là **đúng**?",
+            options: ["$m_{\\text{trước}} < m_{\\text{sau}}$ và $W_{\\text{lk,trước}} > W_{\\text{lk,sau}}$", "$m_{\\text{trước}} > m_{\\text{sau}}$, $W_{\\text{lk,trước}} < W_{\\text{lk,sau}}$ và độ bền vững trung bình của hệ tăng lên", "$\\Delta m_{\\text{trước}} > \\Delta m_{\\text{sau}}$ và $K_{\\text{trước}} > K_{\\text{sau}}$", "Phản ứng tỏa năng lượng không bao giờ cần động năng mồi ban đầu của hạt đạn"],
+            correct: 1,
+            explanation: "Khi $\\Delta E > 0$: $m_{\\text{trước}} > m_{\\text{sau}}$, $\\Delta m_{\\text{trước}} < \\Delta m_{\\text{sau}}$, $W_{\\text{lk,trước}} < W_{\\text{lk,sau}}$, $K_{\\text{trước}} < K_{\\text{sau}}$ và hệ chuyển sang trạng thái bền vững hơn."
+          },
+          {
+            id: "seed_q25",
+            subject: "Vật lí",
+            grade: "12",
+            date: d0,
+            question: "Một hạt nhân mẹ đứng yên phóng xạ tạo ra hai hạt con có khối lượng $m_1, m_2$ và động năng tương ứng $K_1, K_2$. Tỉ số động năng $\\frac{K_1}{K_2}$ bằng:",
+            options: ["$\\frac{m_1}{m_2}$", "$\\frac{m_2}{m_1}$", "$\\sqrt{\\frac{m_2}{m_1}}$", "$\\left(\\frac{m_2}{m_1}\\right)^2$"],
+            correct: 1,
+            explanation: "Bảo toàn động lượng $\\vec{0} = \\vec{p}_1 + \\vec{p}_2 \\Rightarrow p_1 = p_2 \\Rightarrow 2m_1K_1 = 2m_2K_2 \\Rightarrow \\frac{K_1}{K_2} = \\frac{m_2}{m_1}$."
+          },
+          {
+            id: "seed_q26",
+            subject: "Vật lí",
+            grade: "12",
+            date: d0,
+            question: "Trong phản ứng hạt nhân $A + B \\to C + D$ (hạt bia $B$ đứng yên), hạt con $C$ bay theo phương **vuông góc** với phương chuyển động của hạt đạn $A$ ($\\vec{p}_C \\perp \\vec{p}_A$). Hệ thức đúng là:",
+            options: ["$m_A K_A = m_C K_C + m_D K_D$", "$m_D K_D = m_A K_A + m_C K_C$", "$m_C K_C = m_A K_A + m_D K_D$", "$m_D K_D = m_A K_A - m_C K_C$"],
+            correct: 1,
+            explanation: "Quy tắc cạnh huyền: $\\vec{p}_C \\perp \\vec{p}_A$ nên $p_A, p_C$ là hai cạnh góc vuông, $p_D$ là cạnh huyền $\\Rightarrow p_D^2 = p_A^2 + p_C^2 \\Rightarrow m_D K_D = m_A K_A + m_C K_C$."
+          },
+          {
+            id: "seed_q27",
+            subject: "Vật lí",
+            grade: "12",
+            date: d0,
+            question: "Trong bài toán phản ứng hạt nhân tạo 2 hạt giống nhau $X$ hợp với nhau góc $\\alpha \\in [0^\\circ; 180^\\circ]$, điều kiện phản ứng tỏa năng lượng dẫn tới $\\cos\\alpha < -0{,}75$. Kết luận đúng về góc $\\alpha$ là:",
+            options: ["$\\alpha < 138{,}59^\\circ$", "$\\alpha > 138{,}59^\\circ$", "$\\alpha < 41{,}41^\\circ$", "$\\alpha = 138{,}59^\\circ$"],
+            correct: 1,
+            explanation: "Vì $\\arccos(-0{,}75) \\approx 138{,}59^\\circ$ và trên $[0^\\circ; 180^\\circ]$ hàm $\\cos\\alpha$ nghịch biến (góc tăng thì $\\cos$ giảm), khi bỏ $\\cos$ phải đổi chiều BPT: $\\cos\\alpha < -0{,}75 \\Rightarrow \\alpha > 138{,}59^\\circ$."
           }
         ],
 
         // ================= NHẬT KÝ MẪU =================
         dailyLogs: [
+          {
+            id: "seed_log_6",
+            date: d0,
+            subject: "Vật lí",
+            goal: "Mở chương Vật lí hạt nhân (Lớp 12): Phản ứng hạt nhân & Động lượng",
+            content: "Đã bổ sung chương mới **Vật lí hạt nhân** gồm 3 thẻ trọng tâm: 4 Định luật bảo toàn & hệ thức $p^2 = 2mK$, Năng lượng phản ứng $\\Delta E$ & bảng so sánh Tỏa/Thu, và 3 dạng toán Vectơ động lượng (phóng xạ, Pytago, Định lí Cosin & điều kiện góc). Kèm 3 lỗi sai Casio/lý thuyết và 5 câu trắc nghiệm ABCD mới.",
+            checklist: [{"text": "Thuộc bảng so sánh Phản ứng tỏa ($\\Delta E > 0$) vs thu ($\\Delta E < 0$)", "done": false}, {"text": "Làm 5 câu trắc nghiệm mới phần Vật lí hạt nhân (câu 23–27)", "done": false}, {"text": "Ghi nhớ quy tắc đổi chiều BPT khi bỏ $\\cos\\alpha$ và thoát căn trên Casio", "done": false}]
+          },
           {
             id: "seed_log_5",
             date: d0,
@@ -1522,7 +1680,7 @@
     let state = null;
     let ghConfig = { token: '', gistId: '', autoSync: false, lastSyncAt: null };
     let currentSection = 'dashboard';
-    let expandedCards = new Set(['seed_m12_1', 'seed_m12_10', 'seed_m12_12', 'seed_p12_2', 'seed_p12_8']);
+    let expandedCards = new Set(['seed_m12_1', 'seed_m12_10', 'seed_m12_12', 'seed_p12_2', 'seed_p12_8', 'seed_p12_10', 'seed_p12_11']);
     let activeLatexInput = null;
     let confirmCallback = null;
     let autoSyncTimer = null;
